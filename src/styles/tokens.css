@@ -1,0 +1,92 @@
+:root {
+  /* Dante primitives. Names follow the Figma variables resolved on frame 443:1611. */
+  --palette-dante-ivory: #f3f0eb;
+  --palette-dante-black: #211f21;
+  --palette-dante-ink: #282426;
+  --palette-dante-dark: #292629;
+  --palette-dante-line: #50444a;
+  --palette-dante-light-line: #d9d1ca;
+  --palette-dante-silver: #d0c7c9;
+  --palette-dante-text-secondary: #cac3c1;
+  --palette-dante-text-on-light: #554f4d;
+  --palette-dante-secondary: #696265;
+  --palette-dante-red: #a73143;
+  --palette-dante-deep: #792b38;
+  --palette-dante-accent: #ea9eab;
+  --palette-white: #ffffff;
+
+  /* Vergil primitives from section 05, node 448:9480. */
+  --palette-vergil-neutral-50: #f1f1f1;
+  --palette-vergil-neutral-100: #e7e7e8;
+  --palette-vergil-neutral-200: #d0d2d5;
+  --palette-vergil-neutral-400: #9b9fa4;
+  --palette-vergil-neutral-600: #62676d;
+  --palette-vergil-neutral-700: #444a50;
+  --palette-vergil-neutral-800: #2b2c30;
+  --palette-vergil-neutral-950: #1f2021;
+  --palette-vergil-blue-200: #b2caea;
+  --palette-vergil-blue-600: #316ea7;
+  --palette-vergil-blue-800: #074666;
+  --palette-vergil-text-on-dark: #c6ccd2;
+  --palette-vergil-text-on-light: #4d555e;
+
+  /* Repeated spacing variables. Odd, one-off Figma spaces stay out of this set. */
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-72: 72px;
+
+  /* Section 09 structure. 320 uses 16px; 390 uses 24px; the 1440 column uses 72px. */
+  --layout-inline-compact: 16px;
+  --layout-inline-mobile: 24px;
+  --layout-inline-desktop: 72px;
+  --layout-content-max: 1176px;
+  --layout-rail: 120px;
+  --layout-header-desktop: 88px;
+  --layout-header-mobile: 112px;
+  --layout-chapter-bar: 48px;
+  --size-target: 44px;
+
+  /* Section 09: theme changes take 180 to 240ms. No easing curve is defined. */
+  --motion-duration-theme-min: 180ms;
+  --motion-duration-theme-max: 240ms;
+  --motion-duration-theme: var(--motion-duration-theme-max);
+}
+
+:root,
+[data-theme="dante"] {
+  --color-background: var(--palette-dante-ivory);
+  --color-surface: var(--palette-dante-black);
+  --color-surface-raised: var(--palette-dante-dark);
+  --color-text-primary: var(--palette-dante-ink);
+  --color-text-secondary: var(--palette-dante-text-on-light);
+  --color-text-inverse: var(--palette-dante-ivory);
+  --color-text-inverse-secondary: var(--palette-dante-text-secondary);
+  --color-text-muted: var(--palette-dante-silver);
+  --color-accent: var(--palette-dante-red);
+  --color-accent-deep: var(--palette-dante-deep);
+  --color-on-accent: var(--palette-dante-ivory);
+  --color-border: var(--palette-dante-light-line);
+  --color-border-strong: var(--palette-dante-line);
+  --color-focus: var(--palette-dante-accent);
+}
+
+[data-theme="vergil"] {
+  --color-background: var(--palette-vergil-neutral-50);
+  --color-surface: var(--palette-vergil-neutral-950);
+  --color-surface-raised: var(--palette-vergil-neutral-800);
+  --color-text-primary: var(--palette-vergil-neutral-950);
+  --color-text-secondary: var(--palette-vergil-neutral-600);
+  --color-text-inverse: var(--palette-vergil-neutral-50);
+  --color-text-inverse-secondary: var(--palette-vergil-text-on-dark);
+  --color-text-muted: var(--palette-vergil-neutral-200);
+  --color-accent: var(--palette-vergil-blue-600);
+  --color-accent-deep: var(--palette-vergil-blue-800);
+  --color-on-accent: var(--palette-vergil-neutral-50);
+  --color-border: var(--palette-vergil-neutral-200);
+  --color-border-strong: var(--palette-vergil-neutral-700);
+  --color-focus: var(--palette-vergil-blue-200);
+}

@@ -1,0 +1,25 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+
+import { FoundationView } from "@/components/foundation/FoundationView";
+import { isFoundationPageEnabled } from "@/config/env";
+
+export const metadata: Metadata = {
+  title: "Fundação visual",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+  },
+  alternates: {
+    canonical: "/dev/foundation",
+  },
+};
+
+export default function FoundationPage() {
+  if (!isFoundationPageEnabled()) {
+    notFound();
+  }
+
+  return <FoundationView />;
+}
