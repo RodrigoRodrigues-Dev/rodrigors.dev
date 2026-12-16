@@ -16,3 +16,9 @@ Leia o README e a documentação da área que será alterada. Antes de editar, c
 - Cores e medidas reutilizáveis vivem em `src/styles/tokens.css`. Não duplique o hexadecimal em TypeScript.
 - Dante é o tema inicial. A preferência fica em `localStorage` (`theme`) e o script de `src/lib/theme-script.ts` a aplica antes da pintura. Não leia essa preferência com `cookies()` no layout.
 - A rota `/dev/foundation` só existe com `ENABLE_FOUNDATION_PAGE=true` e não pode ser indexada.
+
+## Autoria dos commits
+
+- Preserve a identidade Git configurada pelo desenvolvedor e os créditos de colaboradores humanos.
+- Não adicione agentes de IA como coautores nem inclua assinaturas automáticas de ferramentas, como `Co-authored-by` para agentes ou `Made-with: Cursor`.
+- Antes do push, confira as mensagens completas de todos os novos commits com `git log --format=%B @{u}..HEAD`. Se a ferramenta tiver inserido um crédito automático de IA, corrija a mensagem local antes de enviar. Não reescreva histórico já publicado sem autorização explícita.
