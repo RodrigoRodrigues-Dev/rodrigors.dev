@@ -1,13 +1,13 @@
 # Plano de implementação da V2
 
-Usar a página principal do Figma, seções 01 a 09. A seção 07 descreve o conteúdo, a 08 os estados e a 09 as aberturas responsivas. A 404 é uma referência visual. Nenhuma etapa de código abaixo é declarada concluída.
+Usar a página principal do Figma, seções 01 a 09. A seção 07 descreve o conteúdo, a 08 os estados e a 09 as aberturas responsivas. A 404 é uma referência visual. A seção 1 está concluída na fundação. As etapas seguintes continuam abertas.
 
 ## 1. Fundação
 
-- [ ] Planejar a estrutura antes de instalar dependências. Verificar compatibilidade de Next.js App Router, TypeScript strict, styled-components com SSR, Motion, Vitest, Testing Library e Playwright.
-- [ ] Criar tokens de cor, espaçamento e tipografia. Conferir Barlow, Barlow Condensed, IBM Plex Mono e Cormorant Garamond e as licenças de fontes e assets antes de publicar.
-- [ ] Preparar configuração de ambiente de exemplo sem valores reais. Manter leitura do CMS no servidor. Gerar scripts reproduzíveis para build, lint, tipos, testes e execução local.
-- [ ] Preparar CI em pull requests para dev e main. Bloquear a promoção se tipos, lint, testes ou build falharem. Exercitar os testes de navegador em ambiente isolado.
+- [x] Planejar a estrutura antes de instalar dependências. Verificar compatibilidade de Next.js App Router, TypeScript strict, styled-components com SSR, Motion, Vitest, Testing Library e Playwright.
+- [x] Criar tokens de cor, espaçamento e tipografia. Conferir Barlow, Barlow Condensed, IBM Plex Mono e Cormorant Garamond e as licenças de fontes e assets antes de publicar.
+- [x] Preparar configuração de ambiente de exemplo sem valores reais. Manter leitura do CMS no servidor. Gerar scripts reproduzíveis para build, lint, tipos, testes e execução local.
+- [x] Preparar CI em pull requests para dev e main. Bloquear a promoção se tipos, lint, testes ou build falharem. Exercitar os testes de navegador em ambiente isolado.
 
 ## 2. Interface
 
@@ -35,13 +35,13 @@ Usar a página principal do Figma, seções 01 a 09. A seção 07 descreve o con
 
 Avaliar suporte do plano de analytics antes de integrar. Medir apenas interações reais em produção, sem contato pessoal, URLs privadas ou texto livre nos eventos. Validar privacidade antes da ativação.
 
-| Evento | Quando disparar |
-| --- | --- |
-| resume_download | Clique no PDF, sem inferir download concluído |
-| project_open, case_study_open | Acesso à aplicação ou ao estudo, identificando o projeto |
-| github_click, linkedin_click, email_click | Acionamento do destino, sem inferir envio de mensagem |
-| email_copy | Somente após confirmação de cópia |
-| theme_change | Troca explícita pelo visitante |
-| project_video_play | Início de reprodução solicitado pelo visitante |
+| Evento                                    | Quando disparar                                          |
+| ----------------------------------------- | -------------------------------------------------------- |
+| resume_download                           | Clique no PDF, sem inferir download concluído            |
+| project_open, case_study_open             | Acesso à aplicação ou ao estudo, identificando o projeto |
+| github_click, linkedin_click, email_click | Acionamento do destino, sem inferir envio de mensagem    |
+| email_copy                                | Somente após confirmação de cópia                        |
+| theme_change                              | Troca explícita pelo visitante                           |
+| project_video_play                        | Início de reprodução solicitado pelo visitante           |
 
 Evitar contagem duplicada por hidratação ou navegação de retorno. Não interpretar cliques como contratações.

@@ -2,12 +2,12 @@
 
 Este é um plano para o primeiro build. As instruções abaixo não indicam que a infraestrutura já está configurada.
 
-| Contexto | Origem | Destino futuro | Dados |
-| --- | --- | --- | --- |
-| Local | branch de trabalho | localhost | Amostras ou dados de desenvolvimento |
-| DEV | dev | Preview da Vercel com URL de branch | Dataset distinto ou amostras |
-| V2 candidata | main | Production da Vercel com endereço temporário | Somente leitura de conteúdo público validado |
-| Site em uso | Nuxt | rodrigors.dev | Configuração atual até a migração |
+| Contexto     | Origem             | Destino futuro                               | Dados                                        |
+| ------------ | ------------------ | -------------------------------------------- | -------------------------------------------- |
+| Local        | branch de trabalho | localhost                                    | Amostras ou dados de desenvolvimento         |
+| DEV          | dev                | Preview da Vercel com URL de branch          | Dataset distinto ou amostras                 |
+| V2 candidata | main               | Production da Vercel com endereço temporário | Somente leitura de conteúdo público validado |
+| Site em uso  | Nuxt               | rodrigors.dev                                | Configuração atual até a migração            |
 
 ## Primeiro build
 
@@ -22,14 +22,14 @@ Este é um plano para o primeiro build. As instruções abaixo não indicam que 
 
 Referência extraída do gerador de sitemap e da cópia local do Nuxt. Comparar com o sitemap servido, links internos e páginas indexadas antes da troca. A lista não comprova o estado atual da produção.
 
-| Caminho a testar | Destino preferido |
-| --- | --- |
-| / | Home da V2 |
-| /AboutMe | Manter página ou redirecionar permanentemente para /#experiencia após validar a âncora |
-| /Projects/Nike | Preservar a URL mesmo com o título Nike Vibe Shop |
-| /Projects/CoinPulse | Mesmo projeto |
-| /Projects/Weather%20App | Página histórica acessível fora dos destaques |
-| /Projects/Cooks%20Delight | Mesmo projeto |
+| Caminho a testar          | Destino preferido                                                                      |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| /                         | Home da V2                                                                             |
+| /AboutMe                  | Manter página ou redirecionar permanentemente para /#experiencia após validar a âncora |
+| /Projects/Nike            | Preservar a URL mesmo com o título Nike Vibe Shop                                      |
+| /Projects/CoinPulse       | Mesmo projeto                                                                          |
+| /Projects/Weather%20App   | Página histórica acessível fora dos destaques                                          |
+| /Projects/Cooks%20Delight | Mesmo projeto                                                                          |
 
 - Preservar caixa, espaços codificados e parâmetros relevantes. Evitar dupla codificação. Se houver mudança, redirecionar em um passo com 301 ou 308 para destino equivalente. Não enviar páginas desconhecidas para a Home.
 - Conferir rodrigodev.pro com e sem www, HTTP e HTTPS, inclusive rotas profundas. Verificar o destino final, ciclos e parâmetros antes de alterar regras.

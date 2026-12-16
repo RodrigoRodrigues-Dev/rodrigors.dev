@@ -9,3 +9,10 @@ Leia o README e a documentação da área que será alterada. Antes de editar, c
 - Nunca registre credenciais, dados privados ou cópias dos datasets neste repositório. Não publique rascunhos em páginas ou caches públicos.
 - Para mudanças visuais, compare capturas nos dois temas. Execute os comandos de validação aplicáveis ao estágio do projeto. Informe o que passou, o que falhou e o que não foi executado.
 - A conexão à Vercel fica para o primeiro build. Alterar o domínio, o CMS de produção ou o site Nuxt exige uma tarefa explícita de migração.
+
+## Convenções da aplicação
+
+- Importe com o alias `@/`. Mantenha componentes de servidor como padrão e o cliente só no que reage a evento.
+- Cores e medidas reutilizáveis vivem em `src/styles/tokens.css`. Não duplique o hexadecimal em TypeScript.
+- Dante é o tema inicial. A preferência fica em `localStorage` (`theme`) e o script de `src/lib/theme-script.ts` a aplica antes da pintura. Não leia essa preferência com `cookies()` no layout.
+- A rota `/dev/foundation` só existe com `ENABLE_FOUNDATION_PAGE=true` e não pode ser indexada.

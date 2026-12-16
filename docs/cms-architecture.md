@@ -4,11 +4,11 @@ Contrato proposto para a V2. Conferir o schema de origem em `studio/schemaTypes/
 
 ## Responsabilidades
 
-| Fonte | Responsabilidade |
-| --- | --- |
-| Sanity | Dados editoriais, destinos, ordem, visibilidade, currículo e metadados |
-| Cloudinary | Arquivos de imagem e vídeo dos projetos |
-| Aplicação | Composição, nome e domínio da marca, ícones, temas, capítulos, ano, formatação, regras e estados |
+| Fonte      | Responsabilidade                                                                                 |
+| ---------- | ------------------------------------------------------------------------------------------------ |
+| Sanity     | Dados editoriais, destinos, ordem, visibilidade, currículo e metadados                           |
+| Cloudinary | Arquivos de imagem e vídeo dos projetos                                                          |
+| Aplicação  | Composição, nome e domínio da marca, ícones, temas, capítulos, ano, formatação, regras e estados |
 
 ## Projetos
 
@@ -19,13 +19,13 @@ Preservar os campos atuais de `project` durante a coexistência com o Nuxt.
 - Manter imageUrl, imagePageUrl, logoUrl, imagePageWidth e imagePageHeight. Preservar vercelUrl e githubUrl enquanto forem obrigatórios no consumidor antigo. link é opcional.
 - Acrescentar texto alternativo, vídeo opcional, SEO e estudo de caso com contexto, contribuição, decisões, telas e evidências. Derivar a existência do estudo dos dados completos. Não manter um booleano independente que possa divergir.
 
-| Estado | Home | Link direto |
-| --- | --- | --- |
-| Rascunho novo | Oculto | Apenas em prévia autenticada |
-| Publicado e featured | Até três, em ordem crescente de sortOrder, depois id | Público |
-| Publicado sem destaque | Oculto | Público |
-| Publicado e archived | Oculto mesmo com featured | Preservar conteúdo histórico |
-| Remoção intencional | Oculto | Destino equivalente ou resposta de remoção confirmada |
+| Estado                 | Home                                                 | Link direto                                           |
+| ---------------------- | ---------------------------------------------------- | ----------------------------------------------------- |
+| Rascunho novo          | Oculto                                               | Apenas em prévia autenticada                          |
+| Publicado e featured   | Até três, em ordem crescente de sortOrder, depois id | Público                                               |
+| Publicado sem destaque | Oculto                                               | Público                                               |
+| Publicado e archived   | Oculto mesmo com featured                            | Preservar conteúdo histórico                          |
+| Remoção intencional    | Oculto                                               | Destino equivalente ou resposta de remoção confirmada |
 
 Não usar despublicação como arquivamento. Editar um rascunho de projeto já publicado mantém a última publicação pública. Filtrar itens antes de limitar a três. Só listar URLs canônicas públicas e indexáveis no sitemap.
 
@@ -38,10 +38,10 @@ Não usar despublicação como arquivamento. Editar um rascunho de projeto já p
 
 Um único `profile` contém professionalTitle, description, biography, availability, resumeUrl e contact com email, github e linkedin. Omitir ações sem destino. Disponibilidade independe do emprego.
 
-| availability | Exibição |
-| --- | --- |
-| open | Aberto a novas oportunidades |
-| selective | Aberto a propostas específicas |
+| availability                               | Exibição                          |
+| ------------------------------------------ | --------------------------------- |
+| open                                       | Aberto a novas oportunidades      |
+| selective                                  | Aberto a propostas específicas    |
 | closed, ausente ou sem confirmação recente | Ocultar indicador e fechar espaço |
 
 `experience` reúne company, companyUrl, position, shortPosition, startDate, endDate, isPrimary, tipo de vínculo, highlights e tecnologias. Derivar Hero, resumo e histórico do mesmo documento. Não codificar a empresa no texto do perfil.

@@ -1,0 +1,63 @@
+# Arquitetura da V2
+
+A aplicação usa Next.js 16.5.2 com App Router, React 19.3.1 e TypeScript 5.9.3 em modo strict. O diretório `src/` concentra o código. O alias `@/` aponta para `src/`.
+
+## Diretórios
+
+| Caminho          | Responsabilidade                               |
+| ---------------- | ---------------------------------------------- |
+| `src/app`        | Rotas, layout e metadata                       |
+| `src/components` | Interface. Estilos ficam ao lado do componente |
+| `src/styles`     | Reset, tokens e custom properties              |
+| `src/lib`        | Fontes, registry de estilos, tema e metadata   |
+| `src/config`     | Leitura de ambiente, sem segredos              |
+| `src/types`      | Contratos de domínio, independentes do Sanity  |
+| `e2e`            | Playwright                                     |
+
+Não há cliente do Sanity, catálogo local nem camada de serviço nesta etapa. Os tipos em `src/types/content.ts` descrevem o que a interface vai consumir. O formato dos documentos do Sanity continua no projeto Nuxt e não deve ser importado para cá.
+
+## Renderização
+
+Server Components são o padrão. O registry de styled-components é o limite cliente que coleta o CSS durante o SSR; os filhos continuam no servidor. `compiler.styledComponents` está ativo. A biblioteca não entra em `serverExternalPackages`. As rotas usam o runtime Node.
+
+Tokens, reset e tema estão em CSS estático importado pelo layout. Um componente estilizado na página `/dev/foundation` confirma que o registry escreve CSS no HTML.
+
+O scaffold gerado nesta máquina trazia `cacheComponents` e `partialPrefetching`, ligados por preferência salva do `create-next-app`. A fundação não usa esse modo. O HTML da página não varia por visitante, então a geração estática permanece disponível.
+
+## Tema
+
+Dante é o padrão e o tema sem JavaScript.
+
+A preferência fica em `localStorage`, na chave `theme`. O layout estático renderiza `<html data-theme="dante">`. Um script bloqueante, com texto fixo, lê a chave e só aceita `dante` ou `vergil`. Valor ausente ou inválido volta para Dante e é removido. O script roda antes da pintura do conteúdo. `suppressHydrationWarning` existe apenas no atributo `data-theme` de `<html>`: o documento estático não pode conhecer a preferência, e o script precisa ajustá-la antes da hidratação. Sem essa exceção, o React reverteria o atributo e o tema piscava depois da carga.
+
+### Opções rejeitadas
+
+- Cookie lido com `cookies()` no layout. O HTML já sai correto e não há erro de hidratação, mas o layout inteiro deixa de ser estático. Um script lendo o mesmo cookie seria redundante.
+- Cookie e script juntos. Dois mecanismos para o mesmo dado.
+- Cookie sem leitura no servidor e sem script. O HTML estático não muda.
+- Somente `localStorage` depois da hidratação. A primeira pintura seria Dante para quem escolheu Vergil.
+
+Sem JavaScript o conteúdo permanece no HTML, em Dante. A preferência salva só é aplicada quando o script executa. Essa é a troca aceita para manter o documento cacheável.
+
+A troca visual dura 240 ms, o limite superior do intervalo de 180 a 240 ms indicado na seção 09 do Figma. Não há curva de easing no arquivo; a transição usa `linear`. Com `prefers-reduced-motion: reduce`, a duração vai a `0s`, como o texto da seção pede: aplicar a mudança sem transição.
+
+## Conteúdo
+
+`Profile`, `Experience`, `Education`, `Project`, `Technology`, `SkillCategory` e `ProjectCaseStudy` vivem em `src/types/content.ts`. Hero, resumo e histórico devem sair do mesmo `Experience`. Disponibilidade (`open`, `selective`, `closed` ou ausente) não depende do vínculo. Freelance pode existir sem empresa. URLs de demonstração e repositório são opcionais para não enviar destinos privados ao navegador. O schema atual do Nuxt ainda exige `vercelUrl` e `githubUrl`; o mapeamento futuro descarta o que não for público. `routeName` permanece opaco.
+
+Não há validação em runtime nesta etapa. Ela entra com a leitura do CMS. Nenhum catálogo local substitui um item removido.
+
+## SEO
+
+Metadata API, `lang="pt-BR"` e `metadataBase` a partir de `SITE_URL`. Canonical da home em `/`. Open Graph básico. `robots.ts` bloqueia tudo enquanto `ALLOW_INDEXING` não for `true` ou enquanto `VERCEL_ENV` for `preview`. A página `/dev/foundation` responde 404 quando `ENABLE_FOUNDATION_PAGE` não é `true` e, quando existe, envia `noindex`.
+
+Não há sitemap nem redirecionamento. As rotas históricas continuam listadas em [migration.md](migration.md): `/`, `/AboutMe`, `/Projects/Nike`, `/Projects/CoinPulse`, `/Projects/Weather App` e `/Projects/Cooks Delight`.
+
+## Limitações
+
+- A Home definitiva, a navegação e o CMS não fazem parte desta etapa.
+- O seletor de tema da fundação não é o controle visual aprovado.
+- A preferência de tema não é aplicada sem JavaScript.
+- O Next.js incorpora variáveis de ambiente no build do servidor quando o acesso é estático. O build de validação liga `ENABLE_FOUNDATION_PAGE`. O build de produção futuro deve desligar essa variável.
+- Não há valores de `z-index` no Figma. Nenhum token de empilhamento foi criado.
+- O template do Next.js 16.5.2 instala ESLint 10 enquanto alguns plugins ainda declaram peer em ESLint 9. O `npm install` avisa e segue, porque o próprio template resolve essa diferença. O lint executa.
