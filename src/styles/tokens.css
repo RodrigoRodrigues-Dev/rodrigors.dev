@@ -71,7 +71,10 @@
   --color-on-accent: var(--palette-dante-ivory);
   --color-border: var(--palette-dante-light-line);
   --color-border-strong: var(--palette-dante-line);
-  --color-focus: var(--palette-dante-accent);
+  /* #ea9eab is 1.85:1 on ivory. Deep is 8.34:1 and stays in the Dante palette. */
+  --color-focus-on-light: var(--palette-dante-deep);
+  /* The approved light accent passes on the dark surfaces: 7.78:1 on black, 7.11:1 on raised. */
+  --color-focus-on-dark: var(--palette-dante-accent);
 }
 
 [data-theme="vergil"] {
@@ -88,5 +91,8 @@
   --color-on-accent: var(--palette-vergil-neutral-50);
   --color-border: var(--palette-vergil-neutral-200);
   --color-border-strong: var(--palette-vergil-neutral-700);
-  --color-focus: var(--palette-vergil-blue-200);
+  /* #b2caea is 1.48:1 on neutral 50. Blue 800 is 8.95:1 and stays in the Vergil palette. */
+  --color-focus-on-light: var(--palette-vergil-blue-800);
+  /* The approved light accent passes on the dark surfaces: 9.74:1 on neutral 950, 8.32:1 on raised. */
+  --color-focus-on-dark: var(--palette-vergil-blue-200);
 }

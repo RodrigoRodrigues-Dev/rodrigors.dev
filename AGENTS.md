@@ -15,10 +15,30 @@ Leia o README e a documentação da área que será alterada. Antes de editar, c
 - Importe com o alias `@/`. Mantenha componentes de servidor como padrão e o cliente só no que reage a evento.
 - Cores e medidas reutilizáveis vivem em `src/styles/tokens.css`. Não duplique o hexadecimal em TypeScript.
 - Dante é o tema inicial. A preferência fica em `localStorage` (`theme`) e o script de `src/lib/theme-script.ts` a aplica antes da pintura. Não leia essa preferência com `cookies()` no layout.
-- A rota `/dev/foundation` só existe com `ENABLE_FOUNDATION_PAGE=true` e não pode ser indexada.
+- A rota `/dev/foundation` só existe com `ENABLE_FOUNDATION_PAGE=true` e fora de `VERCEL_ENV=production`. Ela não pode ser indexada.
+- O foco visível usa `--color-focus-on-light` ou `--color-focus-on-dark`. Não reutilize o acento claro sobre a página.
+- Indexar exige `ALLOW_INDEXING=true`, `VERCEL_ENV=production` e o host de `SITE_URL`. O proxy cobre os outros hosts sem tornar as páginas dinâmicas.
 
 ## Autoria dos commits
 
 - Preserve a identidade Git configurada pelo desenvolvedor e os créditos de colaboradores humanos.
 - Não adicione agentes de IA como coautores nem inclua assinaturas automáticas de ferramentas, como `Co-authored-by` para agentes ou `Made-with: Cursor`.
 - Antes do push, confira as mensagens completas de todos os novos commits com `git log --format=%B @{u}..HEAD`. Se a ferramenta tiver inserido um crédito automático de IA, corrija a mensagem local antes de enviar. Não reescreva histórico já publicado sem autorização explícita.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 
-import { getSiteUrl, isIndexable } from "@/config/env";
+import { getSiteUrl, isIndexingEnabledForBuild } from "@/config/env";
 
 const description =
   "Portfólio de Rodrigo Rodrigues, desenvolvedor front-end. A V2 ainda está em fundação.";
 
 export function createSiteMetadata(): Metadata {
-  const indexable = isIndexable();
+  const indexable = isIndexingEnabledForBuild();
 
   return {
     metadataBase: getSiteUrl(),

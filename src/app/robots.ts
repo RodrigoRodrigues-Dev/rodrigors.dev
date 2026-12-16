@@ -1,9 +1,16 @@
 import type { MetadataRoute } from "next";
+import { headers } from "next/headers";
 
-import { getSiteUrl, isIndexable } from "@/config/env";
+import {
+  getSiteUrl,
+  isRequestIndexable,
+  requestOriginHost,
+} from "@/config/env";
 
-export default function robots(): MetadataRoute.Robots {
-  if (!isIndexable()) {
+export default async function robots(): Promise<MetadataRoute.Robots> {
+  const host = requestOriginHost(await headers());
+
+  if (!isRequestIndexable(host, "/")) {
     return {
       rules: {
         userAgent: "*",

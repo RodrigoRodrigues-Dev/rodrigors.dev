@@ -53,7 +53,8 @@ const semantics = [
   ["text inverse", "--color-text-inverse"],
   ["accent", "--color-accent"],
   ["border", "--color-border"],
-  ["focus", "--color-focus"],
+  ["focus on light", "--color-focus-on-light"],
+  ["focus on dark", "--color-focus-on-dark"],
 ] as const;
 
 export function FoundationView() {
@@ -120,9 +121,10 @@ export function FoundationView() {
             </Swatch>
           ))}
         </SwatchGrid>
-        <ProofPanel data-testid="styled-proof">
+        <ProofPanel data-surface="dark" data-testid="styled-proof">
           Superfície escura renderizada com styled-components. O texto inverso
           precisa permanecer legível nos dois temas.
+          <TextLink href="#fonts-heading">Foco na superfície escura</TextLink>
         </ProofPanel>
       </Section>
 

@@ -16,6 +16,9 @@ export const ThemeButton = styled.button`
   background: var(--color-surface);
   color: var(--color-text-inverse);
   cursor: pointer;
+  transition-property: background-color, color, border-color;
+  transition-duration: var(--motion-duration-theme);
+  transition-timing-function: linear;
 
   &[aria-pressed="true"] {
     background: var(--color-accent);

@@ -18,7 +18,7 @@ A página de verificação fica em `http://localhost:3000/dev/foundation`. Ela s
 | `npm run build`        | Build de produção                       |
 | `npm run start`        | Serve o build                           |
 | `npm run lint`         | ESLint                                  |
-| `npm run typecheck`    | `tsc --noEmit`                          |
+| `npm run typecheck`    | `next typegen && tsc --noEmit`          |
 | `npm run format`       | Prettier escreve                        |
 | `npm run format:check` | Prettier confere                        |
 | `npm run test`         | Vitest                                  |
@@ -30,7 +30,9 @@ O build usado pelo Playwright precisa enxergar `ENABLE_FOUNDATION_PAGE=true`. O 
 
 ## Testes
 
-Vitest cobre a resolução do tema, a preferência inválida e o controle que grava `localStorage`. Playwright cobre o HTML inicial, a troca, o recarregamento, a navegação, o fallback, a página sem JavaScript, o movimento reduzido e as larguras 320, 390, 768, 1280 e 1440 nos dois temas.
+Vitest cobre a resolução do tema, a preferência inválida, o controle que grava `localStorage`, o contraste dos tokens de foco e a indexação por flag, ambiente e host. Playwright cobre o HTML inicial, a troca, o recarregamento, a navegação, o fallback, a página sem JavaScript com o CSS do SSR aplicado, o movimento reduzido nos componentes, o foco por teclado, o `noindex` deste deployment e as larguras 320, 390, 768, 1280 e 1440 nos dois temas.
+
+`npm run check` gera os tipos de rota com `next typegen` antes do `tsc`, então a checagem não depende de um `.next` deixado por um build anterior. A ordem da workflow é `npm ci`, `check`, `build` e `test:e2e`.
 
 A workflow `.github/workflows/ci.yml` roda em pull requests e em pushes para `dev` e `main`. Ela executa `check`, `build` e Playwright. Não faz deploy.
 
@@ -41,7 +43,7 @@ A workflow `.github/workflows/ci.yml` roda em pull requests e em pushes para `de
 - react-dom 19.3.1
 - styled-components 6.7.0
 - typescript 5.9.3
-- eslint 10.17.0
+- eslint 9.39.5
 - eslint-config-next 16.5.2
 - prettier 3.10.3
 - vitest 5.1.2

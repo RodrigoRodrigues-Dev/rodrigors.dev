@@ -105,6 +105,10 @@ export const ProofPanel = styled.section`
   background: var(--color-surface);
   color: var(--color-text-inverse);
   border: 1px solid var(--color-border-strong);
+
+  a {
+    color: var(--color-text-inverse);
+  }
 `;
 
 export const TextLink = styled.a`

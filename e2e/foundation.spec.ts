@@ -1,5 +1,7 @@
 import { expect, test, type ConsoleMessage, type Page } from "@playwright/test";
 
+import { contrastRatio, MIN_NON_TEXT_CONTRAST } from "../src/lib/contrast";
+
 const widths = [320, 390, 768, 1280, 1440];
 
 function watchConsole(page: Page) {
@@ -57,6 +59,9 @@ test("theme preference survives reload and navigation", async ({ page }) => {
 
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "vergil");
+  expect(await page.evaluate(() => localStorage.getItem("theme"))).toBe(
+    "vergil",
+  );
   await expect(
     page.getByRole("heading", { name: "Rodrigo Rodrigues" }),
   ).toBeVisible();
@@ -94,6 +99,14 @@ test("essential content remains available without JavaScript", async ({
   ).toBeVisible();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dante");
 
+  const response = await page.request.get("/dev/foundation");
+  const html = await response.text();
+  expect(html).toContain("data-styled");
+  const surface = await page
+    .getByTestId("styled-proof")
+    .evaluate((element) => getComputedStyle(element).backgroundColor);
+  expect(surface).toBe("rgb(33, 31, 33)");
+
   await page.goto("/");
   await expect(
     page.getByRole("heading", { name: "Rodrigo Rodrigues" }),
@@ -108,13 +121,106 @@ test("reduced motion removes the theme transition", async ({ browser }) => {
   const page = await context.newPage();
   await page.goto("/dev/foundation");
 
-  const duration = await page.evaluate(
-    () => getComputedStyle(document.documentElement).transitionDuration,
-  );
-  expect(duration).toBe("0s");
+  const durations = await page.evaluate(() => ({
+    root: getComputedStyle(document.documentElement).transitionDuration,
+    button: getComputedStyle(document.querySelector("button")!)
+      .transitionDuration,
+  }));
+  expect(durations.root).toBe("0s");
+  expect(durations.button).toBe("0s");
 
   await context.close();
 });
+
+test("keyboard focus stays visible and meets non-text contrast", async ({
+  page,
+}) => {
+  await page.goto("/dev/foundation");
+  await page.keyboard.press("Tab");
+
+  const dante = page.getByRole("button", { name: "Dante" });
+  await expect(dante).toBeFocused();
+  expect(await focusContrast(dante)).toBeGreaterThanOrEqual(
+    MIN_NON_TEXT_CONTRAST,
+  );
+
+  const darkLink = page.getByRole("link", {
+    name: "Foco na superfície escura",
+  });
+
+  for (let step = 0; step < 8; step += 1) {
+    if (
+      await darkLink.evaluate((element) => element === document.activeElement)
+    ) {
+      break;
+    }
+
+    await page.keyboard.press("Tab");
+  }
+
+  await expect(darkLink).toBeFocused();
+  expect(await focusContrast(darkLink)).toBeGreaterThanOrEqual(
+    MIN_NON_TEXT_CONTRAST,
+  );
+});
+
+test("this deployment is not indexable", async ({ request }) => {
+  const home = await request.get("/");
+  const foundation = await request.get("/dev/foundation");
+  const robots = await request.get("/robots.txt");
+  const homeHtml = await home.text();
+  const foundationHtml = await foundation.text();
+
+  expect(home.headers()["x-robots-tag"]).toContain("noindex");
+  expect(foundation.headers()["x-robots-tag"]).toContain("noindex");
+  expect(homeHtml).toContain("noindex");
+  expect(foundationHtml).toContain("noindex");
+  expect(await robots.text()).toContain("Disallow: /");
+});
+
+async function focusContrast(locator: {
+  evaluate: (
+    fn: (element: Element) => { outline: string; surface: string } | null,
+  ) => Promise<{ outline: string; surface: string } | null>;
+}) {
+  const colors = await locator.evaluate((element) => {
+    const computed = getComputedStyle(element);
+    const width = Number.parseFloat(computed.outlineWidth);
+
+    if (computed.outlineStyle === "none" || width < 2) {
+      return null;
+    }
+
+    const opaqueBackground = (start: Element | null) => {
+      let current = start;
+
+      while (current) {
+        const color = getComputedStyle(current).backgroundColor;
+        const parts = color.match(/[\d.]+/g)?.map(Number) ?? [];
+        const alpha = parts.length >= 4 ? parts[3] : 1;
+
+        if (alpha > 0) {
+          return color;
+        }
+
+        current = current.parentElement;
+      }
+
+      return getComputedStyle(document.body).backgroundColor;
+    };
+
+    return {
+      outline: computed.outlineColor,
+      surface: opaqueBackground(element.parentElement),
+    };
+  });
+
+  if (!colors) {
+    return 0;
+  }
+
+  return contrastRatio(colors.outline, colors.surface);
+}
 
 test("both themes fit the reference widths", async ({ page }) => {
   await page.goto("/dev/foundation");
