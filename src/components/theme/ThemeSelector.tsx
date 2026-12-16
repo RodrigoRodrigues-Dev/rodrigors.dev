@@ -9,7 +9,14 @@ import {
   type Theme,
 } from "@/lib/theme";
 
-import { ThemeButton, ThemeGroup } from "./ThemeToggle.styles";
+import emblemDante from "./emblem-dante.png";
+import emblemVergil from "./emblem-vergil.png";
+import { Emblem, ThemeButton, ThemeGroup } from "./ThemeSelector.styles";
+
+const options = [
+  { theme: "dante", label: "DANTE", emblem: emblemDante },
+  { theme: "vergil", label: "VERGIL", emblem: emblemVergil },
+] as const;
 
 function themeFromDocument(): Theme {
   const stored = readStoredTheme();
@@ -22,7 +29,7 @@ function themeFromDocument(): Theme {
   return stored;
 }
 
-export function ThemeToggle() {
+export function ThemeSelector() {
   const [theme, setTheme] = useState<Theme>(DEFAULT_THEME);
 
   useEffect(() => {
@@ -38,21 +45,18 @@ export function ThemeToggle() {
   }
 
   return (
-    <ThemeGroup role="group" aria-label="Tema">
-      <ThemeButton
-        type="button"
-        aria-pressed={theme === "dante"}
-        onClick={() => selectTheme("dante")}
-      >
-        Dante
-      </ThemeButton>
-      <ThemeButton
-        type="button"
-        aria-pressed={theme === "vergil"}
-        onClick={() => selectTheme("vergil")}
-      >
-        Vergil
-      </ThemeButton>
+    <ThemeGroup role="group" aria-label="Tema" data-surface="dark">
+      {options.map((option) => (
+        <ThemeButton
+          key={option.theme}
+          type="button"
+          aria-pressed={theme === option.theme}
+          onClick={() => selectTheme(option.theme)}
+        >
+          <Emblem src={option.emblem.src} alt="" width={28} height={28} />
+          {option.label}
+        </ThemeButton>
+      ))}
     </ThemeGroup>
   );
 }

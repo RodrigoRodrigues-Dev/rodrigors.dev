@@ -1,6 +1,11 @@
-import { ThemeToggle } from "@/components/theme/ThemeToggle";
+import { Availability } from "@/components/availability/Availability";
+import { Button } from "@/components/button/Button";
+import { Monogram } from "@/components/brand/Monogram";
+import { Wordmark } from "@/components/brand/Wordmark";
+import { ThemeSelector } from "@/components/theme/ThemeSelector";
 
 import {
+  ComponentRow,
   ContrastList,
   ContrastSample,
   Lead,
@@ -65,8 +70,18 @@ export function FoundationView() {
         Página temporária para conferir fontes, cores e temas. Não é a Home
         definitiva e não deve ser indexada.
       </Lead>
-      <ThemeToggle />
+      <ThemeSelector />
       <TextLink href="/">Voltar ao início</TextLink>
+
+      <Section aria-labelledby="components-heading">
+        <SectionTitle id="components-heading">Componentes</SectionTitle>
+        <ComponentRow>
+          <Button href="/#projetos">Ver projetos ↓</Button>
+          <Button size="compact" href="/#projetos">
+            Ver projetos ↓
+          </Button>
+        </ComponentRow>
+      </Section>
 
       <Section aria-labelledby="fonts-heading">
         <SectionTitle id="fonts-heading">Fontes</SectionTitle>
@@ -122,8 +137,18 @@ export function FoundationView() {
           ))}
         </SwatchGrid>
         <ProofPanel data-surface="dark" data-testid="styled-proof">
-          Superfície escura renderizada com styled-components. O texto inverso
-          precisa permanecer legível nos dois temas.
+          <Wordmark />
+          <ComponentRow>
+            <Button variant="secondary">Entre em contato</Button>
+            <Button variant="secondary" size="compact">
+              Entre em contato
+            </Button>
+          </ComponentRow>
+          <Availability status="open">
+            Aberto a novas oportunidades
+          </Availability>
+          <Availability status="closed">Não deve aparecer</Availability>
+          <Monogram />
           <TextLink href="#fonts-heading">Foco na superfície escura</TextLink>
         </ProofPanel>
       </Section>

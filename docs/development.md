@@ -30,7 +30,7 @@ O build usado pelo Playwright precisa enxergar `ENABLE_FOUNDATION_PAGE=true`. O 
 
 ## Testes
 
-Vitest cobre a resolução do tema, a preferência inválida, o controle que grava `localStorage`, o contraste dos tokens de foco e a indexação por flag, ambiente e host. Playwright cobre o HTML inicial, a troca, o recarregamento, a navegação, o fallback, a página sem JavaScript com o CSS do SSR aplicado, o movimento reduzido nos componentes, o foco por teclado, o `noindex` deste deployment e as larguras 320, 390, 768, 1280 e 1440 nos dois temas.
+Vitest cobre a resolução do tema, a preferência inválida, o seletor que grava `localStorage`, o contraste dos botões primários, a disponibilidade, os tokens de foco e a indexação por flag, ambiente e host. Playwright cobre o HTML inicial, a troca, o recarregamento, a navegação, o fallback, a página sem JavaScript com o CSS do SSR aplicado, o movimento reduzido nos componentes, o foco por teclado, o `noindex` deste deployment e as larguras 320, 390, 768, 1280 e 1440 nos dois temas.
 
 `npm run check` gera os tipos de rota com `next typegen` antes do `tsc`, então a checagem não depende de um `.next` deixado por um build anterior. A ordem da workflow é `npm ci`, `check`, `build` e `test:e2e`.
 

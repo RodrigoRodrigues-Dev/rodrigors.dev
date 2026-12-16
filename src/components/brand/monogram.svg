@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="149.76" height="120.96" viewBox="0 0 149.76 120.96" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="interlocking-rr" clip-path="url(#clip0_0_4)">
+<path id="left-r" d="M0 0H57.6L73.44 15.84V48.96L59.04 64.8H46.08L83.52 120.96H63.36L25.92 66.24H17.28V120.96H0V0ZM17.28 17.28V48.96H50.4L56.16 43.2V23.04L50.4 17.28H17.28Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F3F0EB"/>
+<path id="right-r" d="M66.24 0H123.84L139.68 15.84V48.96L125.28 64.8H112.32L149.76 120.96H129.6L92.16 66.24H83.52V120.96H66.24V0ZM83.52 17.28V48.96H116.64L122.4 43.2V23.04L116.64 17.28H83.52Z" fill-rule="evenodd" clip-rule="evenodd" fill="#F3F0EB"/>
+</g>
+<defs>
+<clipPath id="clip0_0_4">
+<rect width="149.76" height="120.96" fill="white"/>
+</clipPath>
+</defs>
+</svg>

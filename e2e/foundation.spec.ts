@@ -47,12 +47,12 @@ test("Dante is the default and styles are present in the initial HTML", async ({
 test("theme preference survives reload and navigation", async ({ page }) => {
   const errors = watchConsole(page);
   await page.goto("/dev/foundation");
-  await page.getByRole("button", { name: "Vergil" }).click();
+  await page.getByRole("button", { name: "VERGIL" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "vergil");
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "vergil");
-  await expect(page.getByRole("button", { name: "Vergil" })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: "VERGIL" })).toHaveAttribute(
     "aria-pressed",
     "true",
   );
@@ -138,7 +138,7 @@ test("keyboard focus stays visible and meets non-text contrast", async ({
   await page.goto("/dev/foundation");
   await page.keyboard.press("Tab");
 
-  const dante = page.getByRole("button", { name: "Dante" });
+  const dante = page.getByRole("button", { name: "DANTE" });
   await expect(dante).toBeFocused();
   expect(await focusContrast(dante)).toBeGreaterThanOrEqual(
     MIN_NON_TEXT_CONTRAST,
@@ -148,7 +148,7 @@ test("keyboard focus stays visible and meets non-text contrast", async ({
     name: "Foco na superfície escura",
   });
 
-  for (let step = 0; step < 8; step += 1) {
+  for (let step = 0; step < 20; step += 1) {
     if (
       await darkLink.evaluate((element) => element === document.activeElement)
     ) {
@@ -225,7 +225,7 @@ async function focusContrast(locator: {
 test("both themes fit the reference widths", async ({ page }) => {
   await page.goto("/dev/foundation");
 
-  for (const theme of ["Dante", "Vergil"] as const) {
+  for (const theme of ["DANTE", "VERGIL"] as const) {
     await page.getByRole("button", { name: theme }).click();
 
     for (const width of widths) {

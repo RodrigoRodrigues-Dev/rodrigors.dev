@@ -111,6 +111,13 @@ export const ProofPanel = styled.section`
   }
 `;
 
+export const ComponentRow = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+`;
+
 export const TextLink = styled.a`
   display: inline-flex;
   align-items: center;

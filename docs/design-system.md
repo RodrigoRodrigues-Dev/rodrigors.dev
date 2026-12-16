@@ -84,3 +84,28 @@ Alvos de toque: 44 px, quando possível.
 A seção 09 diz: “Tema em 180 a 240 ms. Com movimento reduzido, aplicar as mudanças sem transição.”
 
 Os tokens são `--motion-duration-theme-min: 180ms` e `--motion-duration-theme-max: 240ms`. A transição aplicada usa o máximo, 240 ms, para permanecer dentro do intervalo sem inventar um terceiro valor. Não há curva no arquivo. A função é `linear`. Com movimento reduzido, a duração de qualquer transição, incluindo a dos componentes, é `0s`.
+
+## Componentes
+
+A Home ainda não monta essas peças. Elas aparecem em `/dev/foundation`.
+
+| Peça                | Origem                                        | Notas                                                                                                                                                                                                                                                                         |
+| ------------------- | --------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `Button` primário   | `448:10456`, compacto `448:9385` e `448:9393` | Fundo `--color-accent`, texto inverso, 48 px, Barlow Condensed 800. Dante hover `#962c3c` e active `#822634`. Vergil hover `#2c6396` e active `#265682`. Essas quatro cores ficam no componente.                                                                              |
+| `Button` secundário | `448:9389` e `448:9397`                       | Fundo transparente, borda `--color-border-strong`, texto inverso. A seção 06 não define hover nem active para o secundário. O botão com alfa do Hero (`460:140`) fica para a montagem da página.                                                                              |
+| `ThemeSelector`     | `448:9177`                                    | 280×44, dois segmentos de 140 px, emblema de 28 px, IBM Plex Mono 13/20. O controle tem fundo `--color-surface`. O rótulo selecionado usa texto inverso: `#cac3c1` sobre `#a73143` fica em 3,82:1 e `#c6ccd2` sobre `#316ea7` em 3,31:1, abaixo de 4,5:1 para texto de 13 px. |
+| `Wordmark`          | `460:125` e `460:126`                         | Barra em acento, Barlow 600. `rodrigors` em 600 e `.dev` em 400 com opacidade 0,7, cor inversa. O tamanho do Hero não está fixado aqui.                                                                                                                                       |
+| `Availability`      | `448:9380`                                    | Some quando o estado é `closed` ou ausente. O texto `#d1d4d1` e o círculo `#8cc7a3` continuam locais.                                                                                                                                                                         |
+
+O foco do seletor usa `--color-focus-on-dark`, porque o controle é uma superfície escura. O botão primário, na página clara, continua com `--color-focus-on-light`.
+
+## Assets
+
+Entraram no repositório:
+
+- Emblemas Dante e Vergil, exportados pelo Figma como PNG, ao lado do seletor.
+- Monograma `RR` em SVG, 149,76×120,96.
+- Indicador de disponibilidade em SVG, 8×8.
+- Favicon publicado em `src/app/icon.svg`, tema Dante. O arquivo do Vergil fica em `src/components/brand/favicon-vergil.svg` e não é o ícone da aplicação. Os dois nós são texto, não contorno; o SVG repete a barra em degradê e a letra com fallback de sistema. Os fins de degradê `#41131a` e `#132b41` não viraram token.
+
+Fotos de projeto e ilustrações de página (espadas, orbe, Beowulf, Dr. Faust) continuam de fora.
