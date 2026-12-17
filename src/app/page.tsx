@@ -1,20 +1,26 @@
-import Link from "next/link";
+import { Hero } from "@/components/home/Hero";
+import { todayInSaoPaulo } from "@/services/content/dates";
+import { loadHomeContent } from "@/services/content/load-home";
+import { selectExperience } from "@/services/content/select-experience";
 
-import { isFoundationPageEnabled } from "@/config/env";
+const placeholders = [
+  ["projetos", "Projetos"],
+  ["experiencia", "Experiência"],
+  ["skills", "Skills"],
+  ["contato", "Contato"],
+] as const;
 
-export default function Home() {
+export default async function Home() {
+  const content = await loadHomeContent();
+  const today = todayInSaoPaulo();
+  const selection = selectExperience(content.experiences, today);
+
   return (
-    <main className="shell">
-      <h1>Rodrigo Rodrigues</h1>
-      <p>
-        Desenvolvedor front-end. Esta página confirma a fundação da V2 e ainda
-        não é a Home definitiva.
-      </p>
-      {isFoundationPageEnabled() ? (
-        <p>
-          <Link href="/dev/foundation">Verificação da fundação visual</Link>
-        </p>
-      ) : null}
-    </main>
+    <>
+      <Hero profile={content.profile} selection={selection} today={today} />
+      {placeholders.map(([id, label]) => (
+        <section id={id} key={id} aria-label={label} />
+      ))}
+    </>
   );
 }

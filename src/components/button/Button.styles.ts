@@ -35,6 +35,12 @@ const control = `
     line-height: normal;
   }
 
+  &[data-size="hero"] {
+    border-radius: 3px;
+    font-size: 22px;
+    letter-spacing: 0.35px;
+  }
+
   &[data-variant="primary"] {
     background: var(--color-accent);
     color: var(--color-text-inverse);
@@ -52,6 +58,26 @@ const control = `
     background: transparent;
     color: var(--color-text-inverse);
     border-color: var(--color-border-strong);
+  }
+
+  &[data-variant="soft"] {
+    border-radius: 3px;
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+    border-color: color-mix(
+      in srgb,
+      var(--color-accent) 70%,
+      var(--color-text-inverse)
+    );
+    color: var(--color-text-inverse);
+  }
+
+  [data-theme="dante"] &[data-variant="soft"] {
+    background: #a731431a;
+    border-color: #c06b78cc;
+  }
+
+  &[data-variant="primary"][data-size="hero"] {
+    border-color: #ffffff2e;
   }
 `;
 

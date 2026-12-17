@@ -11,7 +11,7 @@ Usar a página principal do Figma, seções 01 a 09. A seção 07 descreve o con
 
 ## 2. Interface
 
-Botão, seletor, marca e disponibilidade já existem como componentes. A montagem da Home continua aberta.
+Cabeçalho, navegação por capítulos, Hero e resumo profissional já estão na Home. A lista de projetos, a trajetória, as skills e o contato continuam abertos.
 
 - [ ] Construir estrutura, Hero, régua, capítulos, projetos, trajetória, competências, contato e rodapé. Preservar o conteúdo essencial no HTML inicial.
 - [ ] Dante no primeiro acesso. Persistir a escolha de Vergil e aplicá-la antes da primeira pintura. Validar recarregamento e transição entre estudos sem troca de cor indesejada.

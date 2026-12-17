@@ -1,0 +1,14 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="11.888" height="22" viewBox="0 0 11.888 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Marca / rodrigo.dev / detalhe" clip-path="url(#clip0_0_10)">
+<path id="Corte da marca" d="M8.888 0H11.888L3 22H0L8.888 0Z" fill="url(#paint0_linear_0_10)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_10" x1="5.944" y1="0" x2="5.944" y2="22" gradientUnits="userSpaceOnUse">
+<stop stop-color="#A73143"/>
+<stop offset="1" stop-color="#41131A"/>
+</linearGradient>
+<clipPath id="clip0_0_10">
+<rect width="11.888" height="22" fill="white"/>
+</clipPath>
+</defs>
+</svg>

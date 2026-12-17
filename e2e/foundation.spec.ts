@@ -47,15 +47,14 @@ test("Dante is the default and styles are present in the initial HTML", async ({
 test("theme preference survives reload and navigation", async ({ page }) => {
   const errors = watchConsole(page);
   await page.goto("/dev/foundation");
-  await page.getByRole("button", { name: "VERGIL" }).click();
+  await page.getByRole("button", { name: "VERGIL" }).first().click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "vergil");
 
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "vergil");
-  await expect(page.getByRole("button", { name: "VERGIL" })).toHaveAttribute(
-    "aria-pressed",
-    "true",
-  );
+  await expect(
+    page.getByRole("button", { name: "VERGIL" }).first(),
+  ).toHaveAttribute("aria-pressed", "true");
 
   await page.goto("/");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "vergil");
@@ -111,7 +110,8 @@ test("essential content remains available without JavaScript", async ({
   await expect(
     page.getByRole("heading", { name: "Rodrigo Rodrigues" }),
   ).toBeVisible();
-  await expect(page.getByText(/ainda não é a Home definitiva/)).toBeVisible();
+  await expect(page.getByText("Desenvolvedor Front-end")).toBeVisible();
+  await expect(page.getByText("Front-end Júnior na eCatálogos")).toBeVisible();
 
   await context.close();
 });
@@ -136,9 +136,16 @@ test("keyboard focus stays visible and meets non-text contrast", async ({
   page,
 }) => {
   await page.goto("/dev/foundation");
-  await page.keyboard.press("Tab");
+  const dante = page.getByRole("button", { name: "DANTE" }).first();
 
-  const dante = page.getByRole("button", { name: "DANTE" });
+  for (let step = 0; step < 8; step += 1) {
+    if (await dante.evaluate((element) => element === document.activeElement)) {
+      break;
+    }
+
+    await page.keyboard.press("Tab");
+  }
+
   await expect(dante).toBeFocused();
   expect(await focusContrast(dante)).toBeGreaterThanOrEqual(
     MIN_NON_TEXT_CONTRAST,
@@ -226,7 +233,7 @@ test("both themes fit the reference widths", async ({ page }) => {
   await page.goto("/dev/foundation");
 
   for (const theme of ["DANTE", "VERGIL"] as const) {
-    await page.getByRole("button", { name: theme }).click();
+    await page.getByRole("button", { name: theme }).first().click();
 
     for (const width of widths) {
       await page.setViewportSize({ width, height: 800 });
@@ -237,6 +244,23 @@ test("both themes fit the reference widths", async ({ page }) => {
           1,
       );
       expect(overflows, `${theme} at ${width}px`).toBe(false);
+    }
+  }
+
+  await page.goto("/");
+
+  for (const theme of ["DANTE", "VERGIL"] as const) {
+    await page.getByRole("button", { name: theme }).click();
+
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 800 });
+      const overflows = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+            document.documentElement.clientWidth >
+          1,
+      );
+      expect(overflows, `home ${theme} at ${width}px`).toBe(false);
     }
   }
 });

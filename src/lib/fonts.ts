@@ -17,7 +17,7 @@ export const barlow = Barlow({
 
 export const barlowCondensed = Barlow_Condensed({
   subsets: ["latin"],
-  weight: ["800"],
+  weight: ["600", "800"],
   style: ["normal"],
   display: "swap",
   variable: "--font-barlow-condensed",

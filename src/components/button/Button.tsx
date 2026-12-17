@@ -2,8 +2,8 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { ButtonControl, ButtonLink } from "./Button.styles";
 
-type Variant = "primary" | "secondary";
-type Size = "default" | "compact";
+type Variant = "primary" | "secondary" | "soft";
+type Size = "default" | "compact" | "hero";
 
 type Shared = {
   variant?: Variant;
