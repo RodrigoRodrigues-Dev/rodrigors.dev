@@ -9,6 +9,20 @@ Este é um plano para o primeiro build. As instruções abaixo não indicam que 
 | V2 candidata | main               | Production da Vercel com endereço temporário | Somente leitura de conteúdo público validado |
 | Site em uso  | Nuxt               | rodrigors.dev                                | Configuração atual até a migração            |
 
+## Conexão da V2
+
+Em 16 de dezembro de 2026 o CLI da Vercel, versão consultada 69.4.0, respondeu `Logged out` nesta máquina. Nenhum projeto foi criado e nenhum domínio foi associado. `rodrigors.dev` e `rodrigodev.pro` continuam no site Nuxt.
+
+Quando houver login, o comando é `vercel link` num projeto novo, com `main` em Production e `dev` em Preview. As variáveis ficam só no painel:
+
+| Ambiente    | ALLOW_INDEXING | ENABLE_FOUNDATION_PAGE | SITE_URL                                    |
+| ----------- | -------------- | ---------------------- | ------------------------------------------- |
+| Development | false          | true                   | http://localhost:3000                       |
+| Preview     | false          | true                   | URL temporária da branch                    |
+| Production  | false          | false                  | URL temporária de main, não o domínio atual |
+
+Os endereços estáveis e o commit servido ainda não existem. Uma mudança em `dev` não foi publicada e não alterou `main`, o Nuxt nem o catálogo.
+
 ## Primeiro build
 
 1. Executar instalação pelo lockfile, tipos, lint, testes e build local. Verificar SSR sem erros de hidratação.
