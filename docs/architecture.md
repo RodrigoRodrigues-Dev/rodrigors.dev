@@ -14,7 +14,7 @@ A aplicação usa Next.js 16.5.2 com App Router, React 19.3.1 e TypeScript 5.9.3
 | `src/types`      | Contratos de domínio, independentes do Sanity  |
 | `e2e`            | Playwright                                     |
 
-Não há cliente do Sanity, catálogo local nem camada de serviço nesta etapa. Os tipos em `src/types/content.ts` descrevem o que a interface vai consumir. O formato dos documentos do Sanity continua no projeto Nuxt e não deve ser importado para cá.
+A leitura do Sanity fica em `src/services/content`. Sem `SANITY_PROJECT_ID` e `SANITY_DATASET`, a Home usa amostras de perfil e experiência. Uma consulta publicada vazia não é substituída por essas amostras. Perfil e experiência ainda não existem no schema do Nuxt, então esses dois blocos continuam em amostra mesmo quando os projetos publicados puderem ser lidos. O cliente não grava no CMS.
 
 ## Renderização
 
