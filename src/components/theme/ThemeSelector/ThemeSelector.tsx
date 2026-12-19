@@ -10,8 +10,8 @@ import {
   type Theme,
 } from "@/lib/theme";
 
-import emblemDante from "./emblem-dante.png";
-import emblemVergil from "./emblem-vergil.png";
+import emblemDante from "@/assets/images/themes/emblem-dante.webp";
+import emblemVergil from "@/assets/images/themes/emblem-vergil.webp";
 import { Emblem, ThemeButton, ThemeGroup } from "./ThemeSelector.styles";
 
 const options = [

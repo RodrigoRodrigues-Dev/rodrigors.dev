@@ -18,10 +18,10 @@ import type {
   Profile,
 } from "@/types/content";
 
-import emblem from "./hero-emblem.png";
-import employmentMark from "./employment-mark.svg";
-import swordDante from "./sword-dante.png";
-import swordVergil from "./sword-vergil.png";
+import emblem from "@/assets/images/hero/hero-emblem.webp";
+import swordDante from "@/assets/images/hero/sword-dante.webp";
+import swordVergil from "@/assets/images/hero/sword-vergil.webp";
+import employmentMark from "@/assets/icons/employment-mark.svg";
 import {
   Actions,
   AvailabilitySlot,
@@ -150,13 +150,24 @@ export function Hero({
             </Summary>
           ) : null}
           <Sword data-sword="dante">
-            <Image src={swordDante} alt="" fill sizes="214px" />
+            <Image
+              src={swordDante}
+              alt=""
+              fill
+              sizes="(min-width: 1920px) 274px, (min-width: 1440px) 257px, (min-width: 1280px) 193px, (min-width: 1024px) 187px, 169px"
+            />
           </Sword>
           <Sword data-sword="vergil">
-            <Image src={swordVergil} alt="" width={38} height={371} />
+            <Image
+              src={swordVergil}
+              alt=""
+              width={137}
+              height={1345}
+              sizes="(min-width: 1920px) 50px, (min-width: 1440px) 48px, 40px"
+            />
           </Sword>
           <Emblem data-emblem>
-            <Image src={emblem} alt="" fill sizes="87px" />
+            <Image src={emblem} alt="" fill sizes="96px" />
           </Emblem>
         </HeroFrame>
       </HeroBand>
