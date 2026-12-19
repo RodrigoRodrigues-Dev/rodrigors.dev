@@ -130,12 +130,16 @@ O botão primário do Hero usa a variante `soft` no contato. Hover e active do p
 
 ## Assets
 
-- Emblemas do seletor, PNG, ao lado de `ThemeSelector`.
-- Espadas e emblema da abertura, PNG, ao lado do Hero.
-- Monograma, indicador de disponibilidade, marca de emprego e ponta da régua, em SVG.
-- Favicon publicado em `src/app/icon.svg`, tema Dante.
-- `src/components/brand/favicon-vergil.svg` é o favicon Vergil ainda não publicado.
-- `src/components/brand/header-slash.svg` é a exportação da barra da marca. O cabeçalho desenha a mesma barra em SVG inline.
-- `src/components/layout/ChapterNav/close.svg` é a exportação do ícone de fechar. O menu desenha o mesmo traço em SVG inline.
+Os recursos visuais locais ficam em `src/assets/` e entram nos componentes por import estático com o alias `@/assets`.
 
-A conversão e a organização definitiva desses arquivos ficam para a etapa de assets.
+- `src/assets/images/hero/`: emblema da abertura e as duas espadas, em WebP lossless, na resolução original.
+- `src/assets/images/themes/`: emblemas do seletor, em WebP lossless, reduzidos para caber em 84 px. Essa origem cobre 28 px em DPR 3.
+- `src/assets/icons/`: monograma, indicador, marca de emprego, ponta da régua e os SVGs preservados de identidade.
+- Favicon publicado em `src/app/icon.svg`, tema Dante.
+- `src/assets/icons/favicon-vergil.svg` é o favicon Vergil ainda não publicado.
+- `src/assets/icons/header-slash.svg` guarda a exportação Dante da barra. O cabeçalho desenha a mesma forma em SVG inline, com as cores do tema.
+- `src/assets/icons/close.svg` guarda a exportação clara do ícone de fechar. O menu desenha o mesmo traço em SVG inline, com `currentColor`.
+
+Raster da interface usa WebP. Vetor permanece SVG. Imagens de projeto continuam no Cloudinary e não entram nesta pasta.
+
+O seletor baixa os dois emblemas, porque ambos ficam visíveis. As espadas continuam no HTML estático e o CSS esconde a do tema inativo. No Chromium medido, a espada oculta não foi transferida na carga inicial. O emblema da abertura permanece em 80 × 80 px: não há origem maior disponível.

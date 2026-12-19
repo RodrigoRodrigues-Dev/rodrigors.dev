@@ -27,7 +27,7 @@ Planejado, ainda não entregue:
 - Seções de projetos, experiência, competências e contato.
 - Rodapé e página 404 definitivos.
 - Integração completa com o Sanity e o Cloudinary.
-- Otimização de imagens, animações e SEO definitivo.
+- Animações e SEO definitivo.
 - Publicação da V2 e migração do domínio.
 
 ## Tecnologias

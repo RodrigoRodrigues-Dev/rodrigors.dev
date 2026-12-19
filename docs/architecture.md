@@ -17,10 +17,11 @@ A aplicação usa Next.js 16.5.2 com App Router, React 19.3.1 e TypeScript 5.9.3
 | `src/styles`                | Tokens, CSS global e condições responsivas                                |
 | `src/lib`                   | Fontes, registry de estilos, tema, contraste e metadata                   |
 | `src/config`                | Leitura de ambiente, sem segredos                                         |
+| `src/assets`                | Imagens e ícones locais da interface                                      |
 | `src/types`                 | Contratos internos, independentes do Sanity                               |
 | `e2e`                       | Playwright                                                                |
 
-`SiteFrame` e `SkipLink` ficam soltos em `layout/` porque cada um tem um único arquivo. Os demais componentes com estilos ou assets próprios têm pasta com o mesmo nome.
+`SiteFrame` e `SkipLink` ficam soltos em `layout/` porque cada um tem um único arquivo. Os demais componentes com estilos próprios têm pasta com o mesmo nome. As imagens locais não ficam ao lado do componente.
 
 ## Renderização
 
@@ -73,6 +74,14 @@ A indexação exige `ALLOW_INDEXING=true`, `VERCEL_ENV=production`, host igual a
 `/dev/foundation` envia `noindex` sempre. Em `VERCEL_ENV=production` a rota responde 404.
 
 Não há sitemap nem redirecionamentos da V2. As rotas históricas estão em [migration.md](migration.md).
+
+## Assets locais
+
+Imagens raster da interface entram como WebP em `src/assets/images`. Ícones permanecem SVG em `src/assets/icons`. Os componentes importam esses arquivos com `@/assets`. Não há `index.ts` de reexportação.
+
+O favicon ativo continua em `src/app/icon.svg`, pela convenção do App Router. Imagens de projeto hospedadas no Cloudinary não são copiadas para o repositório.
+
+Novas imagens locais seguem a mesma regra: original como fonte, WebP quando o arquivo for raster, SVG quando for vetor, e dimensão de origem justificada pelo maior tamanho de exibição e pelo DPR necessário.
 
 ## Limites atuais
 
