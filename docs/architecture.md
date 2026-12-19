@@ -1,71 +1,82 @@
-# Arquitetura da V2
+# Arquitetura
 
-A aplicação usa Next.js 16.5.2 com App Router, React 19.3.1 e TypeScript 5.9.3 em modo strict. O diretório `src/` concentra o código. O alias `@/` aponta para `src/`.
+A aplicação usa Next.js 16.5.2 com App Router, React 19.3.1 e TypeScript 5.9.3 em modo strict. O código vive em `src/`. O alias `@/` aponta para esse diretório.
 
 ## Diretórios
 
-| Caminho          | Responsabilidade                               |
-| ---------------- | ---------------------------------------------- |
-| `src/app`        | Rotas, layout e metadata                       |
-| `src/components` | Interface. Estilos ficam ao lado do componente |
-| `src/styles`     | Reset, tokens e custom properties              |
-| `src/lib`        | Fontes, registry de estilos, tema e metadata   |
-| `src/config`     | Leitura de ambiente, sem segredos              |
-| `src/types`      | Contratos de domínio, independentes do Sanity  |
-| `e2e`            | Playwright                                     |
+| Caminho                     | Responsabilidade                                                          |
+| --------------------------- | ------------------------------------------------------------------------- |
+| `src/app`                   | Rotas, layout, metadata e composição das páginas                          |
+| `src/components/brand`      | Wordmark e monograma                                                      |
+| `src/components/layout`     | Estrutura compartilhada: skip link, cabeçalho, navegação, coluna e rodapé |
+| `src/components/sections`   | Seções da Home. Hoje existe o Hero                                        |
+| `src/components/ui`         | Button e Availability                                                     |
+| `src/components/theme`      | Seletor de tema                                                           |
+| `src/components/foundation` | Página temporária do sistema visual                                       |
+| `src/services/content`      | Leitura, amostras e regras de conteúdo                                    |
+| `src/styles`                | Tokens, CSS global e condições responsivas                                |
+| `src/lib`                   | Fontes, registry de estilos, tema, contraste e metadata                   |
+| `src/config`                | Leitura de ambiente, sem segredos                                         |
+| `src/types`                 | Contratos internos, independentes do Sanity                               |
+| `e2e`                       | Playwright                                                                |
 
-A leitura do Sanity fica em `src/services/content`. Sem `SANITY_PROJECT_ID` e `SANITY_DATASET`, a Home usa amostras de perfil e experiência. Uma consulta publicada vazia não é substituída por essas amostras. Perfil e experiência ainda não existem no schema do Nuxt, então esses dois blocos continuam em amostra mesmo quando os projetos publicados puderem ser lidos. O cliente não grava no CMS.
-
-## Coluna
-
-A Home usa um quadro compartilhado (`ContentFrame`). Até 1279 px ele ocupa a faixa com os recuos da seção 09. A partir de 1280 px fica centralizado na área que sobra depois da régua de 120 px. Os ancoramentos são 1048, 1176, 1480 e 1680 px, nas larguras 1280, 1440, 1920 e 2560. O teto é 1680 px. Tipografia, botões e ilustrações do Hero têm curvas próprias; não seguem a mesma proporção da coluna. Os tokens estão em `src/styles/tokens.css`.
+`SiteFrame` e `SkipLink` ficam soltos em `layout/` porque cada um tem um único arquivo. Os demais componentes com estilos ou assets próprios têm pasta com o mesmo nome.
 
 ## Renderização
 
-Server Components são o padrão. O registry de styled-components é o limite cliente que coleta o CSS durante o SSR; os filhos continuam no servidor. `compiler.styledComponents` está ativo. A biblioteca não entra em `serverExternalPackages`. As rotas usam o runtime Node.
+Server Components são o padrão. Os limites de cliente atuais são:
 
-Tokens, reset e tema estão em CSS estático importado pelo layout. Um componente estilizado na página `/dev/foundation` confirma que o registry escreve CSS no HTML.
+- `StyledComponentsRegistry`, que coleta o CSS durante o SSR. Os filhos continuam no servidor.
+- `ThemeSelector`, que reage à escolha do visitante.
+- `ChapterNav`, que observa rolagem, progresso e teclado.
 
-O scaffold gerado nesta máquina trazia `cacheComponents` e `partialPrefetching`, ligados por preferência salva do `create-next-app`. A fundação não usa esse modo. O HTML da página não varia por visitante, então a geração estática permanece disponível.
+`compiler.styledComponents` está ativo. Tokens, reset e tema ficam em CSS estático importado pelo layout. A Home e `/dev/foundation` são prerenderizadas. O HTML não varia por visitante.
 
-## Tema
-
-Dante é o padrão e o tema sem JavaScript.
-
-A preferência fica em `localStorage`, na chave `theme`. O layout estático renderiza `<html data-theme="dante">`. Um script bloqueante, com texto fixo, lê a chave e só aceita `dante` ou `vergil`. Valor ausente ou inválido volta para Dante e é removido. O script roda antes da pintura do conteúdo. `suppressHydrationWarning` existe apenas no atributo `data-theme` de `<html>`: o documento estático não pode conhecer a preferência, e o script precisa ajustá-la antes da hidratação. Sem essa exceção, o React reverteria o atributo e o tema piscava depois da carga.
-
-### Opções rejeitadas
-
-- Cookie lido com `cookies()` no layout. O HTML já sai correto e não há erro de hidratação, mas o layout inteiro deixa de ser estático. Um script lendo o mesmo cookie seria redundante.
-- Cookie e script juntos. Dois mecanismos para o mesmo dado.
-- Cookie sem leitura no servidor e sem script. O HTML estático não muda.
-- Somente `localStorage` depois da hidratação. A primeira pintura seria Dante para quem escolheu Vergil.
-
-Sem JavaScript o conteúdo permanece no HTML, em Dante. A preferência salva só é aplicada quando o script executa. Essa é a troca aceita para manter o documento cacheável.
-
-A troca visual dura 240 ms, o limite superior do intervalo de 180 a 240 ms indicado na seção 09 do Figma. Não há curva de easing no arquivo; a transição usa `linear`. Com `prefers-reduced-motion: reduce`, a duração de transição de todos os elementos vai a `0s`, como o texto da seção pede: aplicar a mudança sem transição. A regra não fica restrita ao `html`, para alcançar também as transições dos componentes.
+`loadHomeContent` usa `cache()` do React. O layout e a página compartilham a mesma leitura na mesma requisição. A Home ainda não pede projetos, porque essa seção não é renderizada. O serviço `readProjects` permanece disponível para a integração futura.
 
 ## Conteúdo
 
-`Profile`, `Experience`, `Education`, `Project`, `Technology`, `SkillCategory` e `ProjectCaseStudy` vivem em `src/types/content.ts`. Hero, resumo e histórico devem sair do mesmo `Experience`. Disponibilidade (`open`, `selective`, `closed` ou ausente) não depende do vínculo. Freelance pode existir sem empresa. URLs de demonstração e repositório são opcionais para não enviar destinos privados ao navegador. O schema atual do Nuxt ainda exige `vercelUrl` e `githubUrl`; o mapeamento futuro descarta o que não for público. `routeName` permanece opaco.
+Os componentes visuais recebem dados por propriedades. Eles não importam `samples.ts` nem documentos do Sanity.
 
-Não há validação em runtime nesta etapa. Ela entra com a leitura do CMS. Nenhum catálogo local substitui um item removido.
+A origem atual da abertura são as amostras em `src/services/content/samples.ts`. Os contratos estão em `src/types/content.ts`. Hero, resumo e a linha de emprego saem do mesmo `Experience`. O nome profissional alimenta o Hero e o rodapé.
+
+## Tema
+
+Dante é o padrão estático e o tema sem JavaScript.
+
+1. O layout renderiza `<html data-theme="dante">`.
+2. Um script bloqueante no `head` lê `localStorage` na chave `theme`. Só aceita `dante` ou `vergil`. Valor inválido volta para Dante.
+3. O script aplica `data-theme` antes da pintura.
+4. Um segundo script, no fim do `body`, sincroniza `aria-pressed` dos seletores com o tema já aplicado.
+5. Na hidratação, `ThemeSelector` usa `useSyncExternalStore`. O snapshot do servidor é Dante, igual ao HTML estático. No cliente, o snapshot lê `data-theme`.
+6. A escolha manual atualiza o documento, tenta gravar a preferência e notifica todos os seletores montados.
+
+`data-theme` é o estado ativo da sessão. `localStorage` é só a persistência. Se a leitura ou a escrita falhar, a troca continua na sessão. Não há cookie nem outro armazenamento.
+
+`suppressHydrationWarning` existe apenas no `data-theme` de `<html>`, porque o documento estático não conhece a preferência e o script precisa ajustá-la antes da hidratação.
+
+Sem JavaScript, o conteúdo permanece no HTML em Dante.
+
+A transição de tema dura 240 ms e usa `linear`. Com `prefers-reduced-motion: reduce`, a duração vai a `0s`.
+
+### Opções rejeitadas
+
+- Cookie lido com `cookies()` no layout. O HTML sairia correto, mas a página deixaria de ser estática.
+- Aplicar a preferência só depois da hidratação. Quem escolheu Vergil veria Dante na primeira pintura.
 
 ## SEO
 
-Metadata API, `lang="pt-BR"` e `metadataBase` a partir de `SITE_URL`. Canonical da home em `/`. Open Graph básico.
+A Metadata API define `lang="pt-BR"`, canonical da Home e Open Graph básico. O nome nos metadados ainda não lê o contrato do perfil.
 
-A indexação só é permitida quando as quatro condições valem ao mesmo tempo: `ALLOW_INDEXING=true`, `VERCEL_ENV=production`, host igual à origem de `SITE_URL` e caminho fora de `/dev`. O HTML estático não enxerga o host da requisição. Por isso o metadata da página usa apenas o par flag + ambiente de produção, e `src/proxy.ts` acrescenta `X-Robots-Tag: noindex` quando o host não é o canônico ou o caminho é temporário. Um cabeçalho `noindex` prevalece sobre um meta `index`. As páginas continuam estáticas. `robots.ts` lê o host em tempo de requisição, então o arquivo também distingue o alias temporário sem tornar o restante do app dinâmico.
+A indexação exige `ALLOW_INDEXING=true`, `VERCEL_ENV=production`, host igual a `SITE_URL` e caminho fora de `/dev`. `src/proxy.ts` envia `X-Robots-Tag: noindex` nos demais casos, sem tornar as páginas dinâmicas.
 
-`/dev/foundation` envia `noindex` sempre. Em `VERCEL_ENV=production` a rota responde 404, mesmo que `ENABLE_FOUNDATION_PAGE` esteja ligado. Fora da produção definitiva, a página só existe com essa flag.
+`/dev/foundation` envia `noindex` sempre. Em `VERCEL_ENV=production` a rota responde 404.
 
-Não há sitemap nem redirecionamento. As rotas históricas continuam listadas em [migration.md](migration.md): `/`, `/AboutMe`, `/Projects/Nike`, `/Projects/CoinPulse`, `/Projects/Weather App` e `/Projects/Cooks Delight`.
+Não há sitemap nem redirecionamentos da V2. As rotas históricas estão em [migration.md](migration.md).
 
-## Limitações
+## Limites atuais
 
-- A Home definitiva, a navegação e o CMS não fazem parte desta etapa.
-- O seletor de tema da fundação não é o controle visual aprovado.
-- A preferência de tema não é aplicada sem JavaScript.
-- O Next.js incorpora variáveis de ambiente no build do servidor quando o acesso é estático. O build de validação liga `ENABLE_FOUNDATION_PAGE`. O build de produção futuro deve desligar essa variável.
-- Não há valores de `z-index` no Figma. Nenhum token de empilhamento foi criado.
-- `eslint-plugin-import@2.32.0`, `eslint-plugin-jsx-a11y@6.10.2` e `eslint-plugin-react@7.37.5` são as últimas versões publicadas e declaram peer até o ESLint 9. O `eslint-config-next@16.5.2` aceita ESLint `>=9`. O projeto fixa o ESLint 9.39.5. O npm avisa que essa linha está depreciada em favor da 10, mas a 10 deixa esses três plugins com peer inválido. Não usamos `--force` nem `--legacy-peer-deps`.
+- Projetos, experiência completa, competências e contato ainda não estão na Home.
+- O currículo permanece sem URL nas amostras.
+- A leitura do CMS de perfil e experiência ainda não substitui as amostras.
+- ESLint permanece na linha 9.39.5 porque os plugins usados declaram peer até essa versão.
