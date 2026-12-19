@@ -1,6 +1,6 @@
 # Ambientes, migração e recuperação
 
-Este é um plano para o primeiro build. As instruções abaixo não indicam que a infraestrutura já está configurada.
+Este documento descreve a separação de ambientes e a migração futura. A V2 ainda não substitui o site em uso.
 
 | Contexto     | Origem             | Destino futuro                               | Dados                                        |
 | ------------ | ------------------ | -------------------------------------------- | -------------------------------------------- |
@@ -11,9 +11,7 @@ Este é um plano para o primeiro build. As instruções abaixo não indicam que 
 
 ## Conexão da V2
 
-Em 16 de dezembro de 2026 o CLI da Vercel, versão consultada 69.4.0, respondeu `Logged out` nesta máquina. Nenhum projeto foi criado e nenhum domínio foi associado. `rodrigors.dev` e `rodrigodev.pro` continuam no site Nuxt.
-
-Quando houver login, o comando é `vercel link` num projeto novo, com `main` em Production e `dev` em Preview. As variáveis ficam só no painel:
+`rodrigors.dev` e `rodrigodev.pro` continuam no site Nuxt até a migração. A V2 deve usar um projeto próprio, com `main` em Production e `dev` em Preview. Os domínios atuais não entram nessa conexão. As variáveis ficam só no painel:
 
 | Ambiente    | ALLOW_INDEXING | ENABLE_FOUNDATION_PAGE | SITE_URL                                    |
 | ----------- | -------------- | ---------------------- | ------------------------------------------- |
@@ -21,7 +19,7 @@ Quando houver login, o comando é `vercel link` num projeto novo, com `main` em 
 | Preview     | false          | true                   | URL temporária da branch                    |
 | Production  | false          | false                  | URL temporária de main, não o domínio atual |
 
-Os endereços estáveis e o commit servido ainda não existem. Uma mudança em `dev` não foi publicada e não alterou `main`, o Nuxt nem o catálogo.
+A troca do domínio é uma etapa separada. Uma mudança em `dev` não deve alterar `main`, o Nuxt nem o catálogo público.
 
 ## Primeiro build
 

@@ -1,49 +1,50 @@
-# Plano de implementação da V2
+# Plano de implementação
 
-Usar a página principal do Figma, seções 01 a 09. A seção 07 descreve o conteúdo, a 08 os estados e a 09 as aberturas responsivas. A 404 é uma referência visual. A seção 1 está concluída na fundação. As etapas seguintes continuam abertas.
+A página principal do Figma continua sendo a referência visual. A seção 07 descreve o conteúdo, a 08 os estados e a 09 as aberturas responsivas.
 
-## 1. Fundação
+## Implementado
 
-- [x] Planejar a estrutura antes de instalar dependências. Verificar compatibilidade de Next.js App Router, TypeScript strict, styled-components com SSR, Motion, Vitest, Testing Library e Playwright.
-- [x] Criar tokens de cor, espaçamento e tipografia. Conferir Barlow, Barlow Condensed, IBM Plex Mono e Cormorant Garamond e as licenças de fontes e assets antes de publicar.
-- [x] Preparar configuração de ambiente de exemplo sem valores reais. Manter leitura do CMS no servidor. Gerar scripts reproduzíveis para build, lint, tipos, testes e execução local.
-- [x] Preparar CI em pull requests para dev e main. Bloquear a promoção se tipos, lint, testes ou build falharem. Exercitar os testes de navegador em ambiente isolado.
+- Fundação com Next.js, TypeScript strict, styled-components com SSR, Vitest e Playwright.
+- Tokens, temas Dante e Vergil, foco visível e movimento reduzido.
+- Cabeçalho, navegação por capítulos, abertura da Home e rodapé mínimo.
+- Conteúdo da abertura separado dos componentes, com contratos internos e amostras locais.
+- Semântica da Home, salto para o conteúdo principal e sincronização dos seletores de tema.
+- CI em pull requests e pushes para `dev` e `main`.
 
-## 2. Interface
+## Parcialmente implementado
 
-Cabeçalho, navegação por capítulos, Hero e resumo profissional já estão na Home. A lista de projetos, a trajetória, as skills e o contato continuam abertos.
+- Home: a abertura existe; projetos, experiência, competências e contato ainda são âncoras vazias.
+- Conteúdo: contratos e amostras existem; a leitura publicada de perfil e experiência ainda não substitui as amostras.
+- Projetos: leitura, mapeamento e testes existem; a seção visual ainda não foi montada.
+- SEO: metadata básica e bloqueio de indexação existem; sitemap, canonical definitivo e imagem de compartilhamento ainda não.
+- Acessibilidade: teclado, foco e refluxo da abertura foram exercitados; a auditoria completa depende das seções seguintes.
 
-- [ ] Construir estrutura, Hero, régua, capítulos, projetos, trajetória, competências, contato e rodapé. Preservar o conteúdo essencial no HTML inicial.
-- [ ] Dante no primeiro acesso. Persistir a escolha de Vergil e aplicá-la antes da primeira pintura. Validar recarregamento e transição entre estudos sem troca de cor indesejada.
-- [ ] Preservar foco e posição ao retornar à lista. Confirmar âncoras com cabeçalho fixo, menu com teclado e Escape, indicador de capítulo e fundo em ambos os temas.
-- [ ] Implementar estudos de caso e a 404 em etapa própria. Conferir carregamento, erro, contingência, lista vazia, conteúdo arquivado, ausência de mídia e falha de cópia.
-- [ ] Manter rótulos traduzíveis e formatação de datas por localidade. Entregar em português brasileiro primeiro.
+## Pendente
 
-## 3. Conteúdo
+- Otimização dos assets e conversão para WebP.
+- Animações e microinterações.
+- Seção de projetos.
+- Experiência.
+- Skills.
+- Contato.
+- Rodapé definitivo.
+- Página 404 definitiva.
+- Integração completa com o CMS.
+- SEO definitivo.
+- Integração e validação dos ambientes de deploy.
+- Migração do domínio e redirecionamentos.
+- Homologação final.
 
-- [ ] Aplicar [o contrato editorial](cms-architecture.md). Criar amostras para emprego ativo, atuação freelance, vínculos simultâneos e ausência de emprego, variando a disponibilidade de modo independente.
-- [ ] Testar projeto completo, sem estudo, sem link, sem mídia, privado, arquivado, despublicado e com rota antiga. Verificar que ocultar um item não substitui o restante do catálogo pela cópia local.
-- [ ] Validar atualização depois de publicar, expiração do cache, rejeição de webhook inválido e indisponibilidade de Sanity e Cloudinary separadamente.
-- [ ] Conferir metadados por projeto, imagem de compartilhamento e descrição alternativa. Para casos sem metadados próprios, usar título e resumo publicados.
+## Dependências externas
 
-## 4. Validação
+- Sanity, para o conteúdo publicado.
+- Cloudinary, para a mídia dos projetos.
+- Vercel, para preview e produção da V2.
+- Domínio atual, que permanece no site Nuxt até a migração.
 
-- [ ] Comparar capturas com o Figma nos dois temas em 320, 390, 768, 1280 e 1440 px. Exercitar também 360, 1024, 1366 e 1920 px. Validar sem overflow com títulos longos e zoom de 200%.
-- [ ] Cobrir teclado, leitor de tela, foco, contraste, redução de movimento, fluxo sem JavaScript, imagens indisponíveis e sucesso ou bloqueio do clipboard. Usar WCAG 2.2 AA como alvo.
-- [ ] Registrar mediana de três execuções Lighthouse com configuração equivalente. Metas de 95 por categoria, LCP até 2,5 s, CLS até 0,1 e INP até 200 ms. Avaliar métricas de campo no percentil 75 quando houver amostra suficiente. Distinguir medições de laboratório e de campo.
-- [ ] Validar [isolamento, rotas e rollback](migration.md) antes de publicar.
+## Validação ainda aberta
 
-## 5. Eventos propostos
-
-Avaliar suporte do plano de analytics antes de integrar. Medir apenas interações reais em produção, sem contato pessoal, URLs privadas ou texto livre nos eventos. Validar privacidade antes da ativação.
-
-| Evento                                    | Quando disparar                                          |
-| ----------------------------------------- | -------------------------------------------------------- |
-| resume_download                           | Clique no PDF, sem inferir download concluído            |
-| project_open, case_study_open             | Acesso à aplicação ou ao estudo, identificando o projeto |
-| github_click, linkedin_click, email_click | Acionamento do destino, sem inferir envio de mensagem    |
-| email_copy                                | Somente após confirmação de cópia                        |
-| theme_change                              | Troca explícita pelo visitante                           |
-| project_video_play                        | Início de reprodução solicitado pelo visitante           |
-
-Evitar contagem duplicada por hidratação ou navegação de retorno. Não interpretar cliques como contratações.
+- Comparação visual com o Figma nas seções futuras.
+- Conteúdo longo, zoom e leitor de tela nas páginas completas.
+- Metas de Lighthouse depois que a Home definitiva existir.
+- Isolamento, rotas e rollback descritos em [migration.md](migration.md).
