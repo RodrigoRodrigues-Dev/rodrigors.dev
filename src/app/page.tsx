@@ -16,7 +16,7 @@ export default async function Home() {
   const selection = selectExperience(content.experiences, today);
 
   return (
-    <>
+    <main id="conteudo" tabIndex={-1}>
       <Hero
         profile={content.profile}
         selection={selection}
@@ -27,6 +27,6 @@ export default async function Home() {
       {placeholders.map(([id, label]) => (
         <section id={id} key={id} aria-label={label} />
       ))}
-    </>
+    </main>
   );
 }

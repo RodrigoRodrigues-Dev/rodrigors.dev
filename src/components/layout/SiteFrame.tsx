@@ -18,7 +18,7 @@ export function SiteFrame({
 }: SiteFrameProps) {
   return (
     <>
-      <SkipLink href="#inicio" data-surface="dark">
+      <SkipLink href="#conteudo" data-surface="dark">
         Pular para o conteúdo
       </SkipLink>
       <ChapterLayout>

@@ -2,7 +2,10 @@ import styled from "styled-components";
 
 import { media } from "@/styles/media";
 
-export const Page = styled.main`
+export const Page = styled.main.attrs({
+  id: "conteudo",
+  tabIndex: -1,
+})`
   width: min(100%, var(--layout-content-max));
   margin-inline: auto;
   padding: var(--space-32) var(--layout-inline-compact) var(--space-72);
