@@ -5,6 +5,7 @@ import {
   employmentLine,
   selectExperience,
   summaryContext,
+  summaryLabel,
 } from "./select-experience";
 
 const today = "2026-12-16";
@@ -108,6 +109,48 @@ describe("selectExperience", () => {
     expect(employmentLine(current)).toBe("Front-end Júnior na eCatálogos");
     expect(summaryContext(current, today)).toBe(
       "Front-end Jr. · desde mai/2026",
+    );
+  });
+
+  it("keeps a role active when the end date is still in the future", () => {
+    const ending = experienceFixture({
+      id: "ending",
+      endDate: "2026-12-31",
+    });
+
+    expect(selectExperience([ending], today)).toEqual({
+      experience: ending,
+      showHeroLine: true,
+    });
+    expect(summaryContext(ending, today)).toBe(
+      "Front-end Jr. · desde mai/2026",
+    );
+  });
+
+  it("returns no role when the history is empty", () => {
+    expect(selectExperience([], today)).toEqual({
+      experience: null,
+      showHeroLine: false,
+    });
+  });
+
+  it("labels the summary from the selection without treating a closed role as current", () => {
+    const current = experienceFixture({ id: "current" });
+    const closed = experienceFixture({
+      id: "closed",
+      startDate: "2024-02-01",
+      endDate: "2025-11-30",
+    });
+
+    expect(summaryLabel({ experience: current, showHeroLine: true })).toBe(
+      "Em produção",
+    );
+    expect(summaryLabel({ experience: closed, showHeroLine: false })).toBe(
+      "Última experiência",
+    );
+    expect(summaryLabel({ experience: null, showHeroLine: false })).toBeNull();
+    expect(summaryContext(closed, today)).toBe(
+      "Front-end Jr. · fev/2024 – nov/2025",
     );
   });
 });
