@@ -29,6 +29,7 @@ Server Components são o padrão. Os limites de cliente atuais são:
 
 - `StyledComponentsRegistry`, que coleta o CSS durante o SSR. Os filhos continuam no servidor.
 - `ThemeSelector`, que reage à escolha do visitante.
+- `HeroThemeMotion`, que observa as trocas explícitas na Home e controla os efeitos locais sem renderizar a cada quadro.
 - `ChapterNav`, que observa rolagem, progresso e teclado.
 
 `compiler.styledComponents` está ativo. Tokens, reset e tema ficam em CSS estático importado pelo layout. A Home e `/dev/foundation` são prerenderizadas. O HTML não varia por visitante.
@@ -58,7 +59,7 @@ Dante é o padrão estático e o tema sem JavaScript.
 
 Sem JavaScript, o conteúdo permanece no HTML em Dante.
 
-A transição de tema dura 240 ms e usa `linear`. Com `prefers-reduced-motion: reduce`, a duração vai a `0s`.
+O seletor indica o destino imediatamente. A Home anima a troca conforme o [sistema visual](design-system.md#movimento). Com `prefers-reduced-motion: reduce`, a troca é imediata e não cria camadas de animação.
 
 ### Opções rejeitadas
 

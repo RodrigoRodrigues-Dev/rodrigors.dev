@@ -13,6 +13,45 @@ export const HeroSection = styled.section`
   background-image: var(--gradient-opening);
   color: var(--color-text-inverse);
 
+  &[data-theme-motion] {
+    isolation: isolate;
+    overflow: clip;
+  }
+
+  &[data-theme-motion] [data-action="projects"] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  [data-palette] {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  > [data-palette] {
+    background-image: var(--gradient-opening);
+  }
+
+  [data-action="projects"]:not(:hover):not(:active) > [data-palette] {
+    background-color: var(--color-accent);
+    border-radius: inherit;
+  }
+
+  ${media.from768} {
+    &[data-theme-motion] [data-mark-name] [aria-hidden] {
+      transition: color var(--motion-duration-theme) linear;
+    }
+  }
+
+  > canvas {
+    position: absolute;
+    z-index: 2;
+    pointer-events: none;
+    mix-blend-mode: plus-lighter;
+  }
+
   ${media.from1440} {
     --type-hero-title: min(
       var(--type-hero-title-wide),

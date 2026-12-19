@@ -27,7 +27,7 @@ export function ThemeSelector() {
   );
 
   function selectTheme(next: Theme) {
-    applyTheme(next);
+    if (next !== getThemeSnapshot()) applyTheme(next);
   }
 
   return (

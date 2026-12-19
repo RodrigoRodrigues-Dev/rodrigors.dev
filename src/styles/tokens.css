@@ -80,10 +80,28 @@
   --motion-duration-theme-min: 180ms;
   --motion-duration-theme-max: 240ms;
   --motion-duration-theme: var(--motion-duration-theme-max);
+
+  /* Additive light, distinct from the interface contrast tokens. */
+  --fx-glint: #ffeedd;
+  --fx-ember: #ff220a;
+  --fx-flame: #ff2500;
+  --fx-smoke: #ff2400;
+  --fx-spark: #fff4a9;
+  --fx-trail: #62caff;
 }
 
 :root,
 [data-theme="dante"] {
+  --fx-aura: #ea0b05;
+  --fx-edge: #ff3415;
+  --fx-tip: #ffad49;
+  --fx-light: #ff3915;
+  --fx-core: #ff9638;
+  --fx-shard: #ff3815;
+  --fx-shard-bright: #ff9f49;
+  --fx-streak: #ff8751;
+  --fx-streak-core: #ff5215;
+  --fx-dust: #ffb544;
   --color-background: var(--palette-dante-ivory);
   --color-surface: var(--palette-dante-black);
   --color-surface-raised: var(--palette-dante-dark);
@@ -109,6 +127,16 @@
 }
 
 [data-theme="vergil"] {
+  --fx-aura: #006cff;
+  --fx-edge: #4ebaff;
+  --fx-tip: #a6f0ff;
+  --fx-light: #439eff;
+  --fx-core: #7bdcff;
+  --fx-shard: #398aff;
+  --fx-shard-bright: #b5eaff;
+  --fx-streak: #95eaff;
+  --fx-streak-core: #43afff;
+  --fx-dust: #81caff;
   --color-background: var(--palette-vergil-neutral-50);
   --color-surface: var(--palette-vergil-neutral-950);
   --color-surface-raised: var(--palette-vergil-neutral-800);

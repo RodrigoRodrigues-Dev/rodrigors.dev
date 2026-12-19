@@ -120,7 +120,11 @@ Espadas e emblema usam `z-index: 1` local, acima do fundo da abertura.
 
 ## Movimento
 
-A troca de tema dura 240 ms, o máximo do intervalo de 180 a 240 ms. Não há curva definida; a função é `linear`. Com movimento reduzido, a duração vai a `0s`. Animações de abertura ainda não existem.
+A escolha é imediata. As transições simples de cor continuam lineares em 240 ms. Só a troca explícita na Home dispara a sequência do Hero: corte diagonal para Vergil (600 ms) e arco radial para Dante (760 ms). Abaixo de 768 px, o eixo passa para a barra da marca e os tempos caem para 500 e 620 ms, respectivamente. O emblema recebe luz secundária quando visível, a partir de 1440 px.
+
+`HeroThemeMotion` usa Web Animations nos contêineres das espadas e na revelação da paleta. `motionGeometry` mede a arte uma vez por troca e `themeLight` desenha luz e partículas em um canvas local com tokens `--fx-*`. Se a imagem não estiver pronta ao fim da saída (22%), a luz se dissipa sem repetir a entrada quando a imagem chegar.
+
+Outra escolha interrompe a anterior. Redimensionar ou ativar movimento reduzido encerra a sequência. Com movimento reduzido, não há animação. A carga inicial e a restauração do tema também não disparam o efeito.
 
 ## Componentes na Home
 

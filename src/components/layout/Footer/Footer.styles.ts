@@ -20,6 +20,11 @@ export const FooterRoot = styled.footer`
   p {
     margin: 0;
   }
+
+  ${ContentFrame} > p:last-of-type {
+    flex-grow: 1;
+    text-align: right;
+  }
 `;
 
 export const ThemeLabel = styled.span`

@@ -40,6 +40,7 @@ import {
   Title,
 } from "./Hero.styles";
 import { Emblem, Sword } from "./HeroArtwork.styles";
+import { HeroThemeMotion } from "./HeroThemeMotion";
 
 type HeroProps = {
   profile: Profile;
@@ -171,6 +172,7 @@ export function Hero({
           </Emblem>
         </HeroFrame>
       </HeroBand>
+      <HeroThemeMotion />
     </HeroSection>
   );
 }

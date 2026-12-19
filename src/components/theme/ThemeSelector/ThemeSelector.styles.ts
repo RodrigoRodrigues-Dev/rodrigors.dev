@@ -54,9 +54,6 @@ export const ThemeButton = styled.button`
     flex: 1 1 140px;
     min-height: 44px;
   }
-  transition-property: background-color, color;
-  transition-duration: var(--motion-duration-theme);
-  transition-timing-function: linear;
 
   [data-theme="dante"] &[data-theme-choice="dante"],
   [data-theme="vergil"] &[data-theme-choice="vergil"] {

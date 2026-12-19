@@ -14,16 +14,20 @@ export const Sword = styled.div`
   }
 
   ${media.from768} {
-    &[data-sword="dante"] {
+    [data-theme="dante"] &[data-sword="dante"],
+    [data-theme="vergil"] &[data-sword="vergil"],
+    &[data-leaving] {
       display: block;
+    }
+
+    &[data-sword="dante"] {
       top: 60px;
       right: calc(58.4px + (100cqw - 768px) * 18.4 / 256);
       width: calc(141.2px + (100cqw - 768px) * 28 / 256);
       height: calc(242px + (100cqw - 768px) * 48 / 256);
     }
 
-    [data-theme="vergil"] &[data-sword="vergil"] {
-      display: block;
+    &[data-sword="vergil"] {
       top: 60px;
       right: calc(118.6px - (100cqw - 768px) * 19.4 / 256);
       width: calc(119px + (100cqw - 768px) * 27.8 / 256);
@@ -48,7 +52,7 @@ export const Sword = styled.div`
       height: calc(290px + (100cqw - 1024px) * 30 / 170);
     }
 
-    [data-theme="vergil"] &[data-sword="vergil"] {
+    &[data-sword="vergil"] {
       right: calc(99.2px + (100cqw - 1024px) * 25.8 / 170);
       width: calc(146.8px + (100cqw - 1024px) * 15.2 / 170);
       height: calc(290px + (100cqw - 1024px) * 30 / 170);
@@ -63,7 +67,7 @@ export const Sword = styled.div`
       height: 330px;
     }
 
-    [data-theme="vergil"] &[data-sword="vergil"] {
+    &[data-sword="vergil"] {
       top: 61px;
       right: 64px;
       width: 162px;
@@ -79,7 +83,7 @@ export const Sword = styled.div`
       height: calc(367px + (100cqw - var(--layout-stage-1440)) * 0.1521422704);
     }
 
-    [data-theme="vergil"] &[data-sword="vergil"] {
+    &[data-sword="vergil"] {
       top: calc(70px - (100cqw - var(--layout-stage-1440)) / 120);
       right: auto;
       left: calc(816px + (100cqw - var(--layout-stage-1440)) * 205 / 480);
@@ -109,7 +113,7 @@ export const Sword = styled.div`
       );
     }
 
-    [data-theme="vergil"] &[data-sword="vergil"] {
+    &[data-sword="vergil"] {
       top: 66px;
       left: min(
         1159px,
@@ -126,8 +130,8 @@ export const Sword = styled.div`
     }
   }
 
-  [data-theme="vergil"] &[data-sword="dante"] {
-    display: none;
+  img[data-failed] {
+    visibility: hidden;
   }
 `;
 
