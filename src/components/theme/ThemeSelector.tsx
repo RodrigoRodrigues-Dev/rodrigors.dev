@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 import {
   applyTheme,
@@ -12,6 +12,9 @@ import {
 import emblemDante from "./emblem-dante.png";
 import emblemVergil from "./emblem-vergil.png";
 import { Emblem, ThemeButton, ThemeGroup } from "./ThemeSelector.styles";
+
+const useClientLayoutEffect =
+  typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 const options = [
   { theme: "dante", label: "DANTE", emblem: emblemDante },
@@ -32,10 +35,10 @@ function themeFromDocument(): Theme {
 export function ThemeSelector() {
   const [theme, setTheme] = useState<Theme>(DEFAULT_THEME);
 
-  useEffect(() => {
-    // localStorage and the pre-paint script are not available to the server render.
-    // Reading them during render would make aria-pressed diverge from the HTML.
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- sync the control after hydration
+  useClientLayoutEffect(() => {
+    // The server HTML always starts on Dante. The blocking script may already
+    // have switched data-theme, and the painted selection follows that attribute.
+    // Align the accessible state before the browser paints this update.
     setTheme(themeFromDocument());
   }, []);
 
@@ -50,6 +53,7 @@ export function ThemeSelector() {
         <ThemeButton
           key={option.theme}
           type="button"
+          data-theme-choice={option.theme}
           aria-pressed={theme === option.theme}
           onClick={() => selectTheme(option.theme)}
         >

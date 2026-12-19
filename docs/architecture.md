@@ -16,6 +16,10 @@ A aplicação usa Next.js 16.5.2 com App Router, React 19.3.1 e TypeScript 5.9.3
 
 A leitura do Sanity fica em `src/services/content`. Sem `SANITY_PROJECT_ID` e `SANITY_DATASET`, a Home usa amostras de perfil e experiência. Uma consulta publicada vazia não é substituída por essas amostras. Perfil e experiência ainda não existem no schema do Nuxt, então esses dois blocos continuam em amostra mesmo quando os projetos publicados puderem ser lidos. O cliente não grava no CMS.
 
+## Coluna
+
+A Home usa um quadro compartilhado (`ContentFrame`). Até 1279 px ele ocupa a faixa com os recuos da seção 09. A partir de 1280 px fica centralizado na área que sobra depois da régua de 120 px. Os ancoramentos são 1048, 1176, 1480 e 1680 px, nas larguras 1280, 1440, 1920 e 2560. O teto é 1680 px. Tipografia, botões e ilustrações do Hero têm curvas próprias; não seguem a mesma proporção da coluna. Os tokens estão em `src/styles/tokens.css`.
+
 ## Renderização
 
 Server Components são o padrão. O registry de styled-components é o limite cliente que coleta o CSS durante o SSR; os filhos continuam no servidor. `compiler.styledComponents` está ativo. A biblioteca não entra em `serverExternalPackages`. As rotas usam o runtime Node.

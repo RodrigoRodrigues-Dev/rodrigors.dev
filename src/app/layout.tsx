@@ -2,7 +2,7 @@ import { SiteFrame } from "@/components/layout/SiteFrame";
 import { fontVariables } from "@/lib/fonts";
 import { createSiteMetadata } from "@/lib/metadata";
 import StyledComponentsRegistry from "@/lib/registry";
-import { themeInitScript } from "@/lib/theme-script";
+import { themeChoiceScript, themeInitScript } from "@/lib/theme-script";
 import { loadHomeContent } from "@/services/content/load-home";
 
 import "@/styles/global.css";
@@ -29,6 +29,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
             {children}
           </SiteFrame>
         </StyledComponentsRegistry>
+        <script dangerouslySetInnerHTML={{ __html: themeChoiceScript }} />
       </body>
     </html>
   );

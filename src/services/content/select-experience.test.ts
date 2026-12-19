@@ -107,7 +107,7 @@ describe("selectExperience", () => {
 
     expect(employmentLine(current)).toBe("Front-end Júnior na eCatálogos");
     expect(summaryContext(current, today)).toBe(
-      "Front-end Júnior · desde mai/2026",
+      "Front-end Jr. · desde mai/2026",
     );
   });
 });

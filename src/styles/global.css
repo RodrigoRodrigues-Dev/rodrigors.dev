@@ -8,11 +8,39 @@
 
 html {
   background-color: var(--color-background);
+  font-synthesis: none;
   color: var(--color-text-primary);
   text-size-adjust: 100%;
+  scroll-padding-top: calc(
+    var(--layout-chapter-bar) + var(--layout-header-mobile)
+  );
   transition-property: background-color, color;
   transition-duration: var(--motion-duration-theme);
   transition-timing-function: linear;
+}
+
+@media (min-width: 768px) {
+  html {
+    scroll-padding-top: calc(var(--layout-chapter-bar) + 84px);
+  }
+}
+
+@media (min-width: 1280px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+}
+
+@media (min-width: 1440px) {
+  html {
+    scroll-padding-top: var(--layout-header-desktop);
+  }
+}
+
+@media (min-width: 1920px) {
+  html {
+    scroll-padding-top: var(--layout-header-wide);
+  }
 }
 
 body {
@@ -76,6 +104,7 @@ a:hover {
   outline: none;
 }
 
+[data-surface="dark"]:focus-visible,
 [data-surface="dark"] :focus-visible {
   outline-color: var(--color-focus-on-dark);
 }

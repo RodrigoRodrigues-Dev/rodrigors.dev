@@ -4,6 +4,10 @@ export const sampleProfile: Profile = {
   professionalTitle: "Desenvolvedor Front-end",
   description:
     "Desenvolvo sistemas de vendas na web e aplicativos com sincronização offline usando React, Next.js e React Native.",
+  compactDescription:
+    "Crio sistemas de vendas e apps com sincronização offline.",
+  regularDescription:
+    "Crio interfaces para vendas na web e em apps com sincronização offline.",
   biography: "",
   availability: "open",
   resumeUrl: null,
@@ -26,6 +30,7 @@ export const employedExperience: Experience = {
   company: "eCatálogos",
   position: "Desenvolvedor Front-end Júnior",
   shortPosition: "Front-end Júnior",
+  compactPosition: "Front-end Jr.",
   startDate: "2026-05-01",
   endDate: null,
   isPrimary: true,

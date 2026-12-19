@@ -13,10 +13,14 @@ type SiteFrameProps = {
 export function SiteFrame({ resumeUrl, children }: SiteFrameProps) {
   return (
     <>
-      <SkipLink href="#inicio">Pular para o conteúdo</SkipLink>
-      <Header resumeUrl={resumeUrl} />
-      <ChapterLayout>{children}</ChapterLayout>
-      <Footer />
+      <SkipLink href="#inicio" data-surface="dark">
+        Pular para o conteúdo
+      </SkipLink>
+      <ChapterLayout>
+        <Header resumeUrl={resumeUrl} />
+        {children}
+        <Footer />
+      </ChapterLayout>
     </>
   );
 }

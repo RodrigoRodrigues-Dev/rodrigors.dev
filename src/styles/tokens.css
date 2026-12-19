@@ -43,10 +43,31 @@
   --layout-inline-compact: 16px;
   --layout-inline-mobile: 24px;
   --layout-inline-desktop: 72px;
-  --layout-content-max: 1176px;
+  /* Area beside the 120px rail, and the column centered inside it. */
+  --layout-stage-1280: 1160px;
+  --layout-stage-1440: 1320px;
+  --layout-stage-1920: 1800px;
+  --layout-stage-2560: 2440px;
+  --layout-content-1280: 1048px;
+  --layout-content-1440: 1176px;
+  --layout-content-1920: 1480px;
+  --layout-content-cap: 1680px;
+  --layout-content-max: var(--layout-content-1440);
   --layout-rail: 120px;
   --layout-header-desktop: 88px;
+  --layout-header-wide: 96px;
   --layout-header-mobile: 112px;
+  --type-hero-mark-1440: 94px;
+  --type-hero-mark-1920: 112px;
+  --type-hero-mark-2560: 120px;
+  --type-hero-title-1440: 26px;
+  --type-hero-title-wide: 28px;
+  --type-hero-name-1440: 36px;
+  --type-hero-name-wide: 40px;
+  --type-hero-copy-1440: 20px;
+  --type-hero-copy-wide: 22px;
+  --size-hero-control-1440: 48px;
+  --size-hero-control-wide: 54px;
   --layout-chapter-bar: 48px;
   --size-target: 44px;
 

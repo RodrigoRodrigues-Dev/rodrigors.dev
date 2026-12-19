@@ -70,12 +70,19 @@ Tokens de espaço repetidos: 8, 12, 16, 24, 32, 40 e 72. Variáveis ímpares do 
 
 A seção 09, nó `460:57`, define as aberturas. Os frames `460:223` e `460:437` são as aberturas de 320 px, Dante e Vergil. Também existem as cópias `446:4224` e `446:4269`.
 
-| Largura     | Composição                                                                                                     |
-| ----------- | -------------------------------------------------------------------------------------------------------------- |
-| 320         | Margem de 16 px. Faixa de capítulos com 48 px. Cabeçalho seguinte com 112 px. Ações empilhadas.                |
-| 390         | Margem de 24 px, no mesmo grupo “390 e 320 px” da seção 09.                                                    |
-| 768         | A régua lateral sai. Entra a faixa superior.                                                                   |
-| 1280 e 1440 | Régua de 120 px. Conteúdo interno limitado a 1176 px. Inset de 72 px na coluna de 1320 px. Cabeçalho de 88 px. |
+| Largura      | Composição                                                                                                                  |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------- |
+| 320          | Margem de 16 px. Faixa de capítulos com 48 px. Cabeçalho seguinte com 112 px. Ações empilhadas.                             |
+| 390          | Margem de 24 px, no mesmo grupo “390 e 320 px” da seção 09.                                                                 |
+| 768          | Margem de 40 px e coluna de 688 px. Resumo em duas colunas e duas linhas. Abertura de 858 px. Frames `460:164` e `460:378`. |
+| 1024         | Margem de 48 px e coluna de 928 px. Marca de 78 px. Resumo ainda em duas linhas. Frames `489:259` e `489:319`.              |
+| 1194         | Margem de 56 px e coluna de 1082 px. Resumo em quatro colunas. Abertura de 690 px. Frames `489:379` e `489:444`.            |
+| 1280         | Régua de 120 px. Coluna de 1048 px, com 56 px de cada lado da área útil de 1160 px.                                         |
+| 1440         | A mesma régua. Coluna de 1176 px e margem de 72 px. Cabeçalho de 88 px.                                                     |
+| 1920         | Coluna de 1480 px e margem de 160 px. Cabeçalho de 96 px. Frames `481:3` e `481:392`.                                       |
+| 2560 e acima | Coluna limitada a 1680 px. Margem de 380 px em 2560 e o excedente fica nas laterais. Frames `481:778` e `481:1167`.         |
+
+Entre 1280 e 2560 a coluna cresce em linha reta: de 1440 a 1920 soma `(viewport - 1440) × 304 / 480`; de 1920 a 2560 soma `(viewport - 1920) × 200 / 640`. A conta usa a largura disponível ao lado da régua, não `100vw`. O fundo continua na largura toda. A régua permanece em 120 px, sem ampliar a tipografia.
 
 Alvos de toque: 44 px, quando possível.
 

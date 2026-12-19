@@ -2,7 +2,25 @@ import { expect, test, type ConsoleMessage, type Page } from "@playwright/test";
 
 import { contrastRatio, MIN_NON_TEXT_CONTRAST } from "../src/lib/contrast";
 
-const widths = [320, 390, 768, 1280, 1440];
+const widths = [320, 390, 768, 1280, 1440, 1920, 2560];
+
+function contentWidth(viewport: number) {
+  if (viewport < 1280) {
+    return null;
+  }
+
+  const stage = viewport - 120;
+
+  if (stage <= 1320) {
+    return 1048 + (stage - 1160) * 0.8;
+  }
+
+  if (stage <= 1800) {
+    return 1176 + (stage - 1320) * (304 / 480);
+  }
+
+  return Math.min(1680, 1480 + (stage - 1800) * (200 / 640));
+}
 
 function watchConsole(page: Page) {
   const errors: string[] = [];
@@ -262,5 +280,24 @@ test("both themes fit the reference widths", async ({ page }) => {
       );
       expect(overflows, `home ${theme} at ${width}px`).toBe(false);
     }
+  }
+});
+
+test("the home column follows the wide desktop anchors", async ({ page }) => {
+  await page.goto("/");
+
+  for (const width of [1280, 1440, 1912, 1920, 2560, 3440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const measured = await page.evaluate(() => {
+      const frame = document.querySelector("#inicio [data-content-frame]");
+      return frame ? frame.getBoundingClientRect().width : 0;
+    });
+    const expected = contentWidth(width);
+
+    expect(expected, `missing expectation at ${width}`).not.toBeNull();
+    expect(
+      Math.abs(measured - (expected ?? 0)),
+      `${width}px column`,
+    ).toBeLessThanOrEqual(2);
   }
 });

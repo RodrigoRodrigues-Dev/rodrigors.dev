@@ -1,6 +1,13 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type CSSProperties,
+  type ReactNode,
+} from "react";
 
 import { chapters, type ChapterId } from "./chapters";
 import {
@@ -8,13 +15,24 @@ import {
   ChapterList,
   ChapterMenu,
   CloseButton,
+  CurrentChapter,
   Grid,
   MenuHeader,
   MenuPanel,
+  MenuPercent,
   MenuSlot,
+  PageMeter,
   Rail,
+  RailLabel,
   RailLink,
   RailList,
+  Scale,
+  ScaleColumn,
+  ScaleMark,
+  ScaleName,
+  ScaleNeedle,
+  ScaleTrack,
+  Stage,
 } from "./ChapterNav.styles";
 
 function useCurrentChapter() {
@@ -63,8 +81,34 @@ function useCurrentChapter() {
   return current;
 }
 
+function usePageProgress() {
+  const [progress, setProgress] = useState(0);
+
+  useEffect(() => {
+    function measure() {
+      const scrollable =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const next =
+        scrollable <= 0 ? 0 : Math.round((window.scrollY / scrollable) * 100);
+      setProgress(Math.min(100, Math.max(0, next)));
+    }
+
+    measure();
+    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", measure);
+    return () => {
+      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", measure);
+    };
+  }, []);
+
+  return progress;
+}
+
 export function ChapterLayout({ children }: { children: ReactNode }) {
   const current = useCurrentChapter();
+  const progress = usePageProgress();
+  const marks = Array.from({ length: 51 }, (_, index) => index * 2);
   const menuRef = useRef<HTMLDetailsElement>(null);
   const summaryRef = useRef<HTMLElement>(null);
   const titleId = useId();
@@ -95,11 +139,34 @@ export function ChapterLayout({ children }: { children: ReactNode }) {
 
   return (
     <Grid>
-      <div>
+      <Stage data-stage>
         <MenuSlot>
-          <ChapterMenu ref={menuRef}>
+          <ChapterMenu
+            ref={menuRef}
+            data-surface="dark"
+            style={{ "--page-progress": `${progress}%` } as CSSProperties}
+          >
             <summary ref={summaryRef}>
-              {active.index} {active.label}
+              <CurrentChapter>
+                <span data-index>{active.index}</span>
+                <span>{active.label}</span>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 16 16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3.5 6.25L8 10.75L12.5 6.25"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.25"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </CurrentChapter>
+              <MenuPercent>{String(progress).padStart(3, "0")}%</MenuPercent>
             </summary>
             <MenuPanel>
               <MenuHeader>
@@ -142,8 +209,9 @@ export function ChapterLayout({ children }: { children: ReactNode }) {
           </ChapterMenu>
         </MenuSlot>
         {children}
-      </div>
-      <Rail aria-label="Capítulos">
+      </Stage>
+      <Rail aria-label="Capítulos" data-surface="dark">
+        <RailLabel>Explorar</RailLabel>
         <RailList>
           {chapters.map((chapter) => (
             <li key={chapter.id}>
@@ -157,6 +225,33 @@ export function ChapterLayout({ children }: { children: ReactNode }) {
             </li>
           ))}
         </RailList>
+        <Scale aria-hidden="true">
+          <ScaleName>{active.label}</ScaleName>
+          <ScaleColumn>
+            <ScaleTrack style={{ transform: `translateY(${progress * -9}px)` }}>
+              {marks.map((mark) => {
+                const major = mark % 10 === 0;
+
+                return (
+                  <ScaleMark
+                    key={mark}
+                    data-mark={mark}
+                    data-major={major ? "true" : undefined}
+                    style={{ top: mark * 9 }}
+                  >
+                    {major ? <b>{String(mark).padStart(2, "0")}</b> : null}
+                    <i />
+                  </ScaleMark>
+                );
+              })}
+            </ScaleTrack>
+            <ScaleNeedle />
+          </ScaleColumn>
+        </Scale>
+        <PageMeter>
+          <span>Página</span>
+          <span>{String(progress).padStart(3, "0")}%</span>
+        </PageMeter>
       </Rail>
     </Grid>
   );

@@ -15,6 +15,10 @@ export type Technology = {
 export type Profile = {
   professionalTitle: string;
   description: string;
+  /** Narrow opening copy, 320–389 px. Falls back to `description`. */
+  compactDescription?: string | null;
+  /** Opening copy from 390 px until the tablet. Falls back to `description`. */
+  regularDescription?: string | null;
   biography: string;
   availability: Availability | null;
   resumeUrl: string | null;
@@ -31,6 +35,8 @@ export type Experience = {
   companyUrl: string | null;
   position: string;
   shortPosition: string | null;
+  /** Shorter label used only in the professional summary. */
+  compactPosition?: string | null;
   startDate: IsoDate;
   endDate: IsoDate | null;
   isPrimary: boolean;

@@ -98,7 +98,10 @@ export function employmentLine(experience: Experience): string {
 }
 
 export function summaryContext(experience: Experience, today: IsoDate): string {
-  const role = experience.shortPosition ?? experience.position;
+  const role =
+    experience.compactPosition ??
+    experience.shortPosition ??
+    experience.position;
   const start = normalizeDate(experience.startDate, "start");
   const end =
     experience.endDate === null
