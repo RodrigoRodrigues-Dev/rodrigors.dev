@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 import type { Availability as AvailabilityStatus } from "@/types/content";
 
-import indicator from "./indicator.svg";
+import indicator from "@/assets/icons/indicator.svg";
 import { AvailabilityRoot } from "./Availability.styles";
 
 type AvailabilityProps = {

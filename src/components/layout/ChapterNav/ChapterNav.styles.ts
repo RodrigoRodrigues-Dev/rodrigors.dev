@@ -4,7 +4,7 @@ import styled from "styled-components";
 
 import { media } from "@/styles/media";
 
-import needleTip from "./scale-needle.svg";
+import needleTip from "@/assets/icons/scale-needle.svg";
 
 const needleSrc = typeof needleTip === "string" ? needleTip : needleTip.src;
 
