@@ -49,5 +49,6 @@ export const fontVariables = [
   barlow.variable,
   barlowCondensed.variable,
   ibmPlexMono.variable,
-  cormorant.variable,
 ].join(" ");
+
+export const cormorantVariable = cormorant.variable;

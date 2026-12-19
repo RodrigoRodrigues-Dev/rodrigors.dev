@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { FoundationView } from "@/components/foundation/FoundationView";
 import { isFoundationPageEnabled } from "@/config/env";
+import { cormorantVariable } from "@/lib/fonts";
 
 export const metadata: Metadata = {
   title: "Fundação visual",
@@ -21,5 +22,9 @@ export default function FoundationPage() {
     notFound();
   }
 
-  return <FoundationView />;
+  return (
+    <div className={cormorantVariable}>
+      <FoundationView />
+    </div>
+  );
 }
