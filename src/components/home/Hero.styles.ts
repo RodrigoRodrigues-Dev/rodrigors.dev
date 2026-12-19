@@ -442,7 +442,9 @@ export const MobileTools = styled.p`
   font-family: var(--font-ibm-plex-mono), ui-monospace, Consolas, monospace;
   font-size: 13px;
   font-weight: 400;
-  letter-spacing: 0;
+  /* IBM Plex Mono mede cerca de 344 px no Linux e 335 px no Windows.
+     Sem este ajuste mínimo, a linha completa quebra em 390 px só no Linux. */
+  letter-spacing: -0.01em;
   line-height: 20px;
 
   [data-tool] {
