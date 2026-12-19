@@ -3,7 +3,7 @@ import styled from "styled-components";
 import {
   ContentBand,
   ContentFrame,
-} from "@/components/layout/ContentFrame.styles";
+} from "@/components/layout/ContentFrame/ContentFrame.styles";
 
 export const HeroSection = styled.section`
   position: relative;

@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 
-import { ChapterLayout } from "./ChapterNav";
-import { Footer } from "./Footer";
-import { Header } from "./Header";
+import { ChapterLayout } from "./ChapterNav/ChapterNav";
+import { Footer } from "./Footer/Footer";
+import { Header } from "./Header/Header";
 import { SkipLink } from "./SkipLink";
 
 type SiteFrameProps = {

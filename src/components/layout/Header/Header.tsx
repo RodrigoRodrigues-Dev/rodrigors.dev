@@ -1,4 +1,4 @@
-import { ThemeSelector } from "@/components/theme/ThemeSelector";
+import { ThemeSelector } from "@/components/theme/ThemeSelector/ThemeSelector";
 
 import {
   Appearance,

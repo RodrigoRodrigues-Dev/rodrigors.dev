@@ -9,6 +9,11 @@ import {
   type ReactNode,
 } from "react";
 
+import {
+  Grid,
+  MenuSlot,
+  Stage,
+} from "@/components/layout/PageFrame/PageFrame.styles";
 import { chapters, type ChapterId } from "./chapters";
 import {
   ChapterLink,
@@ -16,11 +21,9 @@ import {
   ChapterMenu,
   CloseButton,
   CurrentChapter,
-  Grid,
   MenuHeader,
   MenuPanel,
   MenuPercent,
-  MenuSlot,
   PageMeter,
   Rail,
   RailLabel,
@@ -32,7 +35,6 @@ import {
   ScaleName,
   ScaleNeedle,
   ScaleTrack,
-  Stage,
 } from "./ChapterNav.styles";
 
 function useCurrentChapter() {

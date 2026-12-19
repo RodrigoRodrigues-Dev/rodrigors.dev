@@ -9,7 +9,7 @@ import { contrastRatio } from "@/lib/contrast";
 import { Button } from "./Button";
 
 const styles = readFileSync(
-  path.join(process.cwd(), "src/components/button/Button.styles.ts"),
+  path.join(process.cwd(), "src/components/ui/Button/Button.styles.ts"),
   "utf8",
 );
 

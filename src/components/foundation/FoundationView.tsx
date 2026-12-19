@@ -1,8 +1,8 @@
-import { Availability } from "@/components/availability/Availability";
-import { Button } from "@/components/button/Button";
-import { Monogram } from "@/components/brand/Monogram";
-import { Wordmark } from "@/components/brand/Wordmark";
-import { ThemeSelector } from "@/components/theme/ThemeSelector";
+import { Availability } from "@/components/ui/Availability/Availability";
+import { Button } from "@/components/ui/Button/Button";
+import { Monogram } from "@/components/brand/Monogram/Monogram";
+import { Wordmark } from "@/components/brand/Wordmark/Wordmark";
+import { ThemeSelector } from "@/components/theme/ThemeSelector/ThemeSelector";
 
 import {
   ComponentRow,

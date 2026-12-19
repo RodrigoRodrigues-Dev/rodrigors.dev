@@ -1,4 +1,4 @@
-import { ContentFrame } from "./ContentFrame.styles";
+import { ContentFrame } from "@/components/layout/ContentFrame/ContentFrame.styles";
 import { FooterRoot, ThemeLabel } from "./Footer.styles";
 
 export function Footer() {

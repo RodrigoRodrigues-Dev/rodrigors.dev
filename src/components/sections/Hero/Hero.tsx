@@ -1,8 +1,8 @@
 import Image from "next/image";
 
-import { Availability } from "@/components/availability/Availability";
-import { Wordmark } from "@/components/brand/Wordmark";
-import { Button } from "@/components/button/Button";
+import { Availability } from "@/components/ui/Availability/Availability";
+import { Wordmark } from "@/components/brand/Wordmark/Wordmark";
+import { Button } from "@/components/ui/Button/Button";
 import {
   employmentLine,
   summaryContext,

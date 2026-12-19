@@ -1,6 +1,9 @@
 import styled from "styled-components";
 
-import { ContentBand, ContentFrame } from "./ContentFrame.styles";
+import {
+  ContentBand,
+  ContentFrame,
+} from "@/components/layout/ContentFrame/ContentFrame.styles";
 
 export const HeaderRoot = styled.header`
   --header-slash-end: #41131a;

@@ -1,4 +1,4 @@
-import { Hero } from "@/components/home/Hero";
+import { Hero } from "@/components/sections/Hero/Hero";
 import { todayInSaoPaulo } from "@/services/content/dates";
 import { loadHomeContent } from "@/services/content/load-home";
 import { selectExperience } from "@/services/content/select-experience";
