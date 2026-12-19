@@ -1,6 +1,13 @@
-import type { Experience, Profile, Project } from "@/types/content";
+import type {
+  Experience,
+  OpeningHighlight,
+  OpeningTechnology,
+  Profile,
+  Project,
+} from "@/types/content";
 
 export const sampleProfile: Profile = {
+  displayName: "Rodrigo Rodrigues",
   professionalTitle: "Desenvolvedor Front-end",
   description:
     "Desenvolvo sistemas de vendas na web e aplicativos com sincronização offline usando React, Next.js e React Native.",
@@ -38,6 +45,34 @@ export const employedExperience: Experience = {
 };
 
 export const sampleExperiences: Experience[] = [employedExperience];
+
+export const sampleOpeningTechnologies: OpeningTechnology[] = [
+  { id: "react", name: "React", showInCompact: true },
+  { id: "nextjs", name: "Next.js", showInCompact: true },
+  { id: "react-native", name: "React Native", showInCompact: true },
+  { id: "typescript", name: "TypeScript", showInCompact: false },
+];
+
+export const sampleOpeningHighlights: OpeningHighlight[] = [
+  {
+    id: "web-b2b",
+    label: "Web B2B",
+    title: "React · Next.js",
+    detail: "Catálogos e pedidos",
+  },
+  {
+    id: "mobile",
+    label: "Mobile",
+    title: "React Native · Expo",
+    detail: "Aplicativos de vendas",
+  },
+  {
+    id: "local-data",
+    label: "Dados locais",
+    title: "APIs REST · SQLite",
+    detail: "Cache e sincronização offline",
+  },
+];
 
 export const sampleProjects: Project[] = [
   {

@@ -1,14 +1,22 @@
+import { Fragment } from "react";
 import Image from "next/image";
 
 import { Availability } from "@/components/ui/Availability/Availability";
 import { Wordmark } from "@/components/brand/Wordmark/Wordmark";
 import { Button } from "@/components/ui/Button/Button";
+import { availabilityLabel } from "@/services/content/availability";
 import {
   employmentLine,
   summaryContext,
+  summaryLabel,
   type ExperienceSelection,
 } from "@/services/content/select-experience";
-import type { IsoDate, Profile } from "@/types/content";
+import type {
+  IsoDate,
+  OpeningHighlight,
+  OpeningTechnology,
+  Profile,
+} from "@/types/content";
 
 import emblem from "./hero-emblem.png";
 import employmentMark from "./employment-mark.svg";
@@ -33,32 +41,35 @@ import {
 } from "./Hero.styles";
 import { Emblem, Sword } from "./HeroArtwork.styles";
 
-const staticColumns = [
-  {
-    label: "Web B2B",
-    title: "React · Next.js",
-    detail: "Catálogos e pedidos",
-  },
-  {
-    label: "Mobile",
-    title: "React Native · Expo",
-    detail: "Aplicativos de vendas",
-  },
-  {
-    label: "Dados locais",
-    title: "APIs REST · SQLite",
-    detail: "Cache e sincronização offline",
-  },
-] as const;
-
 type HeroProps = {
   profile: Profile;
   selection: ExperienceSelection;
   today: IsoDate;
+  technologies: OpeningTechnology[];
+  highlights: OpeningHighlight[];
 };
 
-export function Hero({ profile, selection, today }: HeroProps) {
+function TechnologyLine({ items }: { items: OpeningTechnology[] }) {
+  return items.map((item, index) => (
+    <Fragment key={item.id}>
+      {index > 0 ? <span data-sep> · </span> : null}
+      <span data-tool>{item.name}</span>
+    </Fragment>
+  ));
+}
+
+export function Hero({
+  profile,
+  selection,
+  today,
+  technologies,
+  highlights,
+}: HeroProps) {
   const experience = selection.experience;
+  const availabilityText = availabilityLabel(profile.availability);
+  const experienceLabel = summaryLabel(selection);
+  const compactTechnologies = technologies.filter((item) => item.showInCompact);
+  const showSummary = Boolean(experience) || highlights.length > 0;
 
   return (
     <HeroSection id="inicio" data-chapter="inicio" data-surface="dark">
@@ -66,7 +77,7 @@ export function Hero({ profile, selection, today }: HeroProps) {
         <HeroFrame data-content-frame>
           <Title>{profile.professionalTitle}</Title>
           <Wordmark />
-          <Name>Rodrigo Rodrigues</Name>
+          <Name>{profile.displayName}</Name>
           {profile.description ? (
             <Description data-description>
               <span data-variant="full">{profile.description}</span>
@@ -85,11 +96,11 @@ export function Hero({ profile, selection, today }: HeroProps) {
             </Employment>
           ) : null}
           <AvailabilitySlot>
-            <Availability status={profile.availability}>
-              {profile.availability === "selective"
-                ? "Aberto a propostas específicas"
-                : "Aberto a novas oportunidades"}
-            </Availability>
+            {availabilityText ? (
+              <Availability status={profile.availability}>
+                {availabilityText}
+              </Availability>
+            ) : null}
           </AvailabilitySlot>
           <Actions>
             <Button href="#projetos" size="hero" data-action="projects">
@@ -104,44 +115,40 @@ export function Hero({ profile, selection, today }: HeroProps) {
               Entre em contato<span data-arrow>↓</span>
             </Button>
           </Actions>
-          <MobileTools data-tools>
-            <span data-variant="compact">
-              <span data-tool>React</span>
-              <span data-sep> · </span>
-              <span data-tool>Next.js</span>
-              <span data-sep> · </span>
-              <span data-tool>React Native</span>
-            </span>
-            <span data-variant="regular">
-              <span data-tool>React</span>
-              <span data-sep> · </span>
-              <span data-tool>Next.js</span>
-              <span data-sep> · </span>
-              <span data-tool>React Native</span>
-              <span data-sep> · </span>
-              <span data-tool>TypeScript</span>
-            </span>
-          </MobileTools>
-          <Summary data-summary>
-            {experience ? (
-              <SummaryColumn>
-                <SummaryLabel>Em produção</SummaryLabel>
-                {experience.company ? (
-                  <SummaryTitle>{experience.company}</SummaryTitle>
-                ) : null}
-                <SummaryDetail>
-                  {summaryContext(experience, today)}
-                </SummaryDetail>
-              </SummaryColumn>
-            ) : null}
-            {staticColumns.map((column) => (
-              <SummaryColumn key={column.label}>
-                <SummaryLabel>{column.label}</SummaryLabel>
-                <SummaryTitle>{column.title}</SummaryTitle>
-                <SummaryDetail>{column.detail}</SummaryDetail>
-              </SummaryColumn>
-            ))}
-          </Summary>
+          {technologies.length > 0 ? (
+            <MobileTools data-tools>
+              {compactTechnologies.length > 0 ? (
+                <span data-variant="compact">
+                  <TechnologyLine items={compactTechnologies} />
+                </span>
+              ) : null}
+              <span data-variant="regular">
+                <TechnologyLine items={technologies} />
+              </span>
+            </MobileTools>
+          ) : null}
+          {showSummary ? (
+            <Summary data-summary>
+              {experience && experienceLabel ? (
+                <SummaryColumn>
+                  <SummaryLabel>{experienceLabel}</SummaryLabel>
+                  {experience.company ? (
+                    <SummaryTitle>{experience.company}</SummaryTitle>
+                  ) : null}
+                  <SummaryDetail>
+                    {summaryContext(experience, today)}
+                  </SummaryDetail>
+                </SummaryColumn>
+              ) : null}
+              {highlights.map((highlight) => (
+                <SummaryColumn key={highlight.id}>
+                  <SummaryLabel>{highlight.label}</SummaryLabel>
+                  <SummaryTitle>{highlight.title}</SummaryTitle>
+                  <SummaryDetail>{highlight.detail}</SummaryDetail>
+                </SummaryColumn>
+              ))}
+            </Summary>
+          ) : null}
           <Sword data-sword="dante">
             <Image src={swordDante} alt="" fill sizes="214px" />
           </Sword>

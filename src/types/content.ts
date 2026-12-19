@@ -13,6 +13,8 @@ export type Technology = {
 };
 
 export type Profile = {
+  /** Professional display name. Separate from the brand identity rodrigors.dev. */
+  displayName: string;
   professionalTitle: string;
   description: string;
   /** Narrow opening copy, 320–389 px. Falls back to `description`. */
@@ -27,6 +29,20 @@ export type Profile = {
     github: string | null;
     linkedin: string | null;
   };
+};
+
+export type OpeningTechnology = {
+  id: string;
+  name: string;
+  /** When true, the name also appears in the compact mobile line. */
+  showInCompact: boolean;
+};
+
+export type OpeningHighlight = {
+  id: string;
+  label: string;
+  title: string;
+  detail: string;
 };
 
 export type Experience = {

@@ -25,7 +25,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body>
         <StyledComponentsRegistry>
-          <SiteFrame resumeUrl={content.profile.resumeUrl}>
+          <SiteFrame
+            resumeUrl={content.profile.resumeUrl}
+            displayName={content.profile.displayName}
+          >
             {children}
           </SiteFrame>
         </StyledComponentsRegistry>

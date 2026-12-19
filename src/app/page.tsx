@@ -17,7 +17,13 @@ export default async function Home() {
 
   return (
     <>
-      <Hero profile={content.profile} selection={selection} today={today} />
+      <Hero
+        profile={content.profile}
+        selection={selection}
+        today={today}
+        technologies={content.openingTechnologies}
+        highlights={content.openingHighlights}
+      />
       {placeholders.map(([id, label]) => (
         <section id={id} key={id} aria-label={label} />
       ))}

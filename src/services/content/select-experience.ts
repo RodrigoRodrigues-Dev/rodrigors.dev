@@ -97,6 +97,16 @@ export function employmentLine(experience: Experience): string {
   return `${role} na ${experience.company}`;
 }
 
+export function summaryLabel(
+  selection: ExperienceSelection,
+): "Em produção" | "Última experiência" | null {
+  if (!selection.experience) {
+    return null;
+  }
+
+  return selection.showHeroLine ? "Em produção" : "Última experiência";
+}
+
 export function summaryContext(experience: Experience, today: IsoDate): string {
   const role =
     experience.compactPosition ??
