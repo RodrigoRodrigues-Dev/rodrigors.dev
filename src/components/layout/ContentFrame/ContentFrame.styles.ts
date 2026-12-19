@@ -1,5 +1,7 @@
 import styled from "styled-components";
 
+import { media } from "@/styles/media";
+
 /**
  * Shared column. Below 1280px the band keeps the section 09 insets.
  * From 1280px the frame is centered in the area beside the rail and grows
@@ -8,21 +10,21 @@ import styled from "styled-components";
 export const ContentBand = styled.div`
   padding-inline: var(--layout-inline-compact);
 
-  @media (min-width: 390px) {
+  ${media.from390} {
     padding-inline: var(--layout-inline-mobile);
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     padding-inline: var(--layout-inline-fluid, 40px);
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     padding-inline: 0;
   }
 `;
 
 export const ContentFrame = styled.div`
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     width: calc(
       var(--layout-content-1280) + (100% - var(--layout-stage-1280)) * 0.8
     );
@@ -30,14 +32,14 @@ export const ContentFrame = styled.div`
     margin-inline: auto;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     width: calc(
       var(--layout-content-1440) + (100% - var(--layout-stage-1440)) * 304 / 480
     );
     max-width: var(--layout-content-1920);
   }
 
-  @media (min-width: 1920px) {
+  ${media.from1920} {
     width: calc(
       var(--layout-content-1920) + (100% - var(--layout-stage-1920)) * 200 / 640
     );

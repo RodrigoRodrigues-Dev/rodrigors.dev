@@ -1,15 +1,17 @@
 import styled from "styled-components";
 
+import { media } from "@/styles/media";
+
 export const Page = styled.main`
   width: min(100%, var(--layout-content-max));
   margin-inline: auto;
   padding: var(--space-32) var(--layout-inline-compact) var(--space-72);
 
-  @media (min-width: 390px) {
+  ${media.from390} {
     padding-inline: var(--layout-inline-mobile);
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     padding-inline: var(--layout-inline-desktop);
   }
 `;

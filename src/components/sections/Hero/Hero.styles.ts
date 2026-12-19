@@ -1,5 +1,7 @@
 import styled from "styled-components";
 
+import { media } from "@/styles/media";
+
 import {
   ContentBand,
   ContentFrame,
@@ -8,11 +10,45 @@ import {
 export const HeroSection = styled.section`
   position: relative;
   background-color: var(--color-surface);
-  background-image: linear-gradient(90deg, #211f21, #302b30);
+  background-image: var(--gradient-opening);
   color: var(--color-text-inverse);
 
-  [data-theme="vergil"] & {
-    background-image: linear-gradient(90deg, #1f2021, #2b2c30);
+  ${media.from1440} {
+    --type-hero-title: min(
+      var(--type-hero-title-wide),
+      calc(
+        var(--type-hero-title-1440) + (100cqw - var(--layout-stage-1440)) * 2 /
+          480
+      )
+    );
+    --type-hero-name: min(
+      var(--type-hero-name-wide),
+      calc(
+        var(--type-hero-name-1440) + (100cqw - var(--layout-stage-1440)) * 4 /
+          480
+      )
+    );
+    --type-hero-copy: min(
+      var(--type-hero-copy-wide),
+      calc(
+        var(--type-hero-copy-1440) + (100cqw - var(--layout-stage-1440)) * 2 /
+          480
+      )
+    );
+    --size-hero-control: min(
+      var(--size-hero-control-wide),
+      calc(
+        var(--size-hero-control-1440) + (100cqw - var(--layout-stage-1440)) *
+          6 / 480
+      )
+    );
+  }
+
+  ${media.from1920} {
+    --type-hero-title: var(--type-hero-title-wide);
+    --type-hero-name: var(--type-hero-name-wide);
+    --type-hero-copy: var(--type-hero-copy-wide);
+    --size-hero-control: var(--size-hero-control-wide);
   }
 `;
 
@@ -23,39 +59,39 @@ export const HeroFrame = styled(ContentFrame)`
   padding-top: 24px;
   padding-bottom: 40px;
 
-  @media (min-width: 360px) {
+  ${media.from360} {
     padding-bottom: 15px;
   }
 
-  @media (min-width: 390px) {
+  ${media.from390} {
     padding-bottom: 19px;
   }
 
-  @media (min-width: 430px) {
+  ${media.from430} {
     padding-bottom: 13px;
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     padding-top: calc(40px - (100cqw - 768px) * 14 / 256);
     padding-bottom: 28px;
   }
 
-  @media (min-width: 1024px) {
+  ${media.from1024} {
     padding-top: calc(26px + (100cqw - 1024px) * 8 / 170);
     padding-bottom: 12px;
   }
 
-  @media (min-width: 1194px) {
+  ${media.from1194} {
     padding-top: 34px;
     padding-bottom: 4px;
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     padding-top: 40px;
     padding-bottom: 0;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     padding-top: min(
       46px,
       calc(42px + (100cqw - var(--layout-stage-1440)) * 4 / 480)
@@ -71,13 +107,13 @@ export const Title = styled.p`
   font-weight: 500;
   line-height: 24px;
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     color: var(--color-text-inverse);
     font-size: 26px;
     line-height: 31px;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     font-size: var(--type-hero-title, var(--type-hero-title-1440));
     line-height: min(
       36px,
@@ -93,33 +129,32 @@ export const Name = styled.h1`
   font-weight: 500;
   line-height: 30px;
 
-  @media (min-width: 390px) {
+  ${media.from390} {
     margin-top: 12px;
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     margin-top: calc(13px - (100cqw - 768px) * 11 / 256);
     font-size: calc(30px + (100cqw - 768px) * 2 / 256);
     font-weight: 600;
     line-height: 1.26;
   }
 
-  @media (min-width: 1024px) {
+  ${media.from1024} {
     margin-top: calc(2px + (100cqw - 1024px) * 3 / 170);
     font-size: calc(32px + (100cqw - 1024px) * 2 / 170);
   }
 
-  @media (min-width: 1194px) {
+  ${media.from1194} {
     margin-top: 5px;
     font-size: 34px;
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     margin-top: 12px;
-    font-size: 34px;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     margin-top: calc(10px - (100cqw - var(--layout-stage-1440)) * 3 / 480);
     font-size: var(--type-hero-name, var(--type-hero-name-1440));
     font-weight: 500;
@@ -129,7 +164,7 @@ export const Name = styled.h1`
     );
   }
 
-  @media (min-width: 1920px) {
+  ${media.from1920} {
     margin-top: min(
       17px,
       calc(7px + (100cqw - var(--layout-stage-1920)) * 10 / 640)
@@ -150,7 +185,7 @@ export const Description = styled.p`
     display: none;
   }
 
-  @media (max-width: 389px) {
+  ${media.below390} {
     [data-variant="full"] {
       display: none;
     }
@@ -160,7 +195,7 @@ export const Description = styled.p`
     }
   }
 
-  @media (min-width: 390px) and (max-width: 767px) {
+  ${media.from390To767} {
     [data-variant="full"] {
       display: none;
     }
@@ -170,31 +205,29 @@ export const Description = styled.p`
     }
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     max-width: 425px;
     margin-top: calc(19px - (100cqw - 768px) * 11 / 256);
     font-size: 18px;
     line-height: 1.26;
   }
 
-  @media (min-width: 1024px) {
+  ${media.from1024} {
     max-width: calc(550px + (100cqw - 1024px) * 70 / 170);
     margin-top: calc(8px + (100cqw - 1024px) * 5 / 170);
   }
 
-  @media (min-width: 1194px) {
+  ${media.from1194} {
     max-width: 620px;
     margin-top: 13px;
     font-size: 19px;
   }
 
-  @media (min-width: 1280px) {
-    max-width: 620px;
-    margin-top: 13px;
+  ${media.from1280} {
     font-size: 20px;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     max-width: min(
       812px,
       calc(740px + (100cqw - var(--layout-stage-1440)) * 72 / 480)
@@ -207,7 +240,7 @@ export const Description = styled.p`
     );
   }
 
-  @media (min-width: 1920px) {
+  ${media.from1920} {
     max-width: 812px;
     margin-top: 13px;
     line-height: 30px;
@@ -224,31 +257,31 @@ export const Employment = styled.p`
   font-weight: 400;
   line-height: 19px;
 
-  @media (min-width: 390px) {
+  ${media.from390} {
     margin-top: 24px;
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     margin-top: calc(37px - (100cqw - 768px) * 22 / 256);
   }
 
-  @media (min-width: 1024px) {
+  ${media.from1024} {
     margin-top: calc(15px + (100cqw - 1024px) * 4 / 170);
   }
 
-  @media (min-width: 1194px) {
+  ${media.from1194} {
     margin-top: 19px;
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     margin-top: 36px;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     margin-top: calc(14px + (100cqw - var(--layout-stage-1440)) * 4 / 480);
   }
 
-  @media (min-width: 1920px) {
+  ${media.from1920} {
     margin-top: 18px;
   }
 `;
@@ -265,11 +298,11 @@ export const AvailabilitySlot = styled.div`
     margin: 0;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     margin-top: calc(9px + (100cqw - var(--layout-stage-1440)) / 480);
   }
 
-  @media (min-width: 1920px) {
+  ${media.from1920} {
     margin-top: 10px;
   }
 `;
@@ -284,7 +317,7 @@ export const Actions = styled.div`
     width: 100%;
   }
 
-  @media (min-width: 390px) {
+  ${media.from390} {
     flex-direction: row;
     gap: 12px;
 
@@ -295,14 +328,14 @@ export const Actions = styled.div`
     }
   }
 
-  @media (min-width: 431px) and (max-width: 767px) {
+  ${media.from431To767} {
     a {
       flex: 0 0 185px;
       width: 185px;
     }
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     gap: var(--space-16);
     margin-top: 16px;
 
@@ -317,7 +350,7 @@ export const Actions = styled.div`
     }
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     margin-top: calc(16px + (100cqw - var(--layout-stage-1440)) * 7 / 480);
 
     a[data-action="projects"] {
@@ -343,15 +376,49 @@ export const Actions = styled.div`
     }
   }
 
-  @media (min-width: 1920px) {
+  ${media.from1920} {
     margin-top: 23px;
+  }
+`;
+
+export const MobileTools = styled.p`
+  margin: 26px 0 0;
+  color: var(--color-text-inverse-secondary);
+  font-family: var(--font-ibm-plex-mono), ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  font-weight: 400;
+  /* IBM Plex Mono mede cerca de 344 px no Linux e 335 px no Windows.
+     Sem este ajuste mínimo, a linha completa quebra em 390 px só no Linux. */
+  letter-spacing: -0.01em;
+  line-height: 20px;
+
+  [data-tool] {
+    white-space: nowrap;
+  }
+
+  [data-variant="regular"] {
+    display: none;
+  }
+
+  ${media.from390} {
+    [data-variant="compact"] {
+      display: none;
+    }
+
+    [data-variant="regular"] {
+      display: inline;
+    }
+  }
+
+  ${media.from768} {
+    display: none;
   }
 `;
 
 export const Summary = styled.div`
   display: none;
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     display: grid;
     grid-template-columns: 270px 270px;
     column-gap: 85px;
@@ -362,29 +429,26 @@ export const Summary = styled.div`
     border-top: 1px solid var(--color-border-strong);
   }
 
-  @media (min-width: 1024px) {
+  ${media.from1024} {
     grid-template-columns: 1fr 1fr;
     column-gap: calc(36px - (100cqw - 1024px) * 12 / 170);
     row-gap: calc(14px - (100cqw - 1024px) * 14 / 170);
   }
 
-  @media (min-width: 1194px) {
+  ${media.from1194} {
     grid-template-columns: repeat(4, minmax(0, 1fr));
     column-gap: 24px;
     row-gap: 0;
   }
 
-  @media (min-width: 1280px) {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+  ${media.from1280} {
     column-gap: 15px;
-    row-gap: 0;
-    width: 100%;
     margin-top: 26px;
     padding-top: 20px;
     padding-bottom: 22px;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     column-gap: min(
       40px,
       calc(32px + (100cqw - var(--layout-stage-1440)) * 8 / 480)
@@ -394,7 +458,7 @@ export const Summary = styled.div`
     padding-bottom: calc(22px + (100cqw - var(--layout-stage-1440)) * 17 / 480);
   }
 
-  @media (min-width: 1920px) {
+  ${media.from1920} {
     column-gap: 40px;
     margin-top: 30px;
     padding-bottom: min(
@@ -434,201 +498,4 @@ export const SummaryDetail = styled.p`
   font-size: 16px;
   font-weight: 400;
   line-height: 24px;
-`;
-
-export const MobileTools = styled.p`
-  margin: 26px 0 0;
-  color: var(--color-text-inverse-secondary);
-  font-family: var(--font-ibm-plex-mono), ui-monospace, Consolas, monospace;
-  font-size: 13px;
-  font-weight: 400;
-  /* IBM Plex Mono mede cerca de 344 px no Linux e 335 px no Windows.
-     Sem este ajuste mínimo, a linha completa quebra em 390 px só no Linux. */
-  letter-spacing: -0.01em;
-  line-height: 20px;
-
-  [data-tool] {
-    white-space: nowrap;
-  }
-
-  [data-variant="regular"] {
-    display: none;
-  }
-
-  @media (min-width: 390px) {
-    [data-variant="compact"] {
-      display: none;
-    }
-
-    [data-variant="regular"] {
-      display: inline;
-    }
-  }
-
-  @media (min-width: 768px) {
-    display: none;
-  }
-`;
-
-export const Sword = styled.div`
-  display: none;
-  position: absolute;
-  z-index: 1;
-  opacity: 0.92;
-  pointer-events: none;
-
-  img {
-    object-fit: contain;
-  }
-
-  @media (min-width: 768px) {
-    &[data-sword="dante"] {
-      display: block;
-      top: 60px;
-      right: calc(58.4px + (100cqw - 768px) * 18.4 / 256);
-      width: calc(141.2px + (100cqw - 768px) * 28 / 256);
-      height: calc(242px + (100cqw - 768px) * 48 / 256);
-    }
-
-    [data-theme="vergil"] &[data-sword="vergil"] {
-      display: block;
-      top: 60px;
-      right: calc(118.6px - (100cqw - 768px) * 19.4 / 256);
-      width: calc(119px + (100cqw - 768px) * 27.8 / 256);
-      height: calc(235px + (100cqw - 768px) * 55 / 256);
-
-      img {
-        position: absolute;
-        top: 50%;
-        left: 50%;
-        width: 20.956%;
-        max-width: none;
-        height: 104.188%;
-        transform: translate(-50%, -50%) rotate(23.0991deg);
-      }
-    }
-  }
-
-  @media (min-width: 1024px) {
-    &[data-sword="dante"] {
-      right: calc(76.8px + (100cqw - 1024px) * 23.5 / 170);
-      width: calc(169.2px + (100cqw - 1024px) * 17.5 / 170);
-      height: calc(290px + (100cqw - 1024px) * 30 / 170);
-    }
-
-    [data-theme="vergil"] &[data-sword="vergil"] {
-      right: calc(99.2px + (100cqw - 1024px) * 25.8 / 170);
-      width: calc(146.8px + (100cqw - 1024px) * 15.2 / 170);
-      height: calc(290px + (100cqw - 1024px) * 30 / 170);
-    }
-  }
-
-  @media (min-width: 1280px) {
-    &[data-sword="dante"] {
-      top: 61px;
-      right: 113px;
-      width: 193px;
-      height: 330px;
-    }
-
-    [data-theme="vergil"] &[data-sword="vergil"] {
-      top: 61px;
-      right: 64px;
-      width: 162px;
-      height: 321px;
-    }
-  }
-
-  @media (min-width: 1440px) {
-    &[data-sword="dante"] {
-      top: calc(62px - (100cqw - var(--layout-stage-1440)) * 0.0125);
-      right: calc(146px + (100cqw - var(--layout-stage-1440)) * 0.1173267365);
-      width: calc(214px + (100cqw - var(--layout-stage-1440)) * 0.0889232635);
-      height: calc(367px + (100cqw - var(--layout-stage-1440)) * 0.1521422704);
-    }
-
-    [data-theme="vergil"] &[data-sword="vergil"] {
-      top: calc(70px - (100cqw - var(--layout-stage-1440)) * 0.0083333333);
-      right: auto;
-      left: calc(816px + (100cqw - var(--layout-stage-1440)) * 205 / 480);
-      width: calc(
-        180.34px + (100cqw - var(--layout-stage-1440)) * 0.0751384316
-      );
-      height: calc(
-        356.14px + (100cqw - var(--layout-stage-1440)) * 0.1483795454
-      );
-    }
-  }
-
-  @media (min-width: 1920px) {
-    &[data-sword="dante"] {
-      top: 56px;
-      right: min(
-        247.2046204px,
-        calc(202.3168335px + (100cqw - var(--layout-stage-1920)) * 0.070137167)
-      );
-      width: min(
-        273.7953796px,
-        calc(256.6831665px + (100cqw - var(--layout-stage-1920)) * 0.0267378324)
-      );
-      height: min(
-        469.3635254px,
-        calc(440.0282898px + (100cqw - var(--layout-stage-1920)) * 0.0458363056)
-      );
-    }
-
-    [data-theme="vergil"] &[data-sword="vergil"] {
-      top: 66px;
-      left: min(
-        1159px,
-        calc(1021px + (100cqw - var(--layout-stage-1920)) * 138 / 640)
-      );
-      width: min(
-        230.8335413px,
-        calc(216.4064472px + (100cqw - var(--layout-stage-1920)) * 0.0225423346)
-      );
-      height: min(
-        455.8529929px,
-        calc(427.3621818px + (100cqw - var(--layout-stage-1920)) * 0.04451783)
-      );
-    }
-  }
-
-  [data-theme="vergil"] &[data-sword="dante"] {
-    display: none;
-  }
-`;
-
-export const Emblem = styled.div`
-  display: none;
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-
-  img {
-    object-fit: contain;
-  }
-
-  @media (min-width: 1440px) {
-    display: block;
-    top: calc(380px + (100cqw - var(--layout-stage-1440)) * 52 / 480);
-    right: 0;
-    width: min(
-      95.7px,
-      calc(87px + (100cqw - var(--layout-stage-1440)) * 8.7 / 480)
-    );
-    height: min(
-      95.7px,
-      calc(87px + (100cqw - var(--layout-stage-1440)) * 8.7 / 480)
-    );
-  }
-
-  @media (min-width: 1920px) {
-    top: min(
-      462px,
-      calc(432px + (100cqw - var(--layout-stage-1920)) * 30 / 640)
-    );
-    width: 95.7px;
-    height: 95.7px;
-  }
 `;

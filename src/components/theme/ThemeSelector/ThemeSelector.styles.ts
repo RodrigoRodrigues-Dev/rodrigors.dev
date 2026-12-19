@@ -2,6 +2,8 @@
 
 import styled from "styled-components";
 
+import { media } from "@/styles/media";
+
 export const ThemeGroup = styled.div`
   display: flex;
   width: 100%;
@@ -10,12 +12,12 @@ export const ThemeGroup = styled.div`
   border: 1px solid var(--color-border-strong);
   background: transparent;
 
-  @media (min-width: 768px) and (max-width: 1279px) {
+  ${media.tabletNav} {
     max-width: 244px;
     height: 38px;
   }
 
-  @media (max-width: 319px) {
+  ${media.below320} {
     flex-wrap: wrap;
     max-width: none;
     height: auto;
@@ -42,13 +44,13 @@ export const ThemeButton = styled.button`
   letter-spacing: 0;
   cursor: pointer;
 
-  @media (min-width: 768px) and (max-width: 1279px) {
+  ${media.tabletNav} {
     gap: 6px;
     font-size: 11px;
     line-height: 16px;
   }
 
-  @media (max-width: 319px) {
+  ${media.below320} {
     flex: 1 1 140px;
     min-height: 44px;
   }
@@ -68,7 +70,7 @@ export const Emblem = styled.img`
   height: 28px;
   object-fit: cover;
 
-  @media (min-width: 768px) and (max-width: 1279px) {
+  ${media.tabletNav} {
     width: 24px;
     height: 24px;
   }

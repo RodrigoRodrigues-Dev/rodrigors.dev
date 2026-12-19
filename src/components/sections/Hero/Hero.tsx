@@ -18,7 +18,6 @@ import {
   Actions,
   AvailabilitySlot,
   Description,
-  Emblem,
   Employment,
   HeroBand,
   HeroFrame,
@@ -30,9 +29,9 @@ import {
   SummaryDetail,
   SummaryLabel,
   SummaryTitle,
-  Sword,
   Title,
 } from "./Hero.styles";
+import { Emblem, Sword } from "./HeroArtwork.styles";
 
 const staticColumns = [
   {

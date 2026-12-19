@@ -1,5 +1,7 @@
 import styled from "styled-components";
 
+import { media } from "@/styles/media";
+
 export const WordmarkRoot = styled.p`
   display: flex;
   align-items: center;
@@ -18,7 +20,7 @@ export const WordmarkRoot = styled.p`
     white-space: nowrap;
   }
 
-  @media (max-width: 319px) {
+  ${media.below320} {
     flex-wrap: wrap;
     white-space: normal;
     font-size: min(
@@ -27,44 +29,54 @@ export const WordmarkRoot = styled.p`
     );
   }
 
-  @media (min-width: 360px) {
+  ${media.from360} {
     font-size: 46px;
   }
 
-  @media (min-width: 390px) {
+  ${media.from390} {
     font-size: 47px;
   }
 
-  @media (min-width: 430px) {
+  ${media.from430} {
     font-size: 52px;
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     margin-top: 9px;
     font-size: calc(67.68px + (100cqw - 768px) * 10.32 / 256);
   }
 
-  @media (min-width: 1024px) {
+  ${media.from1024} {
     font-size: calc(78px + (100cqw - 1024px) * 6 / 170);
   }
 
-  @media (min-width: 1194px) {
+  ${media.from1194} {
     font-size: 84px;
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     font-size: 86.48px;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     margin-top: 6px;
-    font-size: var(--type-hero-mark, var(--type-hero-mark-1440));
+    font-size: calc(
+      var(--type-hero-mark-1440) + (100cqw - var(--layout-stage-1440)) * 18 /
+        480
+    );
   }
 
-  @media (min-width: 1920px) {
+  ${media.from1920} {
     margin-top: min(
       16px,
       calc(6px + (100cqw - var(--layout-stage-1920)) * 10 / 640)
+    );
+    font-size: min(
+      var(--type-hero-mark-2560),
+      calc(
+        var(--type-hero-mark-1920) + (100cqw - var(--layout-stage-1920)) * 8 /
+          640
+      )
     );
   }
 
@@ -82,11 +94,11 @@ export const Slash = styled.span`
   color: var(--color-accent);
   font-weight: 600;
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     margin-right: 12px;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     margin-right: 0.12766em;
   }
 `;

@@ -2,6 +2,8 @@
 
 import styled from "styled-components";
 
+import { media } from "@/styles/media";
+
 import needleTip from "./scale-needle.svg";
 
 const needleSrc = typeof needleTip === "string" ? needleTip : needleTip.src;
@@ -9,13 +11,9 @@ const needleSrc = typeof needleTip === "string" ? needleTip : needleTip.src;
 export const ChapterMenu = styled.details`
   position: sticky;
   top: 0;
-  z-index: 6;
-  background: #211f21;
+  z-index: var(--z-chapter-menu);
+  background: var(--color-surface);
   color: var(--color-text-inverse);
-
-  [data-theme="vergil"] & {
-    background: #1f2021;
-  }
 
   &::before,
   &::after {
@@ -54,13 +52,13 @@ export const ChapterMenu = styled.details`
     display: none;
   }
 
-  @media (min-width: 390px) {
+  ${media.from390} {
     summary {
       padding-inline: var(--layout-inline-mobile);
     }
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     summary {
       padding-inline: 40px;
     }
@@ -111,11 +109,11 @@ export const MenuPercent = styled.span`
 export const MenuPanel = styled.div`
   padding: var(--space-12) var(--layout-inline-compact) var(--space-16);
 
-  @media (min-width: 390px) {
+  ${media.from390} {
     padding-inline: var(--layout-inline-mobile);
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     padding-inline: 40px;
   }
 `;
@@ -181,18 +179,18 @@ export const ChapterLink = styled.a`
 export const Rail = styled.nav`
   display: none;
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     display: flex;
     position: fixed;
     top: 0;
     right: 0;
-    z-index: 5;
+    z-index: var(--z-rail);
     flex-direction: column;
     gap: var(--space-24);
     width: var(--layout-rail);
     height: 100vh;
     padding: var(--space-24) 12px;
-    background: #211f21;
+    background: var(--color-surface);
     color: var(--color-text-inverse-secondary);
 
     &::before {
@@ -203,10 +201,6 @@ export const Rail = styled.nav`
       left: 0;
       width: 1px;
       background: var(--color-border-strong);
-    }
-
-    [data-theme="vergil"] & {
-      background: #1f2021;
     }
   }
 `;

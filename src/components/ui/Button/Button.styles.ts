@@ -1,5 +1,7 @@
 import styled from "styled-components";
 
+import { media } from "@/styles/media";
+
 const control = `
   display: inline-flex;
   align-items: center;
@@ -53,7 +55,7 @@ const control = `
     }
   }
 
-  @media (max-width: 767px) {
+  ${media.below768} {
     &[data-size="hero"] {
       padding-inline: 6px;
 
@@ -63,7 +65,7 @@ const control = `
     }
   }
 
-  @media (max-width: 319px) {
+  ${media.below320} {
     &[data-size="hero"] {
       height: auto;
       min-height: 48px;
@@ -72,7 +74,7 @@ const control = `
     }
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     &[data-size="hero"] {
       padding-inline: var(--space-24);
       font-size: 22px;
@@ -80,7 +82,7 @@ const control = `
     }
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     &[data-size="hero"] {
       height: var(--size-hero-control, var(--size-hero-control-1440));
       min-height: var(--size-hero-control, var(--size-hero-control-1440));

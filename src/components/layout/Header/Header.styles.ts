@@ -1,5 +1,7 @@
 import styled from "styled-components";
 
+import { media } from "@/styles/media";
+
 import {
   ContentBand,
   ContentFrame,
@@ -9,33 +11,32 @@ export const HeaderRoot = styled.header`
   --header-slash-end: #41131a;
   position: sticky;
   top: var(--layout-chapter-bar);
-  z-index: 4;
+  z-index: var(--z-header);
   height: var(--layout-header-mobile);
   padding-block: var(--space-8);
   background-color: var(--color-surface);
-  background-image: linear-gradient(90deg, #211f21, #302b30);
+  background-image: var(--gradient-opening);
   color: var(--color-text-inverse);
 
   [data-theme="vergil"] & {
     --header-slash-end: #132b41;
-    background-image: linear-gradient(90deg, #1f2021, #2b2c30);
   }
 
-  @media (max-width: 319px) {
+  ${media.below320} {
     height: auto;
     min-height: var(--layout-header-mobile);
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     height: 84px;
     padding-block: 0;
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     top: 0;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     height: min(
       var(--layout-header-wide),
       calc(
@@ -44,7 +45,7 @@ export const HeaderRoot = styled.header`
     );
   }
 
-  @media (min-width: 1920px) {
+  ${media.from1920} {
     height: var(--layout-header-wide);
   }
 `;
@@ -67,12 +68,12 @@ export const HeaderFrame = styled(ContentFrame)`
   row-gap: var(--space-8);
   height: 100%;
 
-  @media (max-width: 319px) {
+  ${media.below320} {
     grid-template-rows: auto auto;
     height: auto;
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     display: flex;
     column-gap: 20px;
     row-gap: 0;
@@ -88,7 +89,7 @@ export const HeaderFrame = styled(ContentFrame)`
     }
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     column-gap: 0;
   }
 `;
@@ -114,12 +115,8 @@ export const Brand = styled.p`
 `;
 
 export const BrandSuffix = styled.span`
-  color: var(--palette-dante-silver);
+  color: var(--color-text-muted);
   font-weight: 400;
-
-  [data-theme="vergil"] & {
-    color: var(--palette-vergil-neutral-200);
-  }
 `;
 
 export const Appearance = styled.div`
@@ -129,16 +126,16 @@ export const Appearance = styled.div`
   gap: 12px;
   min-width: 0;
 
-  @media (max-width: 319px) {
+  ${media.below320} {
     flex-wrap: wrap;
   }
 
-  @media (min-width: 768px) and (max-width: 1279px) {
+  ${media.tabletNav} {
     gap: 26px;
     margin-left: 30px;
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     gap: 21px;
     margin-left: auto;
   }
@@ -154,7 +151,7 @@ export const AppearanceLabel = styled.span`
   text-transform: uppercase;
   white-space: nowrap;
 
-  @media (min-width: 768px) and (max-width: 1279px) {
+  ${media.tabletNav} {
     font-size: 11px;
     line-height: 16px;
   }
@@ -165,18 +162,18 @@ export const SelectorSlot = styled.div`
   width: auto;
   min-width: 0;
 
-  @media (max-width: 319px) {
+  ${media.below320} {
     flex: 1 1 100%;
     width: 100%;
   }
 
-  @media (min-width: 768px) and (max-width: 1279px) {
+  ${media.tabletNav} {
     flex: 0 0 244px;
     width: 244px;
     transform: translateY(-3px);
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     flex: 0 0 280px;
     width: 280px;
   }
@@ -221,7 +218,7 @@ export const HeaderLinks = styled.nav`
     font-weight: 400;
   }
 
-  @media (min-width: 768px) {
+  ${media.from768} {
     margin-left: auto;
 
     [data-label="long"] {
@@ -233,30 +230,28 @@ export const HeaderLinks = styled.nav`
     }
   }
 
-  @media (min-width: 1280px) {
+  ${media.from1280} {
     flex: 0 0 256px;
     width: 256px;
     margin-left: 32px;
   }
 
-  @media (min-width: 1440px) {
+  ${media.from1440} {
     flex-basis: 280px;
     width: 280px;
-  }
 
-  @media (max-width: 1279px) {
-    a[data-kind="contact"] {
-      display: none;
-    }
-  }
-
-  @media (min-width: 1440px) {
     [data-label="narrow"] {
       display: none;
     }
 
     [data-label="wide"] {
       display: inline;
+    }
+  }
+
+  ${media.below1280} {
+    a[data-kind="contact"] {
+      display: none;
     }
   }
 `;

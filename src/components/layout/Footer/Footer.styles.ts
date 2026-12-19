@@ -1,14 +1,16 @@
 import styled from "styled-components";
 
+import { ContentFrame } from "@/components/layout/ContentFrame/ContentFrame.styles";
+
 export const FooterRoot = styled.footer`
   min-height: 95px;
-  padding: var(--space-24) var(--layout-inline-compact);
+  padding-block: var(--space-24);
   border-top: 1px solid var(--color-border);
   color: var(--color-text-secondary);
   font-family: var(--font-barlow), Arial, Helvetica, sans-serif;
   font-size: 14px;
 
-  > div {
+  ${ContentFrame} {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -17,18 +19,6 @@ export const FooterRoot = styled.footer`
 
   p {
     margin: 0;
-  }
-
-  @media (min-width: 390px) {
-    padding-inline: var(--layout-inline-mobile);
-  }
-
-  @media (min-width: 768px) {
-    padding-inline: var(--layout-inline-fluid, 40px);
-  }
-
-  @media (min-width: 1280px) {
-    padding-inline: 0;
   }
 `;
 

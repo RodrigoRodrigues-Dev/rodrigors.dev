@@ -13,6 +13,7 @@
   --palette-dante-red: #a73143;
   --palette-dante-deep: #792b38;
   --palette-dante-accent: #ea9eab;
+  --palette-dante-gradient-end: #302b30;
   --palette-white: #ffffff;
 
   /* Vergil primitives from section 05, node 448:9480. */
@@ -70,6 +71,10 @@
   --size-hero-control-wide: 54px;
   --layout-chapter-bar: 48px;
   --size-target: 44px;
+  --z-header: 4;
+  --z-rail: 5;
+  --z-chapter-menu: 6;
+  --z-skip-link: 8;
 
   /* Section 09: theme changes take 180 to 240ms. No easing curve is defined. */
   --motion-duration-theme-min: 180ms;
@@ -96,6 +101,11 @@
   --color-focus-on-light: var(--palette-dante-deep);
   /* The approved light accent passes on the dark surfaces: 7.78:1 on black, 7.11:1 on raised. */
   --color-focus-on-dark: var(--palette-dante-accent);
+  --gradient-opening: linear-gradient(
+    90deg,
+    var(--color-surface),
+    var(--palette-dante-gradient-end)
+  );
 }
 
 [data-theme="vergil"] {
@@ -116,4 +126,9 @@
   --color-focus-on-light: var(--palette-vergil-blue-800);
   /* The approved light accent passes on the dark surfaces: 9.74:1 on neutral 950, 8.32:1 on raised. */
   --color-focus-on-dark: var(--palette-vergil-blue-200);
+  --gradient-opening: linear-gradient(
+    90deg,
+    var(--color-surface),
+    var(--color-surface-raised)
+  );
 }
