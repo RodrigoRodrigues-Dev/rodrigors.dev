@@ -1,8 +1,10 @@
-import { SiteFrame } from "@/components/layout/SiteFrame";
+import { SiteFrame } from "@/components/layout/SiteFrame/SiteFrame";
 import { fontVariables } from "@/lib/fonts";
 import { createSiteMetadata } from "@/lib/metadata";
 import StyledComponentsRegistry from "@/lib/registry";
-import { themeChoiceScript, themeInitScript } from "@/lib/theme-script";
+import { hero3dInitScript } from "@/lib/hero/hero-3d-script";
+import { heroOpeningInitScript } from "@/lib/hero/hero-opening-script";
+import { themeChoiceScript, themeInitScript } from "@/lib/theme/theme-script";
 import { loadHomeContent } from "@/services/content/load-home";
 
 import "@/styles/global.css";
@@ -22,6 +24,10 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script dangerouslySetInnerHTML={{ __html: heroOpeningInitScript }} />
+        {hero3dInitScript ? (
+          <script dangerouslySetInnerHTML={{ __html: hero3dInitScript }} />
+        ) : null}
       </head>
       <body>
         <StyledComponentsRegistry>

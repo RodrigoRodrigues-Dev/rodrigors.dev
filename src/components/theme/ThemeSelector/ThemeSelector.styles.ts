@@ -9,7 +9,7 @@ export const ThemeGroup = styled.div`
   width: 100%;
   max-width: 280px;
   height: 44px;
-  border: 1px solid var(--color-border-strong);
+  border: 1px solid transparent;
   background: transparent;
 
   ${media.tabletNav} {
@@ -57,8 +57,60 @@ export const ThemeButton = styled.button`
 
   [data-theme="dante"] &[data-theme-choice="dante"],
   [data-theme="vergil"] &[data-theme-choice="vergil"] {
-    background: var(--color-accent);
+    background: transparent;
     color: var(--color-text-inverse);
+  }
+  position: relative;
+  isolation: isolate;
+  font-size: 13px;
+  &[data-theme-choice="dante"] {
+    --flare16: var(--hero-dante-flare);
+  }
+  &[data-theme-choice="vergil"] {
+    --flare16: var(--hero-vergil-flare);
+  }
+  img {
+    filter: brightness(1.4);
+    transform: scale(1.12);
+    transition:
+      transform 0.24s,
+      filter 0.32s;
+  }
+
+  &:is(:hover, :focus-visible) img {
+    transform: scale(1.11);
+    filter: brightness(1.6) drop-shadow(0 0 5px var(--flare16));
+  }
+
+  @keyframes shine16 {
+    35% {
+      transform: scale(1.16);
+      filter: brightness(2.6) drop-shadow(0 0 6px var(--flare16));
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  img.shine16 {
+    animation: shine16 0.55s ease-out;
+  }
+  &[aria-pressed="true"] img {
+    filter: brightness(1.65);
+    transform: scale(1.32) rotate(6deg);
+  }
+  &[aria-pressed="true"]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background: linear-gradient(
+      transparent 42%,
+      color-mix(in srgb, var(--color-accent) 23%, transparent) 94%,
+      var(--color-focus-on-dark) 94%
+    );
   }
 `;
 

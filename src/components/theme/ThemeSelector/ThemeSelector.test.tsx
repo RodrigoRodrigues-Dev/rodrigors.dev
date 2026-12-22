@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ThemeSelector } from "@/components/theme/ThemeSelector/ThemeSelector";
-import { THEME_STORAGE_KEY } from "@/lib/theme";
+import { THEME_STORAGE_KEY } from "@/lib/theme/theme";
 
 describe("ThemeSelector", () => {
   beforeEach(() => {

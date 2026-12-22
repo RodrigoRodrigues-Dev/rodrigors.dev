@@ -6,6 +6,42 @@ export type Theme = (typeof themes)[number];
 
 export const DEFAULT_THEME: Theme = "dante";
 
+export const themeFavicons: Record<Theme, string> = {
+  dante: "/favicon-dante.svg",
+  vergil: "/favicon-vergil.svg",
+};
+
+let applyingFavicon = false;
+
+export function applyFavicon(theme: Theme): void {
+  if (applyingFavicon) return;
+  applyingFavicon = true;
+  try {
+    const href = themeFavicons[theme];
+    const icons = [
+      ...document.querySelectorAll<HTMLLinkElement>('link[rel="icon"]'),
+    ];
+    const link = icons[0] ?? document.createElement("link");
+    if (!icons[0]) {
+      link.rel = "icon";
+      link.type = "image/svg+xml";
+      document.head.prepend(link);
+    }
+    if (link.getAttribute("href") !== href) link.setAttribute("href", href);
+    for (const extra of icons.slice(1)) extra.remove();
+  } finally {
+    applyingFavicon = false;
+  }
+}
+
+/** Keeps a single themed icon if the runtime reinserts a default link. */
+export function watchFavicon(theme: Theme): () => void {
+  applyFavicon(theme);
+  const observer = new MutationObserver(() => applyFavicon(theme));
+  observer.observe(document.head, { childList: true, subtree: true });
+  return () => observer.disconnect();
+}
+
 const listeners = new Set<() => void>();
 
 export function resolveTheme(value: string | null | undefined): Theme {
@@ -63,6 +99,7 @@ export function subscribeTheme(listener: () => void): () => void {
 
 export function applyTheme(theme: Theme): void {
   document.documentElement.setAttribute("data-theme", theme);
+  applyFavicon(theme);
 
   try {
     localStorage.setItem(THEME_STORAGE_KEY, theme);

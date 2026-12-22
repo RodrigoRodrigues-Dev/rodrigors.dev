@@ -1,14 +1,15 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useSyncExternalStore } from "react";
 
 import {
   applyTheme,
   getServerThemeSnapshot,
   getThemeSnapshot,
   subscribeTheme,
+  watchFavicon,
   type Theme,
-} from "@/lib/theme";
+} from "@/lib/theme/theme";
 
 import emblemDante from "@/assets/images/themes/emblem-dante.webp";
 import emblemVergil from "@/assets/images/themes/emblem-vergil.webp";
@@ -25,6 +26,9 @@ export function ThemeSelector() {
     getThemeSnapshot,
     getServerThemeSnapshot,
   );
+
+  // Next/runtime can reinsert a default icon after the blocking script.
+  useEffect(() => watchFavicon(theme), [theme]);
 
   function selectTheme(next: Theme) {
     if (next !== getThemeSnapshot()) applyTheme(next);
