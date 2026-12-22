@@ -252,3 +252,62 @@ test("theme thrash does not re-download swords after both are cached", async ({
   );
   expect(swordTransferBytes.filter((n) => n > 0)).toHaveLength(2);
 });
+
+test("a malformed HTTP 200 is evicted before revisiting Dante", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  let attempts = 0;
+  await page.route("**/models/devil-sword-dante-web.glb", (route) => {
+    attempts++;
+    return attempts === 1
+      ? route.fulfill({ status: 200, body: "<html>invalid</html>" })
+      : route.continue();
+  });
+  await page.goto("/");
+  await expect(page.locator("#inicio[data-hero-3d=error]")).toHaveCount(1, {
+    timeout: 20000,
+  });
+  for (const theme of ["vergil", "dante"]) {
+    await page.locator(`[data-theme-choice=${theme}]`).click();
+    await expect(
+      page.locator(`[data-sword=${theme}][data-model-ready]`),
+    ).toHaveCount(1, { timeout: 20000 });
+  }
+  expect(attempts).toBe(2);
+});
+
+test("switching back while Yamato is downloading shares its first request", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  let release!: () => void;
+  const gate = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  let requests = 0;
+  await page.route("**/models/yamato-polycrafted-web.glb", async (route) => {
+    requests++;
+    await gate;
+    await route.continue();
+  });
+  await page.goto("/");
+  await expect(
+    page.locator("[data-sword=dante][data-model-ready]"),
+  ).toHaveCount(1, { timeout: 20000 });
+  try {
+    await page.locator("[data-theme-choice=vergil]").click();
+    await expect.poll(() => requests).toBe(1);
+    for (const theme of ["dante", "vergil", "dante", "vergil"]) {
+      await page.locator(`[data-theme-choice=${theme}]`).click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+    }
+  } finally {
+    release();
+  }
+  await expect(
+    page.locator("[data-sword=vergil][data-model-ready]"),
+  ).toHaveCount(1, { timeout: 20000 });
+  await expect(page.locator(modelCanvas)).toHaveCount(1);
+  expect(requests).toBe(1);
+});

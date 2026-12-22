@@ -387,9 +387,11 @@ test.describe("SSS emblem", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.route("**/models/SSS-v2.glb", (route) =>
-      route.fulfill({ status: 503 }),
-    );
+    let attempts = 0;
+    await page.route("**/models/SSS-v2.glb", (route) => {
+      attempts++;
+      return attempts === 1 ? route.fulfill({ status: 503 }) : route.continue();
+    });
     await page.goto("/");
     await expect(
       page.locator("[data-sword=dante][data-model-ready]"),
@@ -399,6 +401,9 @@ test.describe("SSS emblem", () => {
     await expect(page.locator("[data-emblem]")).not.toHaveAttribute(
       "data-sss-ready",
     );
+    await expect(page.locator("[data-sss-fallback]")).toHaveCount(1, {
+      timeout: 20000,
+    });
     await expect(page.locator(emblemImage)).toHaveCSS("opacity", "1");
     await page.locator("[data-theme-choice=vergil]").click();
     await expect(
@@ -406,6 +411,16 @@ test.describe("SSS emblem", () => {
     ).toBeVisible({ timeout: 20_000 });
     await expect(page.locator(swordCanvas)).toHaveCount(1);
     await expect(page.locator(emblemImage)).toHaveCSS("opacity", "1");
+    await expect(page.locator(swordCanvas)).not.toHaveAttribute(
+      "data-flight",
+      /.+/,
+    );
+    expect(attempts).toBe(1);
+    await page.evaluate(() => window.dispatchEvent(new Event("online")));
+    await expect(page.locator("[data-sss-ready]")).toHaveCount(1, {
+      timeout: 20000,
+    });
+    expect(attempts).toBe(2);
   });
 
   test("compact opening never requests the SSS model", async ({ page }) => {
@@ -472,6 +487,61 @@ test.describe("SSS emblem", () => {
     const cold = await sssPixels(page);
     await page.waitForTimeout(280);
     expect(await sssPixels(page)).toBe(cold);
+  });
+
+  test("theme flight recolors SSS without freezing or restarting entrance", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await waitForSSSEntered(page);
+    await page.evaluate(() => {
+      const canvas = document.querySelector(
+        "[data-emblem] canvas[data-sss]",
+      ) as HTMLCanvasElement;
+      const ctx = canvas.getContext("2d")!;
+      const hash = () => {
+        const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        let value = 2166136261;
+        for (let i = 0; i < data.length; i += 16) {
+          value ^=
+            data[i]! + data[i + 1]! * 3 + data[i + 2]! * 7 + data[i + 3]! * 11;
+          value = Math.imul(value, 16777619);
+        }
+        return String(value >>> 0);
+      };
+      const before = hash();
+      const state = window as Window & { __sssFlightRecolor?: boolean };
+      state.__sssFlightRecolor = false;
+      const loop = () => {
+        if (
+          document.documentElement.getAttribute("data-hero-3d") ===
+            "transitioning" &&
+          hash() !== before
+        )
+          state.__sssFlightRecolor = true;
+        if (!state.__sssFlightRecolor) requestAnimationFrame(loop);
+      };
+      requestAnimationFrame(loop);
+    });
+    await page.locator("[data-theme-choice=vergil]").click();
+    await expect
+      .poll(() =>
+        page.evaluate(
+          () =>
+            (window as Window & { __sssFlightRecolor?: boolean })
+              .__sssFlightRecolor,
+        ),
+      )
+      .toBe(true);
+    await expect(page.locator("[data-emblem]")).toHaveAttribute(
+      "data-sss-entered",
+      "",
+    );
+    await expect(page.locator(sssCanvas)).toHaveCSS("opacity", "1");
+    await expect(
+      page.locator("[data-sword=vergil][data-model-ready]"),
+    ).toBeVisible({ timeout: 20_000 });
   });
 
   test("paused theme changes redraw SSS without a new download", async ({
