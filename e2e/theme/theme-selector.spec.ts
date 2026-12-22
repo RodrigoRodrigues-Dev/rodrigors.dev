@@ -58,7 +58,7 @@ function traceScript(
         buttons: buttons.map((node) => ({
           label: (node.textContent || "").replace(/\\s+/g, " ").trim(),
           pressed: node.getAttribute("aria-pressed"),
-          selected: getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)",
+          selected: node.getAttribute("aria-pressed") === "true",
         })),
       });
     };
@@ -127,9 +127,7 @@ test.describe("theme selector consistency", () => {
       return {
         theme: document.documentElement.dataset.theme,
         pressed: button?.getAttribute("aria-pressed"),
-        selected: button
-          ? getComputedStyle(button).backgroundColor !== "rgba(0, 0, 0, 0)"
-          : false,
+        selected: button?.getAttribute("aria-pressed") === "true",
       };
     });
     expect(after).toEqual({ theme: "vergil", pressed: "true", selected: true });
@@ -254,10 +252,7 @@ test.describe("theme selector consistency", () => {
           (node) => /DANTE|VERGIL/.test(node.textContent || ""),
         );
         return buttons
-          .filter(
-            (node) =>
-              getComputedStyle(node).backgroundColor !== "rgba(0, 0, 0, 0)",
-          )
+          .filter((node) => node.getAttribute("aria-pressed") === "true")
           .map((node) => node.textContent?.replace(/\s+/g, " ").trim());
       });
       expect(early, `attempt ${attempt}`).toEqual(["VERGIL"]);

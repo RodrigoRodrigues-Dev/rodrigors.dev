@@ -1,3 +1,6 @@
+const mobileArt =
+  process.env.NEXT_PUBLIC_ENABLE_HERO_3D === "true" &&
+  process.env.NEXT_PUBLIC_HERO_3D_MOBILE === "true";
 import { expect, test, type Page } from "@playwright/test";
 
 const compactDescription =
@@ -6,6 +9,8 @@ const regularDescription =
   "Crio interfaces para vendas na web e em apps com sincronização offline.";
 const compactTools = "React · Next.js · React Native";
 const regularTools = "React · Next.js · React Native · TypeScript";
+/** Header no longer stacks the brand above Aparência on mobile. */
+const headerCompactDelta = 52;
 
 type MobileBox = {
   margin: number;
@@ -95,7 +100,13 @@ test.describe("mobile opening", () => {
       expect(box.tools).toBe(compactTools);
       expect(box.resume).toBe(false);
       expect(box.overflow).toBeLessThanOrEqual(1);
-      near(box.opening, 640, 5);
+      near(
+        box.opening,
+        640 -
+          headerCompactDelta +
+          (mobileArt ? 20 + Math.max(190, 320 * 0.58) : 0),
+        5,
+      );
     });
 
     test(`${theme} matches the 360 frame`, async ({ page }) => {
@@ -113,7 +124,13 @@ test.describe("mobile opening", () => {
       expect(box.stacked).toBe(true);
       expect(box.description).toBe(compactDescription);
       expect(box.tools).toBe(compactTools);
-      near(box.opening, 620, 5);
+      near(
+        box.opening,
+        620 -
+          headerCompactDelta +
+          (mobileArt ? 20 + Math.max(190, 360 * 0.58) : 0),
+        5,
+      );
     });
 
     test(`${theme} matches the 390 frame`, async ({ page }) => {
@@ -132,7 +149,13 @@ test.describe("mobile opening", () => {
       expect(box.stacked).toBe(false);
       expect(box.description).toBe(regularDescription);
       expect(box.tools).toBe(regularTools);
-      near(box.opening, 565, 5);
+      near(
+        box.opening,
+        565 -
+          headerCompactDelta +
+          (mobileArt ? 20 + Math.max(190, 390 * 0.58) : 0),
+        5,
+      );
     });
 
     test(`${theme} matches the 430 frame`, async ({ page }) => {
@@ -151,7 +174,13 @@ test.describe("mobile opening", () => {
       expect(box.stacked).toBe(false);
       expect(box.description).toBe(regularDescription);
       expect(box.tools).toBe(regularTools);
-      near(box.opening, 565, 5);
+      near(
+        box.opening,
+        565 -
+          headerCompactDelta +
+          (mobileArt ? 20 + Math.max(190, 430 * 0.58) : 0),
+        5,
+      );
     });
   }
 

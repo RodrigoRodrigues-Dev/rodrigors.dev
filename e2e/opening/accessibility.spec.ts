@@ -87,3 +87,25 @@ test("compact chapter menu opens and closes with the keyboard", async ({
   await expect(page.locator("details")).not.toHaveAttribute("open", "");
   await expect(summary).toBeFocused();
 });
+
+test("hero pause control keeps a 44px target and names both animations", async ({
+  page,
+}) => {
+  test.skip(
+    process.env.NEXT_PUBLIC_ENABLE_HERO_3D !== "true",
+    "Pause control mounts with Hero 3D",
+  );
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const pause = page.getByRole("button", {
+    name: "Pausar animações do Hero",
+  });
+  await expect(pause).toBeVisible({ timeout: 20_000 });
+  const box = await pause.boundingBox();
+  expect(box?.width).toBeGreaterThanOrEqual(44);
+  expect(box?.height).toBeGreaterThanOrEqual(44);
+  await pause.click();
+  await expect(
+    page.getByRole("button", { name: "Retomar animações do Hero" }),
+  ).toBeVisible();
+});

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-import { contrastRatio, MIN_NON_TEXT_CONTRAST } from "../src/lib/contrast";
+import { contrastRatio, MIN_NON_TEXT_CONTRAST } from "../../src/lib/contrast";
 
 type FocusSample = {
   name: string;
