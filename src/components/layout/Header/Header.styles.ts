@@ -8,27 +8,21 @@ import {
 } from "@/components/layout/ContentFrame/ContentFrame.styles";
 
 export const HeaderRoot = styled.header`
-  --header-slash-end: #41131a;
-  position: sticky;
-  top: var(--layout-chapter-bar);
+  /* Mobile: theme scrolls with the page; brand lives only in the Hero. */
+  position: relative;
   z-index: var(--z-header);
-  height: var(--layout-header-mobile);
+  height: auto;
+  min-height: 60px;
   padding-block: var(--space-8);
   background-color: var(--color-surface);
   background-image: var(--gradient-opening);
   color: var(--color-text-inverse);
 
-  [data-theme="vergil"] & {
-    --header-slash-end: #132b41;
-  }
-
-  ${media.below320} {
-    height: auto;
-    min-height: var(--layout-header-mobile);
-  }
-
   ${media.from768} {
+    position: sticky;
+    top: var(--layout-chapter-bar);
     height: 84px;
+    min-height: 0;
     padding-block: 0;
   }
 
@@ -57,19 +51,17 @@ export const HeaderBand = styled(ContentBand)`
 export const HeaderFrame = styled(ContentFrame)`
   position: relative;
   display: grid;
-  grid-template-areas:
-    "brand links"
-    "appearance appearance";
+  grid-template-areas: "appearance links";
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-rows: 44px 44px;
+  grid-template-rows: 44px;
   align-content: center;
   align-items: center;
   column-gap: var(--space-12);
-  row-gap: var(--space-8);
+  row-gap: 0;
   height: 100%;
 
   ${media.below320} {
-    grid-template-rows: auto auto;
+    grid-template-rows: auto;
     height: auto;
   }
 
@@ -95,9 +87,9 @@ export const HeaderFrame = styled(ContentFrame)`
 `;
 
 export const Brand = styled.p`
+  display: none;
   grid-area: brand;
   justify-self: start;
-  display: flex;
   align-items: center;
   gap: 0;
   margin: 0;
@@ -111,6 +103,10 @@ export const Brand = styled.p`
 
   svg {
     margin-right: 8px;
+  }
+
+  ${media.from768} {
+    display: flex;
   }
 `;
 
@@ -252,6 +248,38 @@ export const HeaderLinks = styled.nav`
   ${media.below1280} {
     a[data-kind="contact"] {
       display: none;
+    }
+  }
+  ${media.from1280} {
+    a[data-kind="contact"] {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--color-text-inverse);
+    }
+    a[data-kind="contact"]::after {
+      content: "";
+      position: absolute;
+      bottom: 12%;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: var(--color-focus-on-dark);
+      transform: scaleX(0);
+      transform-origin: left;
+    }
+    a[data-kind="contact"]:is(:hover, :focus-visible)::after {
+      transform: scaleX(1);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      a[data-kind="contact"]::after,
+      a[data-kind="contact"] svg {
+        transition: transform 0.25s;
+      }
+      a[data-kind="contact"]:is(:hover, :focus-visible) svg {
+        transform: translate(2px, -2px);
+      }
     }
   }
 `;

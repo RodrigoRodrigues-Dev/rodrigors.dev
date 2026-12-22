@@ -9,8 +9,10 @@ import needleTip from "@/assets/icons/scale-needle.svg";
 const needleSrc = typeof needleTip === "string" ? needleTip : needleTip.src;
 
 export const ChapterMenu = styled.details`
-  position: sticky;
+  position: fixed;
   top: 0;
+  right: 0;
+  left: 0;
   z-index: var(--z-chapter-menu);
   background: var(--color-surface);
   color: var(--color-text-inverse);
@@ -68,6 +70,11 @@ export const ChapterMenu = styled.details`
       height: 1px;
     }
   }
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      transition: width 0.55s;
+    }
+  }
 `;
 
 export const CurrentChapter = styled.span`
@@ -107,7 +114,17 @@ export const MenuPercent = styled.span`
 `;
 
 export const MenuPanel = styled.div`
+  max-height: calc(
+    100vh - var(--layout-chapter-bar) - env(safe-area-inset-bottom, 0px)
+  );
+  max-height: calc(
+    100dvh - var(--layout-chapter-bar) - env(safe-area-inset-bottom, 0px)
+  );
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: var(--space-12) var(--layout-inline-compact) var(--space-16);
+  padding-bottom: calc(var(--space-16) + env(safe-area-inset-bottom, 0px));
 
   ${media.from390} {
     padding-inline: var(--layout-inline-mobile);
@@ -174,6 +191,30 @@ export const ChapterLink = styled.a`
   &[aria-current="true"] {
     box-shadow: inset 3px 0 0 var(--color-accent);
   }
+  padding-inline: 10px;
+  &[aria-current="true"] {
+    position: relative;
+    isolation: isolate;
+    box-shadow: none;
+    color: white;
+    span {
+      color: var(--color-focus-on-dark);
+    }
+    &::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      clip-path: polygon(0 0, 100% 0, 97% 100%, 0 100%);
+      background: linear-gradient(
+        95deg,
+        color-mix(in srgb, var(--color-accent) 38%, transparent),
+        transparent
+      );
+      border-left: 2px solid var(--color-focus-on-dark);
+    }
+  }
 `;
 
 export const Rail = styled.nav`
@@ -222,6 +263,32 @@ export const RailList = styled.ul`
   margin: 0;
   padding: 0;
   list-style: none;
+  --rail-row: 36px;
+  position: relative;
+  isolation: isolate;
+  &::before {
+    content: "";
+    position: absolute;
+    left: -4px;
+    right: -6px;
+    top: 0;
+    height: var(--rail-row);
+    pointer-events: none;
+    z-index: -1;
+    clip-path: polygon(0 8%, 100% 8%, 94% 92%, 0 92%);
+    background: linear-gradient(
+      100deg,
+      color-mix(in srgb, var(--color-accent) 46%, transparent),
+      color-mix(in srgb, var(--color-accent) 12%, transparent)
+    );
+    border-left: 2px solid var(--color-focus-on-dark);
+    transform: translateY(calc(var(--rail-index, 0) * 100%));
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    &::before {
+      transition: transform 0.38s cubic-bezier(0.21, 0.87, 0.26, 1);
+    }
+  }
 `;
 
 export const RailLink = styled.a`
@@ -229,8 +296,8 @@ export const RailLink = styled.a`
   align-items: center;
   gap: 6px;
   width: 96px;
-  height: 36px;
-  padding: 0 0 0 3px;
+  height: var(--rail-row);
+  padding: 0 0 0 1px;
   border-left: 2px solid transparent;
   color: var(--color-text-inverse-secondary);
   font-family: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
@@ -253,12 +320,29 @@ export const RailLink = styled.a`
   }
 
   &[aria-current="true"] {
-    border-left-color: var(--color-focus-on-dark);
-    background: var(--color-accent);
-    color: var(--color-text-inverse);
+    color: var(--color-focus-on-dark);
 
     span {
       color: var(--color-focus-on-dark);
+    }
+  }
+  gap: 5px;
+  font-size: 13.5px;
+  span {
+    letter-spacing: 0.5px;
+  }
+  &:not([aria-current]) span {
+    opacity: 0.78;
+  }
+  &:is(:hover, :focus-visible) {
+    color: var(--color-focus-on-dark);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transition:
+      color 0.2s,
+      transform 0.22s;
+    &:hover {
+      transform: translateX(2px);
     }
   }
 `;
@@ -286,6 +370,7 @@ export const ScaleName = styled.span`
   writing-mode: vertical-rl;
   translate: 0 -50%;
   rotate: 180deg;
+  color: var(--color-text-inverse);
 `;
 
 export const ScaleColumn = styled.div`
@@ -303,6 +388,9 @@ export const ScaleTrack = styled.div`
   right: 0;
   left: 0;
   height: 0;
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.55s cubic-bezier(0.25, 0.85, 0.23, 1);
+  }
 `;
 
 export const ScaleMark = styled.span`
@@ -337,6 +425,9 @@ export const ScaleMark = styled.span`
   &[data-major="true"] i {
     width: 24px;
   }
+  &[data-major] i {
+    background: var(--color-border-strong);
+  }
 `;
 
 export const ScaleNeedle = styled.span`
@@ -348,6 +439,8 @@ export const ScaleNeedle = styled.span`
   height: 2px;
   background: var(--color-focus-on-dark);
   transform: translateY(-50%);
+  /* Same bloom as V16.2 rail needle — theme flare on Dante/Vergil. */
+  filter: drop-shadow(0 0 4px var(--flare16));
 
   &::before {
     content: "";

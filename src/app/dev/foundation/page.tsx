@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { FoundationView } from "@/components/foundation/FoundationView";
+import { FoundationView } from "@/components/foundation/Foundation/FoundationView";
 import { isFoundationPageEnabled } from "@/config/env";
 import { cormorantVariable } from "@/lib/fonts";
 

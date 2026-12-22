@@ -94,6 +94,19 @@ export const Slash = styled.span`
   color: var(--color-accent);
   font-weight: 600;
 
+  @supports (background-clip: text) {
+    @media (forced-colors: none) {
+      background-image: linear-gradient(
+        to bottom,
+        var(--color-accent),
+        var(--slash-end)
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+
   ${media.from768} {
     margin-right: 12px;
   }

@@ -214,7 +214,9 @@ export function ChapterLayout({ children }: { children: ReactNode }) {
       </Stage>
       <Rail aria-label="Capítulos" data-surface="dark">
         <RailLabel>Explorar</RailLabel>
-        <RailList>
+        <RailList
+          style={{ "--rail-index": chapters.indexOf(active) } as CSSProperties}
+        >
           {chapters.map((chapter) => (
             <li key={chapter.id}>
               <RailLink

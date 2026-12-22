@@ -1,9 +1,9 @@
 import type { ReactNode } from "react";
 
-import { ChapterLayout } from "./ChapterNav/ChapterNav";
-import { Footer } from "./Footer/Footer";
-import { Header } from "./Header/Header";
-import { SkipLink } from "./SkipLink";
+import { ChapterLayout } from "@/components/layout/ChapterNav/ChapterNav";
+import { Footer } from "@/components/layout/Footer/Footer";
+import { Header } from "@/components/layout/Header/Header";
+import { SkipLink } from "@/components/layout/SkipLink/SkipLink";
 
 type SiteFrameProps = {
   resumeUrl: string | null;

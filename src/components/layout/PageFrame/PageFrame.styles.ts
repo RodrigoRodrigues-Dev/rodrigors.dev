@@ -21,6 +21,9 @@ export const Stage = styled.div`
 `;
 
 export const MenuSlot = styled.div`
+  /* Reserves the closed bar height. The menu itself is fixed and overlays. */
+  height: var(--layout-chapter-bar);
+
   ${media.from1280} {
     display: none;
   }

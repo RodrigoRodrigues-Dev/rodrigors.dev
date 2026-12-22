@@ -41,9 +41,13 @@ export function Header({ resumeUrl }: HeaderProps) {
                   y2="22"
                   gradientUnits="userSpaceOnUse"
                 >
-                  <stop stopColor="var(--color-accent)" />
-                  <stop offset="1" stopColor="var(--header-slash-end)" />
+                  <stop offset="0" />
+                  <stop offset="1" />
                 </linearGradient>
+                <style>
+                  {`#header-slash stop:first-child { stop-color: var(--color-accent); }
+                    #header-slash stop:last-child { stop-color: var(--slash-end); }`}
+                </style>
               </defs>
             </svg>
             <span>rodrigors</span>
@@ -68,9 +72,17 @@ export function Header({ resumeUrl }: HeaderProps) {
             <a data-kind="contact" href="#contato">
               <span data-label="narrow">Contato</span>
               <span data-label="wide">Vamos conversar</span>{" "}
-              <span data-glyph aria-hidden="true">
-                ↗
-              </span>
+              <svg
+                aria-hidden="true"
+                width="14"
+                height="14"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+              >
+                <path d="M3 17 16 4M5 4H16V15" />
+              </svg>
             </a>
           </HeaderLinks>
         </HeaderFrame>
