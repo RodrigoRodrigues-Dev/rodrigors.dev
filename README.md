@@ -16,6 +16,7 @@ Disponível agora:
 
 - Cabeçalho com marca, seletor de tema e atalhos.
 - Navegação por capítulos, com menu compacto e régua a partir de 1280 px.
+- [Hero 3D opcional](docs/hero-3d.md) com espadas, emblema SSS, pausa e fallback WebP. O clone limpo funciona sem os modelos.
 - Abertura com título, marca, nome, descrição, vínculo atual, disponibilidade, ações, tecnologias e resumo.
 - Rodapé mínimo com o nome profissional e o tema ativo.
 - Temas Dante e Vergil, com preferência persistida quando o navegador permite.
@@ -27,7 +28,7 @@ Planejado, ainda não entregue:
 - Seções de projetos, experiência, competências e contato.
 - Rodapé e página 404 definitivos.
 - Integração completa com o Sanity e o Cloudinary.
-- Animações e SEO definitivo.
+- SEO de produção e animações das seções futuras.
 - Publicação da V2 e migração do domínio.
 
 ## Tecnologias

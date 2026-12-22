@@ -21,7 +21,7 @@ A aplicação usa Next.js 16.5.2 com App Router, React 19.3.1 e TypeScript 5.9.3
 | `src/types`                 | Contratos internos, independentes do Sanity                                |
 | `e2e`                       | Playwright                                                                 |
 
-Cada componente ou família com mais de um arquivo fica numa pasta com o mesmo nome. `SiteFrame` e `SkipLink` seguem essa pasta mesmo com um único arquivo. O Hero separa a apresentação, em `Hero/`, o movimento de tema, em `Hero/motion/`, e o 3D, em `Hero/model/`. O tema compartilhado fica em `src/lib/theme/` e o script bloqueante do piloto, em `src/lib/hero/`. As imagens locais não ficam ao lado do componente.
+Cada componente ou família com mais de um arquivo fica numa pasta com o mesmo nome. `SiteFrame` e `SkipLink` seguem essa pasta mesmo com um único arquivo. O Hero separa a apresentação, em `Hero/`, o movimento de tema, em `Hero/motion/`, e o 3D, em `Hero/model/`. O tema compartilhado fica em `src/lib/theme/` e os scripts de inicialização, em `src/lib/hero/`. As imagens locais não ficam ao lado do componente.
 
 ## Renderização
 
@@ -29,10 +29,12 @@ Server Components são o padrão. Os limites de cliente atuais são:
 
 - `StyledComponentsRegistry`, que coleta o CSS durante o SSR. Os filhos continuam no servidor.
 - `ThemeSelector`, que reage à escolha do visitante.
+- `HeroOpening`, que sincroniza o emblema inicial e os textos com a entrada da espada.
+- `HeroModelArtwork`, que conecta o ciclo de vida do React à cena, às interações e à visibilidade. O controlador em `model/emblemController.ts` gerencia a entrada e o fallback do SSS usando o relógio e o renderizador compartilhados. O cache em `model/modelAssetCache.ts` compartilha os bytes entre solicitações.
 - `HeroThemeMotion`, que observa as trocas explícitas na Home e controla os efeitos locais sem renderizar a cada quadro.
 - `ChapterNav`, que observa rolagem, progresso e teclado.
 
-`compiler.styledComponents` está ativo. Tokens, reset e tema ficam em CSS estático importado pelo layout. A Home e `/dev/foundation` são prerenderizadas. O HTML não varia por visitante.
+`compiler.styledComponents` está ativo. Tokens, reset e tema ficam em CSS estático importado pelo layout. A Home e, quando habilitada, a rota `/dev/foundation` são prerenderizadas. O HTML não varia por visitante.
 
 `loadHomeContent` usa `cache()` do React. O layout e a página compartilham a mesma leitura na mesma requisição. A Home ainda não pede projetos, porque essa seção não é renderizada. O serviço `readProjects` permanece disponível para a integração futura.
 
