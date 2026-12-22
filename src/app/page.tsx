@@ -1,4 +1,5 @@
 import { Hero } from "@/components/sections/Hero/Hero";
+import { ProjectsBreak } from "@/components/sections/ProjectsBreak/ProjectsBreak";
 import { todayInSaoPaulo } from "@/services/content/dates";
 import { loadHomeContent } from "@/services/content/load-home";
 import { selectExperience } from "@/services/content/select-experience";
@@ -24,6 +25,7 @@ export default async function Home() {
         technologies={content.openingTechnologies}
         highlights={content.openingHighlights}
       />
+      <ProjectsBreak />
       {placeholders.map(([id, label]) => (
         <section id={id} key={id} aria-label={label} />
       ))}

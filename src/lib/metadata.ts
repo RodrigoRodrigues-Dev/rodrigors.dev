@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 
 import { getSiteUrl, isIndexingEnabledForBuild } from "@/config/env";
 
+const title = "Rodrigo Rodrigues | Desenvolvedor Front-end React e Next.js";
+
 const description =
-  "Portfólio de Rodrigo Rodrigues, desenvolvedor front-end. A V2 ainda está em fundação.";
+  "Desenvolvedor front-end especializado em React, Next.js e React Native. Conheça meus projetos, experiência profissional e soluções para web e mobile.";
 
 export function createSiteMetadata(): Metadata {
   const indexable = isIndexingEnabledForBuild();
@@ -11,11 +13,13 @@ export function createSiteMetadata(): Metadata {
   return {
     metadataBase: getSiteUrl(),
     title: {
-      default: "Rodrigo Rodrigues",
+      default: title,
       template: "%s · Rodrigo Rodrigues",
     },
     description,
     applicationName: "rodrigors.dev",
+    // Favicon is owned by themeInitScript / applyFavicon. Declaring icons here
+    // makes Next reinsert Dante after hydration and override Vergil on reload.
     alternates: {
       canonical: "/",
     },
@@ -23,9 +27,14 @@ export function createSiteMetadata(): Metadata {
       type: "website",
       locale: "pt_BR",
       siteName: "rodrigors.dev",
-      title: "Rodrigo Rodrigues",
+      title,
       description,
       url: "/",
+    },
+    twitter: {
+      card: "summary",
+      title,
+      description,
     },
     robots: indexable
       ? { index: true, follow: true }

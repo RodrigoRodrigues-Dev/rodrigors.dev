@@ -11,9 +11,8 @@ html {
   font-synthesis: none;
   color: var(--color-text-primary);
   text-size-adjust: 100%;
-  scroll-padding-top: calc(
-    var(--layout-chapter-bar) + var(--layout-header-mobile)
-  );
+  /* Mobile header scrolls away; only the fixed chapter bar needs padding. */
+  scroll-padding-top: var(--layout-chapter-bar);
   transition-property: background-color, color;
   transition-duration: var(--motion-duration-theme);
   transition-timing-function: linear;

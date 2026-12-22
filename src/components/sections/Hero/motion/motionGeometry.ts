@@ -1,4 +1,4 @@
-import type { Theme } from "@/lib/theme";
+import type { Theme } from "@/lib/theme/theme";
 
 // Coordinates are relative to the section, not the viewport or the rotated img.
 export function measureMotion(hero: HTMLElement, theme: Theme) {
@@ -14,14 +14,17 @@ export function measureMotion(hero: HTMLElement, theme: Theme) {
   }
 
   const sword = box(`[data-sword="${theme}"]`);
-  const mobile = !sword.h;
-  const art = mobile ? box("[data-mark-name] [aria-hidden]") : sword;
+  const slash = box("[data-mark-name] [aria-hidden]");
+  // The compact palette wave remains anchored to the wordmark even with optional art.
+  const mobile = !sword.h || window.matchMedia("(width < 768px)").matches;
+  const art = mobile ? slash : sword;
   const emblem = box("[data-emblem]");
   const mark = box("[data-size=hero]");
   const summary = hero.querySelector("[data-summary]")?.getBoundingClientRect();
   const name = box("h1");
   const cold = theme === "vergil";
   const scale = mobile ? art.h / 140 : art.h / (cold ? 356 : 367);
+  const slashScale = slash.h / 140;
 
   // Insets follow the transparent margins of each WebP and the slash glyph.
   const tipX = art.x + art.w * (mobile ? 0.19 : cold ? 0.04 : 0.02);
@@ -33,16 +36,26 @@ export function measureMotion(hero: HTMLElement, theme: Theme) {
   const slope = (gripX - tipX) / (tipY - gripY);
   const angle = Math.atan2(tipY - gripY, tipX - gripX);
 
-  const left = mobile
-    ? 0
-    : Math.max(0, art.x - (emblem.w ? 153 : cold ? 29 : 86) * scale);
+  // Slash axis (same insets as the compact wave) — also used on desktop bar glow.
+  const slashTipX = slash.x + slash.w * 0.19;
+  const slashTipY = slash.y + slash.h * 0.84;
+  const slashGripX = slash.x + slash.w * 0.76;
+  const slashGripY = slash.y + slash.h * 0.25;
+  const slashX = (slashTipX + slashGripX) / 2;
+  const slashY = (slashTipY + slashGripY) / 2;
+  const slashAngle = Math.atan2(slashTipY - slashGripY, slashTipX - slashGripX);
+
+  const swordLeft = art.x - (emblem.w ? 153 : cold ? 29 : 86) * scale;
+  const left = mobile ? 0 : Math.max(0, Math.min(slash.x - slash.w, swordLeft));
   const right = mobile
     ? section.width
     : Math.min(
         section.width,
         emblem.w ? emblem.x + emblem.w * 1.82 : art.x + art.w + 260 * scale,
       );
-  const top = mobile ? art.y - art.h * 0.41 : Math.max(0, art.y - 66 * scale);
+  const top = mobile
+    ? art.y - art.h * 0.41
+    : Math.max(0, Math.min(slash.y - slash.h * 0.41, art.y - 66 * scale));
   const bottom = mobile
     ? name.y + 8
     : Math.min(
@@ -53,7 +66,9 @@ export function measureMotion(hero: HTMLElement, theme: Theme) {
     mobile,
     cold,
     scale,
+    slashScale,
     art,
+    slash,
     emblem,
     mark,
     section,
@@ -65,6 +80,9 @@ export function measureMotion(hero: HTMLElement, theme: Theme) {
     y,
     slope,
     angle,
+    slashX,
+    slashY,
+    slashAngle,
     left,
     top,
     right,

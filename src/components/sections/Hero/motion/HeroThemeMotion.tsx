@@ -2,7 +2,11 @@
 
 import { useEffect } from "react";
 
-import { getThemeSnapshot, subscribeTheme, type Theme } from "@/lib/theme";
+import {
+  getThemeSnapshot,
+  subscribeTheme,
+  type Theme,
+} from "@/lib/theme/theme";
 
 import { measureMotion, type MotionGeometry } from "./motionGeometry";
 import { createLight } from "./themeLight";
@@ -59,20 +63,22 @@ function play(
   const canvas = document.createElement("canvas");
   const previous = document.createElement("div");
   const current = document.createElement("div");
-  const action = hero.querySelector<HTMLElement>('[data-action="projects"]')!;
-  const accent = document.createElement("span");
-  accent.dataset.palette = "";
   previous.dataset.theme = from;
   previous.dataset.palette = current.dataset.palette = "";
   canvas.setAttribute("aria-hidden", "true");
+  canvas.dataset.themeFx = "";
   hero.dataset.themeMotion = to;
   hero.append(previous, current, canvas);
-  action.append(accent);
 
   const geometry = measureMotion(hero, to);
-  const accentBounds = accent.getBoundingClientRect();
   const { mobile, cold, scale } = geometry;
-  const paint = createLight(canvas, geometry);
+  const hero3d = document.documentElement.getAttribute("data-hero-3d");
+  const meshTakesOver =
+    process.env.NEXT_PUBLIC_ENABLE_HERO_3D === "true" &&
+    !!hero3d &&
+    hero3d !== "error" &&
+    hero3d !== "disabled";
+  const paint = createLight(canvas, geometry, !meshTakesOver);
   const ms = duration[to][mobile ? "mobile" : "wide"];
   const start = Number(document.timeline.currentTime);
   let frame = 0;
@@ -87,7 +93,6 @@ function play(
       for (const animation of animations) animation.cancel();
       previous.remove();
       current.remove();
-      accent.remove();
       canvas.remove();
       delete leaving.dataset.leaving;
       delete hero.dataset.themeMotion;
@@ -129,9 +134,11 @@ function play(
     );
   }
   revealPalette(current, geometry.section);
-  revealPalette(accent, accentBounds);
 
-  if (!mobile) {
+  // V9 renders the sword trajectory inside WebGL. Keep the palette, light and CTA
+  // on their original clock even when the destination GLB takes longer.
+  const useMesh = process.env.NEXT_PUBLIC_ENABLE_HERO_3D === "true";
+  if (!mobile && !useMesh) {
     const pose = (distance: number, radians: number) =>
       `translate(${distance * scale * 0.45}px, ${-distance * scale}px) rotate(${radians}rad)`;
     if (

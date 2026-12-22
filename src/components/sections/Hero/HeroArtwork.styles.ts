@@ -13,9 +13,29 @@ export const Sword = styled.div`
     object-fit: contain;
   }
 
+  @media (width < 768px) {
+    [data-mobile-art] &[data-model-hold],
+    [data-theme="dante"] [data-mobile-art] &[data-sword="dante"],
+    [data-theme="vergil"] [data-mobile-art] &[data-sword="vergil"] {
+      display: block;
+      position: relative;
+      margin: 20px auto 0;
+      height: clamp(190px, 58vw, 265px);
+      width: clamp(135px, 42vw, 192px);
+    }
+    &[data-sword="vergil"] img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      height: 104%;
+      width: auto;
+      transform: translate(-50%, -50%) rotate(23deg);
+    }
+  }
   ${media.from768} {
     [data-theme="dante"] &[data-sword="dante"],
     [data-theme="vergil"] &[data-sword="vergil"],
+    &[data-model-hold],
     &[data-leaving] {
       display: block;
     }
@@ -130,6 +150,46 @@ export const Sword = styled.div`
     }
   }
 
+  // Keep one layout slot on compact screens while the previous blade exits.
+  &&[data-model-wait] {
+    visibility: hidden;
+    position: absolute !important;
+  }
+  &[data-model-hold] img,
+  &[data-model-wait] img,
+  &[data-model-ready] img {
+    opacity: 0;
+    transition: none;
+  }
+
+  html[data-hero-3d="loading"] &,
+  html[data-hero-3d="ready"] &,
+  html[data-hero-3d="entering"] &,
+  html[data-hero-3d="active"] &,
+  html[data-hero-3d="transitioning"] &,
+  html[data-hero-3d="suspended"] & {
+    img {
+      opacity: 0;
+      transition: none;
+    }
+  }
+  [data-sword-model][data-flight] {
+    top: -35%;
+    left: -90%;
+    width: 280%;
+    height: 170%;
+    transition: none;
+  }
+  [data-sword-model] {
+    position: absolute;
+    top: -5%;
+    left: -20%;
+    width: 140%;
+    height: 110%;
+
+    pointer-events: none;
+  }
+
   img[data-failed] {
     visibility: hidden;
   }
@@ -143,6 +203,44 @@ export const Emblem = styled.div`
 
   img {
     object-fit: contain;
+  }
+
+  canvas[data-sss] {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transform-origin: 50% 50%;
+    filter: drop-shadow(0 0 3px #fff4) drop-shadow(0 0 8px #ffeedd20);
+  }
+
+  html[data-hero-3d="loading"] &,
+  html[data-hero-3d="ready"] &,
+  html[data-hero-3d="entering"] &,
+  html[data-hero-3d="active"] &,
+  html[data-hero-3d="transitioning"] &,
+  html[data-hero-3d="suspended"] & {
+    img {
+      opacity: 0;
+      transition: none;
+    }
+  }
+
+  &[data-sss-ready] img {
+    opacity: 0;
+    transition: none;
+  }
+
+  &[data-sss-entered] canvas[data-sss] {
+    opacity: 1;
+    transform: none;
+  }
+
+  html[data-hero-3d] &&[data-sss-fallback] img {
+    opacity: 1;
+    transition: none;
   }
 
   ${media.from1440} {
@@ -166,5 +264,48 @@ export const Emblem = styled.div`
     );
     width: 95.7px;
     height: 95.7px;
+  }
+`;
+
+export const HeroCrest = styled.div`
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 95ms ease-out,
+    visibility 0s 95ms;
+
+  img {
+    display: none;
+    grid-area: 1 / 1;
+    width: min(30vw, 25vh, 176px);
+    height: 32%;
+    max-width: 100%;
+    object-fit: contain;
+  }
+
+  [data-theme="dante"] & img[data-crest="dante"],
+  [data-theme="vergil"] & img[data-crest="vergil"] {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-opening]:not([data-copy-visible])
+      #inicio
+      &[data-hero-crest]:not([data-crest-active="exit"]) {
+      opacity: 0.93;
+      visibility: visible;
+      transition: none;
+    }
+
+    html[data-theme="vergil"] &[data-crest-active="exit"] {
+      transition-duration: 75ms, 0s;
+      transition-delay: 0s, 75ms;
+    }
   }
 `;

@@ -21,6 +21,7 @@ function makeSparks() {
 export function createLight(
   canvas: HTMLCanvasElement,
   geometry: MotionGeometry,
+  trail = true,
 ) {
   const {
     left,
@@ -28,14 +29,19 @@ export function createLight(
     right,
     bottom,
     art,
+    slash,
     mark,
     emblem,
     mobile,
     cold,
     scale: s,
+    slashScale: bar,
     x,
     y,
     angle,
+    slashX,
+    slashY,
+    slashAngle,
     tipX,
     tipY,
     gripX,
@@ -306,7 +312,8 @@ export function createLight(
   }
 
   function streak(t: number) {
-    const start = x + 2,
+    // Brand-bar sweep — slash axis on every viewport (compact wave on mobile).
+    const start = slashX + 2,
       distance = mark.x + mark.w - 4 - start;
     const px = start + out((t - 0.18) / 0.58) * distance;
     const alpha = smooth((t - 0.18) / 0.09) * (1 - smooth((t - 0.43) / 0.42));
@@ -327,6 +334,27 @@ export function createLight(
           alpha * (1 - age / 0.22),
         );
     }
+  }
+
+  function slashBloom(pulse: number) {
+    glow(
+      slashX,
+      slashY,
+      287 * bar,
+      color("aura"),
+      0.31 * pulse,
+      0.55,
+      slashAngle,
+    );
+    glow(
+      slashX,
+      slashY,
+      143 * bar,
+      color("aura"),
+      0.4 * pulse,
+      0.21,
+      slashAngle,
+    );
   }
 
   // Fade into the available space, leaving type, actions and summary readable.
@@ -353,52 +381,45 @@ export function createLight(
     ctx.clearRect(left, top, width, height);
     ctx.globalCompositeOperation = "lighter";
     const pulse = smooth(t / 0.15) * (1 - smooth((t - 0.16) / 0.75));
-    glow(
-      x,
-      y,
-      (mobile ? 287 : 430) * s,
-      color("aura"),
-      0.31 * pulse,
-      0.55,
-      angle,
-    );
-    glow(
-      x,
-      y,
-      (mobile ? 143 : 288) * s,
-      color("aura"),
-      0.4 * pulse,
-      0.21,
-      angle,
-    );
-    sweep(t);
-    if (!cold) {
-      const u = out((t - 0.1) / 0.64);
-      glow(x, y, (100 + u * 230) * s, color("flame"), 0.31 * pulse);
-      for (let i = 40; i < 60; i++) {
-        const [rotation, reach, stretch] = sparks[i],
-          a = rotation * 6.28;
-        glow(
-          x + Math.cos(a) * u * reach * 219 * s,
-          y + Math.sin(a) * u * reach * 219 * s,
-          90 * s,
-          color("smoke"),
-          0.14 * pulse,
-          0.3 + stretch * 0.55,
-          a,
-        );
-      }
-    }
-    particles(t);
-    const progress = smooth((t - 0.09) / 0.44);
-    light(
-      mix(gripX, tipX, progress),
-      mix(gripY, tipY, progress),
-      s,
-      smooth(t / 0.18) * (1 - smooth((t - 0.18) / 0.43)),
-    );
     if (mobile) {
-      streak(t);
+      slashBloom(pulse);
+    } else {
+      glow(x, y, 430 * s, color("aura"), 0.31 * pulse, 0.55, angle);
+      glow(x, y, 288 * s, color("aura"), 0.4 * pulse, 0.21, angle);
+      // Same brand-bar bloom the compact layout uses on the slash.
+      slashBloom(pulse);
+    }
+    if (trail) {
+      sweep(t);
+      if (!cold) {
+        const u = out((t - 0.1) / 0.64);
+        glow(x, y, (100 + u * 230) * s, color("flame"), 0.31 * pulse);
+        for (let i = 40; i < 60; i++) {
+          const [rotation, reach, stretch] = sparks[i],
+            a = rotation * 6.28;
+          glow(
+            x + Math.cos(a) * u * reach * 219 * s,
+            y + Math.sin(a) * u * reach * 219 * s,
+            90 * s,
+            color("smoke"),
+            0.14 * pulse,
+            0.3 + stretch * 0.55,
+            a,
+          );
+        }
+      }
+      particles(t);
+      const progress = smooth((t - 0.09) / 0.44);
+      light(
+        mix(gripX, tipX, progress),
+        mix(gripY, tipY, progress),
+        s,
+        smooth(t / 0.18) * (1 - smooth((t - 0.18) / 0.43)),
+      );
+    }
+    // Compact layout keeps the brand-bar sweep; desktop only blooms the slash.
+    if (mobile) streak(t);
+    if (mobile) {
       ctx.globalCompositeOperation = "destination-in";
       mask(true, [
         [top, 0],
@@ -416,7 +437,7 @@ export function createLight(
       ctx.fillRect(gripX, top, right - gripX, tipY + 1 - top);
     } else {
       const glint = smooth((t - 0.26) / 0.16) * (1 - smooth((t - 0.42) / 0.38));
-      light(tipX, tipY, s * 0.56, glint);
+      if (trail) light(tipX, tipY, s * 0.56, glint);
       if (emblem.w) {
         const p = smooth((t - 0.28) / 0.46);
         glow(
@@ -436,13 +457,13 @@ export function createLight(
       ctx.globalCompositeOperation = "destination-in";
       mask(true, [
         [top, 0],
-        [gripY, 1],
+        [Math.min(slash.y, gripY), 1],
         [bottom - (emblem.w ? 48 : 122) * s, 1],
         [bottom, 0],
       ]);
       mask(false, [
         [left, 0],
-        [left + (emblem.w ? 103 : 58) * s, 1],
+        [slash.x, 1],
         [right - 68 * s, 1],
         [right, 0],
       ]);

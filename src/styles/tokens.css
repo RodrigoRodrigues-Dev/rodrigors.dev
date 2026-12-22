@@ -111,6 +111,8 @@
   --color-text-inverse-secondary: var(--palette-dante-text-secondary);
   --color-text-muted: var(--palette-dante-silver);
   --color-accent: var(--palette-dante-red);
+  /* Figma slash, header-slash.svg: #A73143 → #41131A. */
+  --slash-end: #41131a;
   --color-accent-deep: var(--palette-dante-deep);
   --color-on-accent: var(--palette-dante-ivory);
   --color-border: var(--palette-dante-light-line);
@@ -124,6 +126,7 @@
     var(--color-surface),
     var(--palette-dante-gradient-end)
   );
+  --flare16: var(--hero-dante-flare);
 }
 
 [data-theme="vergil"] {
@@ -146,6 +149,8 @@
   --color-text-inverse-secondary: var(--palette-vergil-text-on-dark);
   --color-text-muted: var(--palette-vergil-neutral-200);
   --color-accent: var(--palette-vergil-blue-600);
+  /* Pair of the Dante bar end, documented from the same Figma file. */
+  --slash-end: #132b41;
   --color-accent-deep: var(--palette-vergil-blue-800);
   --color-on-accent: var(--palette-vergil-neutral-50);
   --color-border: var(--palette-vergil-neutral-200);
@@ -159,4 +164,23 @@
     var(--color-surface),
     var(--color-surface-raised)
   );
+  --flare16: var(--hero-vergil-flare);
+}
+
+:root {
+  --hero-dante-core: #d355452c;
+  --hero-dante-mid: #a5233521;
+  --hero-dante-edge: #73162812;
+  --hero-plunge-core: #ff995c7d;
+  --hero-plunge-halo: #eb382d69;
+  --hero-vergil-core: #388cff;
+  --hero-vergil-mid: #2174dfad;
+  --hero-vergil-edge: #15489250;
+  --hero-cut-core: #93deff6b;
+  --hero-cut-halo: #438fff96;
+  --hero-dante-flare: #ef4756;
+  --hero-vergil-flare: #57bbff;
+  --hero-contact-start: #ffffff08;
+  --hero-contact-end: #ffffff03;
+  --hero-contact-hover: #ffffff0e;
 }

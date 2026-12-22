@@ -13,7 +13,45 @@ export const HeroSection = styled.section`
   background-image: var(--gradient-opening);
   color: var(--color-text-inverse);
 
-  &[data-theme-motion] {
+  [data-sword-pause] {
+    position: absolute;
+    bottom: 2px;
+    right: 6px;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: var(--size-target);
+    height: var(--size-target);
+    border: 0;
+    background: transparent;
+    color: inherit;
+    opacity: 0.7;
+    cursor: pointer;
+    &::before {
+      content: "";
+      display: block;
+      width: 10px;
+      height: 12px;
+      border-inline: 3px solid currentColor;
+      box-sizing: border-box;
+    }
+    &[data-paused]::before {
+      width: 0;
+      height: 0;
+      border: 6px solid transparent;
+      border-right: 0;
+      border-left: 10px solid currentColor;
+    }
+    &:focus-visible {
+      outline: 2px solid var(--color-focus-on-dark);
+      opacity: 1;
+    }
+    &:hover {
+      opacity: 1;
+    }
+  }
+  &[data-theme-motion],
+  &:has([data-sword-model][data-flight]) {
     isolation: isolate;
     overflow: clip;
   }
@@ -32,11 +70,6 @@ export const HeroSection = styled.section`
 
   > [data-palette] {
     background-image: var(--gradient-opening);
-  }
-
-  [data-action="projects"]:not(:hover):not(:active) > [data-palette] {
-    background-color: var(--color-accent);
-    border-radius: inherit;
   }
 
   ${media.from768} {
@@ -88,6 +121,94 @@ export const HeroSection = styled.section`
     --type-hero-name: var(--type-hero-name-wide);
     --type-hero-copy: var(--type-hero-copy-wide);
     --size-hero-control: var(--size-hero-control-wide);
+  }
+  isolation: isolate;
+  overflow-x: clip;
+  /* Both palette layers must stay below the blue light during the real switch. */
+  [data-theme="vergil"] & > [data-palette] {
+    z-index: -2;
+  }
+  > [data-hero-air] {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: -1;
+  }
+  [data-hero-air]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    mask-image: linear-gradient(transparent, #000 9%, #000 88%, transparent);
+    background-image: var(--air-noise, none);
+    opacity: 0.029;
+  }
+  [data-ambient],
+  [data-impact] {
+    position: absolute;
+    width: var(--air-size);
+    height: var(--air-size);
+    left: var(--air-x);
+    top: var(--air-y);
+    transform: translate(-50%, -50%);
+  }
+  [data-ambient] {
+    background: radial-gradient(
+      ellipse 44% 50%,
+      var(--hero-dante-core),
+      var(--hero-dante-mid) 43%,
+      var(--hero-dante-edge) 67%,
+      transparent
+    );
+  }
+  [data-impact] {
+    opacity: 0;
+    background:
+      radial-gradient(
+        ellipse 32% 11% at 38% 76%,
+        var(--hero-plunge-core),
+        transparent 75%
+      ),
+      radial-gradient(
+        ellipse 47% 42% at 42% 65%,
+        var(--hero-plunge-halo),
+        transparent 95%
+      );
+  }
+  [data-tone="vergil"] [data-ambient] {
+    opacity: 0.17;
+    background: radial-gradient(
+      ellipse 44% 50%,
+      var(--hero-vergil-core) 0%,
+      var(--hero-vergil-mid) 38%,
+      var(--hero-vergil-edge) 64%,
+      transparent
+    );
+  }
+  [data-tone="vergil"] [data-impact] {
+    transform: translate(-50%, -50%) rotate(25deg);
+    background:
+      radial-gradient(
+        ellipse 37% 13% at 45% 59%,
+        var(--hero-cut-core),
+        transparent 77%
+      ),
+      radial-gradient(
+        ellipse 47% 42% at 48% 53%,
+        var(--hero-cut-halo),
+        transparent 95%
+      );
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-impact] {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html[data-opening]:not([data-copy-visible]) & [data-opening-group] {
+      opacity: 0;
+    }
   }
 `;
 
@@ -417,6 +538,119 @@ export const Actions = styled.div`
 
   ${media.from1920} {
     margin-top: 23px;
+  }
+  --hero-ink: var(--palette-dante-deep);
+  --hero-flare: var(--hero-dante-flare);
+  [data-theme="vergil"] & {
+    --hero-ink: var(--palette-vergil-blue-800);
+    --hero-flare: var(--hero-vergil-flare);
+  }
+  && a[data-action][data-size="hero"] {
+    position: relative;
+    isolation: isolate;
+    background: none;
+    border: 0;
+    font-style: italic;
+    gap: 12px;
+    padding: 0;
+  }
+  && a[data-action="projects"][data-size="hero"],
+  && a[data-action="projects"][data-size="hero"]:hover,
+  && a[data-action="projects"][data-size="hero"]:active,
+  && a[data-action="projects"][data-size="hero"]:focus-visible {
+    background: none;
+    background-color: transparent;
+    border-color: transparent;
+    box-shadow: none;
+    transition: none;
+  }
+  && a[data-action]::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+  && a[data-action="projects"]::before,
+  && a[data-action="projects"] > [data-palette] {
+    clip-path: polygon(
+      4% 12%,
+      0 10%,
+      23% 6%,
+      10% 4%,
+      97% 0,
+      89% 6%,
+      100% 5%,
+      96% 19%,
+      99% 17%,
+      95% 30%,
+      97% 30%,
+      93% 66%,
+      98% 60%,
+      92% 83%,
+      96% 81%,
+      89% 89%,
+      100% 89%,
+      66% 96%,
+      78% 97%,
+      3% 100%,
+      8% 94%,
+      0 94%,
+      4% 77%,
+      2% 80%,
+      6% 45%,
+      1% 49%,
+      5% 29%,
+      0 32%
+    );
+  }
+  && a[data-action="projects"]::before {
+    background: linear-gradient(
+      110deg,
+      var(--hero-ink),
+      var(--color-accent) 54%,
+      color-mix(in srgb, var(--hero-flare) 38%, var(--color-accent))
+    );
+  }
+  && a[data-action="contact"]::before {
+    background: linear-gradient(
+      105deg,
+      var(--hero-contact-start),
+      var(--hero-contact-end)
+    );
+    clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+    border-block: 1px solid var(--color-border-strong);
+  }
+  && a[data-action="contact"]:hover::before {
+    background: var(--hero-contact-hover);
+    filter: brightness(1.2);
+  }
+  && a[data-action="projects"]:is(:hover, :active, :focus-visible)::before {
+    filter: none;
+  }
+  [data-action] svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    [data-action] svg {
+      transition: transform 0.25s;
+    }
+    [data-action]:is(:hover, :active) svg {
+      transform: translateY(3px);
+    }
+  }
+  @media (max-width: 767px) {
+    && a[data-action][data-size="hero"] {
+      font-size: clamp(13px, 3.8vw, 17px);
+      gap: 4px;
+      letter-spacing: 0;
+    }
+    [data-action] svg {
+      width: 16px;
+      height: 16px;
+    }
   }
 `;
 
