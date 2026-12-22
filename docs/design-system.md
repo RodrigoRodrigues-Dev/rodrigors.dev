@@ -120,7 +120,7 @@ Espadas e emblema usam `z-index: 1` local, acima do fundo da abertura.
 
 ## Movimento
 
-A escolha é imediata. As transições simples de cor continuam lineares em 240 ms. Só a troca explícita na Home dispara a sequência do Hero: corte diagonal para Vergil (600 ms) e arco radial para Dante (760 ms). Abaixo de 768 px, o eixo passa para a barra da marca e os tempos caem para 500 e 620 ms, respectivamente. O emblema recebe luz secundária quando visível, a partir de 1440 px.
+A escolha é imediata. As transições simples de cor continuam lineares em 240 ms. Só a troca explícita na Home dispara a sequência do Hero: corte diagonal para Vergil (600 ms) e arco radial para Dante (760 ms). Abaixo de 768 px, o eixo principal passa para a barra da marca e os tempos caem para 500 e 620 ms, respectivamente. No desktop o eixo da espada permanece, com bloom na `/` sem o traço de varredura. O emblema recebe luz secundária quando visível, a partir de 1440 px.
 
 `HeroThemeMotion` usa Web Animations nos contêineres das espadas e na revelação da paleta. `motionGeometry` mede a arte uma vez por troca e `themeLight` desenha luz e partículas em um canvas local com tokens `--fx-*`. Se a imagem não estiver pronta ao fim da saída (22%), a luz se dissipa sem repetir a entrada quando a imagem chegar.
 
@@ -139,8 +139,7 @@ Os recursos visuais locais ficam em `src/assets/` e entram nos componentes por i
 - `src/assets/images/hero/`: emblema da abertura e as duas espadas, em WebP lossless, na resolução original.
 - `src/assets/images/themes/`: emblemas do seletor, em WebP lossless, reduzidos para caber em 84 px. Essa origem cobre 28 px em DPR 3.
 - `src/assets/icons/`: monograma, indicador, marca de emprego, ponta da régua e os SVGs preservados de identidade.
-- Favicon publicado em `src/app/icon.svg`, tema Dante.
-- `src/assets/icons/favicon-vergil.svg` é o favicon Vergil ainda não publicado.
+- Favicons em `public/favicon-dante.svg` e `public/favicon-vergil.svg`. O Dante é o padrão. O script do tema cria/troca o `link rel="icon"` (sem `metadata.icons`, que reinseria o Dante na hidratação). O seletor observa o `head` e mantém um único ícone.
 - `src/assets/icons/header-slash.svg` guarda a exportação Dante da barra. O cabeçalho desenha a mesma forma em SVG inline, com as cores do tema.
 - `src/assets/icons/close.svg` guarda a exportação clara do ícone de fechar. O menu desenha o mesmo traço em SVG inline, com `currentColor`.
 

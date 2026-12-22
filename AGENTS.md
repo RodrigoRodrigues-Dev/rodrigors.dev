@@ -14,7 +14,7 @@ Leia o README e a documentação da área que será alterada. Antes de editar, c
 
 - Importe com o alias `@/`. Mantenha componentes de servidor como padrão e o cliente só no que reage a evento.
 - Cores e medidas reutilizáveis vivem em `src/styles/tokens.css`. Não duplique o hexadecimal em TypeScript.
-- Dante é o tema inicial. A preferência fica em `localStorage` (`theme`) e o script de `src/lib/theme-script.ts` a aplica antes da pintura. Não leia essa preferência com `cookies()` no layout.
+- Dante é o tema inicial. A preferência fica em `localStorage` (`theme`) e o script de `src/lib/theme/theme-script.ts` a aplica antes da pintura. Não leia essa preferência com `cookies()` no layout.
 - A rota `/dev/foundation` só existe com `ENABLE_FOUNDATION_PAGE=true` e fora de `VERCEL_ENV=production`. Ela não pode ser indexada.
 - O foco visível usa `--color-focus-on-light` ou `--color-focus-on-dark`. Não reutilize o acento claro sobre a página.
 - Indexar exige `ALLOW_INDEXING=true`, `VERCEL_ENV=production` e o host de `SITE_URL`. O proxy cobre os outros hosts sem tornar as páginas dinâmicas.

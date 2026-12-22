@@ -25,6 +25,11 @@
 .DS_Store
 *.pem
 
+# Hero 3D binaries stay outside the public repo (local HERO_MODEL_DIR only).
+*.glb
+*.gltf
+/public/models/
+
 # debug
 npm-debug.log*
 yarn-debug.log*
