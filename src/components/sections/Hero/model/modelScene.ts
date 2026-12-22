@@ -24,7 +24,7 @@ import type { Theme } from "@/lib/theme/theme";
 
 import { createBladeEntry, entryDuration } from "./bladeEntry";
 import { modelPaths } from "./heroModelPaths";
-import { loadSwordBuffer } from "./modelAssetCache";
+import { invalidateModelBuffer, loadSwordBuffer } from "./modelAssetCache";
 
 export { entryDuration, modelPaths };
 
@@ -61,7 +61,12 @@ export async function readModel(theme: Theme, signal: AbortSignal) {
   // that should land in the session cache. Presentation still honors abort.
   const data = await loadSwordBuffer(theme);
   signal.throwIfAborted();
-  const gltf = await new GLTFLoader().parseAsync(data, "");
+  const gltf = await new GLTFLoader()
+    .parseAsync(data, "")
+    .catch((error: unknown) => {
+      invalidateModelBuffer(theme, data);
+      throw error;
+    });
   if (signal.aborted) {
     releaseModel(gltf.scene);
     signal.throwIfAborted();

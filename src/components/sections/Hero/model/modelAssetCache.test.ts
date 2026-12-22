@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import {
+  invalidateModelBuffer,
   loadSSSBuffer,
   loadSwordBuffer,
   resetModelAssetCacheForTests,
@@ -61,5 +62,16 @@ describe("modelAssetCache", () => {
     expect(fetchMock).toHaveBeenCalledTimes(1);
     await loadSSSBuffer();
     expect(fetchMock).toHaveBeenCalledTimes(1);
+  });
+  it("does not let a stale parse failure evict the replacement", async () => {
+    const fetchMock = vi.fn(async () => new Response(new Uint8Array([1])));
+    vi.stubGlobal("fetch", fetchMock);
+    const first = await loadSwordBuffer("dante");
+    invalidateModelBuffer("dante", first);
+    const replacement = await loadSwordBuffer("dante");
+    expect(replacement).not.toBe(first);
+    invalidateModelBuffer("dante", first);
+    expect(await loadSwordBuffer("dante")).toBe(replacement);
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });
