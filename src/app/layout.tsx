@@ -6,6 +6,11 @@ import { hero3dInitScript } from "@/lib/hero/hero-3d-script";
 import { heroOpeningInitScript } from "@/lib/hero/hero-opening-script";
 import { themeChoiceScript, themeInitScript } from "@/lib/theme/theme-script";
 import { loadHomeContent } from "@/services/content/load-home";
+import { loadProjects } from "@/services/content/load-projects";
+import {
+  resolveHomeProjects,
+  showsProjectsChapter,
+} from "@/services/content/select-home-projects";
 
 import "@/styles/global.css";
 
@@ -15,6 +20,7 @@ export const metadata = createSiteMetadata();
 // Vergil before hydration, so React must not treat that attribute as a mismatch.
 export default async function RootLayout({ children }: LayoutProps<"/">) {
   const content = await loadHomeContent();
+  const projects = resolveHomeProjects(await loadProjects());
   return (
     <html
       lang="pt-BR"
@@ -34,6 +40,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFrame
             resumeUrl={content.profile.resumeUrl}
             displayName={content.profile.displayName}
+            showProjects={showsProjectsChapter(projects)}
           >
             {children}
           </SiteFrame>

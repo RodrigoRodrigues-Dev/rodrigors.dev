@@ -5,9 +5,9 @@ import redOrb from "@/assets/images/hero/red-orb.png";
 
 import { ProjectsBreakRoot } from "./ProjectsBreak.styles";
 
-export function ProjectsBreak() {
+export function ProjectsBreak({ id = "break16" }: { id?: string }) {
   return (
-    <ProjectsBreakRoot id="break16" aria-hidden="true">
+    <ProjectsBreakRoot id={id} aria-hidden="true">
       <i />
       <Image
         src={redOrb}

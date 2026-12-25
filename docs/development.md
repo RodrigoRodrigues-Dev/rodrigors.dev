@@ -66,7 +66,7 @@ Não grave valores reais no Git. Tokens de leitura ficam só no servidor.
 
 ## Testes
 
-Vitest cobre tema, contraste, disponibilidade, conteúdo da abertura, leitura de projetos e indexação. Playwright cobre a Home, a fundação, os temas, o foco, o salto de conteúdo, a navegação por teclado e as aberturas responsivas.
+Vitest cobre tema, contraste, disponibilidade, conteúdo da abertura, leitura e seleção de projetos e indexação. Playwright cobre a Home, a seção de projetos, a fundação, os temas, o foco, o salto de conteúdo, a navegação por teclado e as aberturas responsivas.
 
 Antes do Playwright local:
 

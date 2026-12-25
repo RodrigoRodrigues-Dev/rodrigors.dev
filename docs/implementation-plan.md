@@ -13,9 +13,9 @@ A página principal do Figma continua sendo a referência visual. A seção 07 d
 
 ## Parcialmente implementado
 
-- Home: a abertura existe; projetos, experiência, competências e contato ainda são âncoras vazias.
+- Home: a abertura e a lista de projetos existem; experiência, competências e contato ainda são âncoras vazias.
 - Conteúdo: contratos e amostras existem; a leitura publicada de perfil e experiência ainda não substitui as amostras.
-- Projetos: leitura, mapeamento e testes existem; a seção visual ainda não foi montada.
+- Projetos: a seção da Home lê o catálogo e aplica destaque, arquivo, ordem e estados de falha. Estudos de caso, rotas históricas e mídia do Cloudinary ainda não estão ligados.
 - SEO: metadata básica e bloqueio de indexação existem; sitemap, canonical definitivo e imagem de compartilhamento ainda não.
 - Acessibilidade: teclado, foco e refluxo da abertura foram exercitados; a auditoria completa depende das seções seguintes.
 
@@ -23,7 +23,6 @@ A página principal do Figma continua sendo a referência visual. A seção 07 d
 
 - Otimização dos assets e conversão para WebP.
 - Animações e microinterações.
-- Seção de projetos.
 - Experiência.
 - Skills.
 - Contato.

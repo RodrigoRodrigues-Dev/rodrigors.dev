@@ -1,6 +1,6 @@
 # Conteúdo e publicação
 
-Os contratos internos vivem em `src/types/content.ts`. Eles não dependem do formato do Sanity. A Home atual lê amostras locais. A leitura de projetos no Sanity já existe, mas a página ainda não renderiza essa seção.
+Os contratos internos vivem em `src/types/content.ts`. Eles não dependem do formato do Sanity. A Home atual lê amostras locais. A seção de projetos já renderiza o catálogo visível; perfil e experiência continuam nas amostras.
 
 ## Responsabilidades
 
@@ -51,7 +51,9 @@ Campos opcionais ausentes não inventam substituto. `resumeUrl` nulo oculta o at
 
 O contrato de `project` preserva os campos atuais do Nuxt durante a coexistência. O mapeamento futuro descarta destino privado antes de chegar ao navegador. `routeName` permanece opaco.
 
-Uma consulta publicada vazia não é substituída pela amostra. Sem `SANITY_PROJECT_ID` e `SANITY_DATASET`, `readProjects` devolve a amostra de desenvolvimento.
+A Home lista os destaques não arquivados, em `sortOrder`. Sem estudo de caso, a ação abre a aplicação quando há URL pública e some quando não há destino. O estudo de caso e a rota `/Projects/[routeName]` entram depois, sem alterar o schema atual.
+
+Uma consulta publicada vazia não é substituída pela amostra. Sem `SANITY_PROJECT_ID` e `SANITY_DATASET`, `readProjects` devolve a amostra de desenvolvimento. Sem imagem, a linha omite a miniatura em vez de inventar uma captura.
 
 ## Atualização futura
 

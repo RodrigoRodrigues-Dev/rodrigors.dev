@@ -9,7 +9,7 @@ vi.mock("./read-projects", async (importOriginal) => {
 });
 
 describe("loadHomeContent", () => {
-  it("does not read projects while the home does not render them", async () => {
+  it("does not read projects; the home page loads that catalog separately", async () => {
     const { loadHomeContent } = await import("./load-home");
     const { readProjects } = await import("./read-projects");
 

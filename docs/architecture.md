@@ -9,7 +9,7 @@ A aplicação usa Next.js 16.5.2 com App Router, React 19.3.1 e TypeScript 5.9.3
 | `src/app`                   | Rotas, layout, metadata e composição das páginas                           |
 | `src/components/brand`      | Wordmark e monograma                                                       |
 | `src/components/layout`     | Estrutura compartilhada: skip link, cabeçalho, navegação, coluna e rodapé  |
-| `src/components/sections`   | Seções da Home. Hoje existe o Hero                                         |
+| `src/components/sections`   | Seções da Home: Hero, divisória e Projetos                                 |
 | `src/components/ui`         | Button e Availability                                                      |
 | `src/components/theme`      | Seletor de tema                                                            |
 | `src/components/foundation` | Página temporária do sistema visual                                        |
@@ -36,7 +36,7 @@ Server Components são o padrão. Os limites de cliente atuais são:
 
 `compiler.styledComponents` está ativo. Tokens, reset e tema ficam em CSS estático importado pelo layout. A Home e, quando habilitada, a rota `/dev/foundation` são prerenderizadas. O HTML não varia por visitante.
 
-`loadHomeContent` usa `cache()` do React. O layout e a página compartilham a mesma leitura na mesma requisição. A Home ainda não pede projetos, porque essa seção não é renderizada. O serviço `readProjects` permanece disponível para a integração futura.
+`loadHomeContent` usa `cache()` do React. O layout e a página compartilham a mesma leitura na mesma requisição. `loadProjects` também usa `cache()`: a página monta a seção e o layout decide se o capítulo Projetos permanece visível. Sem `SANITY_PROJECT_ID` e `SANITY_DATASET`, a leitura devolve a amostra de desenvolvimento. A Home lista só destaques não arquivados. Uma lista vazia confirmada, ou sem destaques, oculta a seção, o atalho do Hero e o capítulo. Uma falha de leitura mostra o estado de nova tentativa e não volta para a amostra.
 
 ## Conteúdo
 
@@ -88,7 +88,8 @@ Novas imagens locais seguem a mesma regra: original como fonte, WebP quando o ar
 
 ## Limites atuais
 
-- Projetos, experiência completa, competências e contato ainda não estão na Home.
+- Experiência completa, competências e contato ainda não estão na Home.
+- Os estudos de caso e as rotas históricas `/Projects/...` ainda não foram montados. Sem estudo e sem URL pública, a linha do projeto não inventa um destino.
 - O currículo permanece sem URL nas amostras.
 - A leitura do CMS de perfil e experiência ainda não substitui as amostras.
 - ESLint permanece na linha 9.39.5 porque os plugins usados declaram peer até essa versão.

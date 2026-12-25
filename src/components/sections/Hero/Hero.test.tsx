@@ -191,4 +191,15 @@ describe("Hero content", () => {
       screen.getByText("Desenvolvedor Front-end e de aplicativos móveis"),
     ).toBeInTheDocument();
   });
+
+  it("hides the projects action when the home list is omitted", () => {
+    renderHero({ showProjectsLink: false });
+
+    expect(
+      screen.queryByRole("link", { name: "Ver projetos" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /Entre em contato/ }),
+    ).toBeInTheDocument();
+  });
 });

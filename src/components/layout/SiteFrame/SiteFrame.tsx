@@ -8,12 +8,14 @@ import { SkipLink } from "@/components/layout/SkipLink/SkipLink";
 type SiteFrameProps = {
   resumeUrl: string | null;
   displayName: string;
+  showProjects?: boolean;
   children: ReactNode;
 };
 
 export function SiteFrame({
   resumeUrl,
   displayName,
+  showProjects = true,
   children,
 }: SiteFrameProps) {
   return (
@@ -21,7 +23,7 @@ export function SiteFrame({
       <SkipLink href="#conteudo" data-surface="dark">
         Pular para o conteúdo
       </SkipLink>
-      <ChapterLayout>
+      <ChapterLayout showProjects={showProjects}>
         <Header resumeUrl={resumeUrl} />
         {children}
         <Footer displayName={displayName} />

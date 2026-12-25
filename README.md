@@ -10,7 +10,7 @@ Reunir o trabalho profissional em uma interface própria, com conteúdo separado
 
 ## Estado atual
 
-A branch `dev` contém a fundação e a abertura da Home. As seções seguintes ainda não foram montadas.
+A branch `dev` contém a fundação, a abertura da Home e a lista de projetos. Experiência, competências e contato ainda não foram montados.
 
 Disponível agora:
 
@@ -21,11 +21,12 @@ Disponível agora:
 - Rodapé mínimo com o nome profissional e o tema ativo.
 - Temas Dante e Vergil, com preferência persistida quando o navegador permite.
 - Página temporária `/dev/foundation` para conferir o sistema visual.
-- Contratos internos de conteúdo e amostras locais. A leitura de projetos no Sanity já existe, mas a Home ainda não renderiza projetos.
+- Lista de projetos na Home, com amostras locais enquanto o Sanity não estiver configurado.
 
 Planejado, ainda não entregue:
 
-- Seções de projetos, experiência, competências e contato.
+- Seções de experiência, competências e contato.
+- Estudos de caso e rotas históricas dos projetos.
 - Rodapé e página 404 definitivos.
 - Integração completa com o Sanity e o Cloudinary.
 - SEO de produção e animações das seções futuras.

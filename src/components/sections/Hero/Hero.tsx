@@ -53,6 +53,7 @@ type HeroProps = {
   today: IsoDate;
   technologies: OpeningTechnology[];
   highlights: OpeningHighlight[];
+  showProjectsLink?: boolean;
 };
 
 function TechnologyLine({ items }: { items: OpeningTechnology[] }) {
@@ -70,6 +71,7 @@ export function Hero({
   today,
   technologies,
   highlights,
+  showProjectsLink = true,
 }: HeroProps) {
   const experience = selection.experience;
   const availabilityText = availabilityLabel(profile.availability);
@@ -153,18 +155,20 @@ export function Hero({
             ) : null}
           </AvailabilitySlot>
           <Actions data-opening-group="actions">
-            <Button href="#projetos" size="hero" data-action="projects">
-              Ver projetos
-              <svg
-                aria-hidden="true"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.6"
-              >
-                <path d="M4 7L12 13L21 4M5 14L12 20L20 11" />
-              </svg>
-            </Button>
+            {showProjectsLink ? (
+              <Button href="#projetos" size="hero" data-action="projects">
+                Ver projetos
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                >
+                  <path d="M4 7L12 13L21 4M5 14L12 20L20 11" />
+                </svg>
+              </Button>
+            ) : null}
             <Button
               href="#contato"
               variant="soft"

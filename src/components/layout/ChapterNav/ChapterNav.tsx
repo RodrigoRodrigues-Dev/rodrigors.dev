@@ -3,6 +3,7 @@
 import {
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type CSSProperties,
@@ -14,7 +15,7 @@ import {
   MenuSlot,
   Stage,
 } from "@/components/layout/PageFrame/PageFrame.styles";
-import { chapters, type ChapterId } from "./chapters";
+import { visibleChapters, type ChapterId } from "./chapters";
 import {
   ChapterLink,
   ChapterList,
@@ -37,13 +38,13 @@ import {
   ScaleTrack,
 } from "./ChapterNav.styles";
 
-function useCurrentChapter() {
+function useCurrentChapter(chapterIds: ChapterId[]) {
   const [current, setCurrent] = useState<ChapterId>("inicio");
 
   useEffect(() => {
-    const sections = chapters.flatMap((chapter) => {
-      const element = document.getElementById(chapter.id);
-      return element ? [[chapter.id, element] as const] : [];
+    const sections = chapterIds.flatMap((id) => {
+      const element = document.getElementById(id);
+      return element ? [[id, element] as const] : [];
     });
 
     if (sections.length === 0) {
@@ -78,7 +79,7 @@ function useCurrentChapter() {
     }
 
     return () => observer.disconnect();
-  }, []);
+  }, [chapterIds]);
 
   return current;
 }
@@ -107,8 +108,19 @@ function usePageProgress() {
   return progress;
 }
 
-export function ChapterLayout({ children }: { children: ReactNode }) {
-  const current = useCurrentChapter();
+export function ChapterLayout({
+  children,
+  showProjects = true,
+}: {
+  children: ReactNode;
+  showProjects?: boolean;
+}) {
+  const chapters = useMemo(() => visibleChapters(showProjects), [showProjects]);
+  const chapterIds = useMemo(
+    () => chapters.map((chapter) => chapter.id),
+    [chapters],
+  );
+  const current = useCurrentChapter(chapterIds);
   const progress = usePageProgress();
   const marks = Array.from({ length: 51 }, (_, index) => index * 2);
   const menuRef = useRef<HTMLDetailsElement>(null);
@@ -116,6 +128,10 @@ export function ChapterLayout({ children }: { children: ReactNode }) {
   const titleId = useId();
   const active =
     chapters.find((chapter) => chapter.id === current) ?? chapters[0];
+  const railIndex = Math.max(
+    0,
+    chapters.findIndex((chapter) => chapter.id === active.id),
+  );
 
   useEffect(() => {
     function onKeyDown(event: KeyboardEvent) {
@@ -214,9 +230,7 @@ export function ChapterLayout({ children }: { children: ReactNode }) {
       </Stage>
       <Rail aria-label="Capítulos" data-surface="dark">
         <RailLabel>Explorar</RailLabel>
-        <RailList
-          style={{ "--rail-index": chapters.indexOf(active) } as CSSProperties}
-        >
+        <RailList style={{ "--rail-index": railIndex } as CSSProperties}>
           {chapters.map((chapter) => (
             <li key={chapter.id}>
               <RailLink

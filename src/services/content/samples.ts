@@ -20,7 +20,7 @@ export const sampleProfile: Profile = {
   resumeUrl: null,
   contact: {
     email: null,
-    github: null,
+    github: "https://github.com/RodrigoRodrigues-Dev",
     linkedin: null,
   },
 };
@@ -74,27 +74,79 @@ export const sampleOpeningHighlights: OpeningHighlight[] = [
   },
 ];
 
+const emptyMedia = {
+  imageUrl: null,
+  imageAlt: null,
+  pageImageUrl: null,
+  pageImageWidth: null,
+  pageImageHeight: null,
+  logoUrl: null,
+  videoUrl: null,
+} satisfies Project["media"];
+
 export const sampleProjects: Project[] = [
   {
     id: "1",
     title: "Cooks Delight",
     routeName: "Cooks Delight",
     sortOrder: 1,
-    year: 2024,
-    category: "Web",
-    description: "Aplicação de receitas usada como amostra de desenvolvimento.",
+    year: 2025,
+    category: "Web / Receitas",
+    description:
+      "Da busca ao preparo, com ingredientes e medidas organizados por receita.",
     highlights: [],
-    technologies: [{ name: "React", icon: null }],
-    media: {
-      imageUrl: null,
-      imageAlt: null,
-      pageImageUrl: null,
-      pageImageWidth: null,
-      pageImageHeight: null,
-      logoUrl: null,
-      videoUrl: null,
-    },
-    featured: false,
+    technologies: [
+      { name: "React", icon: null },
+      { name: "TypeScript", icon: null },
+      { name: "RTK Query", icon: null },
+    ],
+    media: emptyMedia,
+    featured: true,
+    archived: false,
+    demoUrl: null,
+    repositoryUrl: null,
+    caseStudy: null,
+  },
+  {
+    id: "2",
+    title: "CoinPulse",
+    routeName: "CoinPulse",
+    sortOrder: 2,
+    year: 2024,
+    category: "Web / Dashboard",
+    description:
+      "Compare cotações e salve favoritos por mercado e par de moedas.",
+    highlights: [],
+    technologies: [
+      { name: "Vue", icon: null },
+      { name: "Pinia", icon: null },
+      { name: "Firebase", icon: null },
+    ],
+    media: emptyMedia,
+    featured: true,
+    archived: false,
+    demoUrl: null,
+    repositoryUrl: null,
+    caseStudy: null,
+  },
+  {
+    id: "3",
+    title: "Nike Vibe Shop",
+    routeName: "Nike",
+    sortOrder: 3,
+    year: 2024,
+    category: "Web / E-commerce + CMS",
+    description:
+      "Catálogo em Nuxt com edição no Sanity e imagens no Cloudinary.",
+    highlights: [],
+    technologies: [
+      { name: "Nuxt 3", icon: null },
+      { name: "TypeScript", icon: null },
+      { name: "Sanity", icon: null },
+      { name: "Cloudinary", icon: null },
+    ],
+    media: emptyMedia,
+    featured: true,
     archived: false,
     demoUrl: null,
     repositoryUrl: null,

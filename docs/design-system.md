@@ -76,12 +76,12 @@ O seletor selecionado usa texto inverso, porque o texto secundário sobre o acen
 
 ## Tipografia
 
-| Família            | Pesos         | Onde aparece                 |
-| ------------------ | ------------- | ---------------------------- |
-| Barlow             | 400, 500, 600 | Corpo, nome, cargo e marca   |
-| Barlow Condensed   | 600, 800      | Navegação e botões           |
-| IBM Plex Mono      | 400           | Metadados e tecnologias      |
-| Cormorant Garamond | 500           | Título da página de fundação |
+| Família            | Pesos         | Onde aparece                                      |
+| ------------------ | ------------- | ------------------------------------------------- |
+| Barlow             | 400, 500, 600 | Corpo, nome, cargo e marca                        |
+| Barlow Condensed   | 600, 800      | Navegação e botões                                |
+| IBM Plex Mono      | 400           | Metadados e tecnologias                           |
+| Cormorant Garamond | 500           | Título da fundação e índices da seção de projetos |
 
 A linha de tecnologias mobile usa IBM Plex Mono 13 px e `letter-spacing: -0.01em`. Sem esse ajuste, a linha completa mede cerca de 344 px no Chromium do Linux e 335 px no Windows, e quebra em 390 px só no Linux.
 
